@@ -238,8 +238,7 @@ const FUTURE = [
  {title:"Yarım dalga: R-E, R-L-E ve serbest geçiş diyodu", pages:"s.22–28, 32–33", est:6},
  {title:"Tam dalga: orta uçlu trafo", pages:"s.34–43", est:5},
  {title:"Köprü: kontrolsüz ve kontrollü", pages:"s.44–55, 62–67", est:6},
- {title:"Performans ölçütleri ve THD", pages:"s.14–18, 56–58, 61, 63", est:4},
- {title:"Üç faz yarım dalga", pages:"s.68", est:2}
+ {title:"Performans ölçütleri ve THD", pages:"s.14–18, 56–58, 61, 63", est:4}
 ];
 
 /* ---------- GRAFİK ADIMLARI VE DEFTER SAYFALARI ---------- */
@@ -270,6 +269,252 @@ const DRAW2 = { id:"2.5", title:"Grafiği sen çiz: tristör ve α", min:15, dra
   ]};
 CH[0].steps.push(DRAW1);
 CH[1].steps.splice(3, 0, DRAW2);
+/* ---------- HOCANIN NOTLARI (2025): H1–H74 ---------- */
+const HPDF = "Hoca_Notlari_2025_Temiz.pdf";
+const hn = (a, b) => `<a href="${HPDF}#page=${a}" target="_blank">H${a}${b ? "–H" + b : ""}</a>`;
+const HCH = [
+{ id:"h1", hoca:1, title:"Üç fazlı doğrultucular", pages:"Hoca notu H1–H12, H18, H22, H24",
+  steps:[
+  { id:"9.1", title:"Üç fazlı yarım dalga (diyotlu)", min:25, hp:[1,2,3,4,23],
+    why:"Defterin bittiği yer (s.68) burası. Üç diyot, her an en yüksek fazı çıkışa bağlar. Bunu oturtunca köprü ve kontrollü devreler aynı mantıkla gelir.",
+    video:{id:"T2ibiAfrnFQ",s:720,e:1680,src:"Nuray Sağlam Bedir, Ders 11",watch:["D<sub>1</sub> neden 30°'de açılıp 150°'de kapanıyor? İki sinüsün kesiştiği noktaya bak.","Çıkış hiç sıfıra inmiyor. En düşük değeri kaç?"]},
+    note:`${hn(1,4)}: R, R-L, R-E ve R-L-E yük. ${hn(23)}: kondansatör filtresi örneği.`,
+    quiz:[
+     {q:"Üç fazlı yarım dalgada her diyot bir periyotta kaç derece iletir?", o:["60°","120°","180°"], a:1,
+      w:["60° köprüde iletim çiftinin değişme aralığı. Burada üç diyot periyodu paylaşır: 360/3.","Doğru: her faz 30°–150° arasında en yüksektir.","180° tek fazlı köprüde olur."]},
+     {q:"R yükte ortalama çıkış gerilimi? (V<sub>m</sub>: faz-nötr tepe)", o:["V<sub>m</sub>/π ≈ 0.318V<sub>m</sub>","3√3V<sub>m</sub>/(2π) ≈ 0.827V<sub>m</sub>","3√3V<sub>m</sub>/π ≈ 1.654V<sub>m</sub>"], a:1,
+      w:["Bu tek fazlı yarım dalganın sonucu.","Doğru: (1/(2π/3))∫<sub>π/6</sub><sup>5π/6</sup> V<sub>m</sub>sinθ dθ.","Bu üç fazlı köprünün sonucu, iki katı."]},
+     {q:"50 Hz şebekede çıkış dalgalanmasının frekansı?", o:["50 Hz","100 Hz","150 Hz","300 Hz"], a:2,
+      w:["Periyotta üç tümsek var, frekans 3 katı.","100 Hz tek fazlı tam dalgada.","Doğru: 3·50 = 150 Hz (3 darbeli).","300 Hz 6 darbeli köprüde."]},
+     {q:"Doğru mu, yanlış mı? “R yükte çıkış gerilimi hiç sıfıra inmez.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: en düşük değer V<sub>m</sub>sin30° = V<sub>m</sub>/2.","Aslında doğru: fazlar sırayla devraldığı için çıkış V<sub>m</sub>/2'nin altına inmez."]}
+    ],
+    exam:{t:`Kendin çöz: Faz-nötr 220 V (V<sub>m</sub> = 311 V), R = 10 Ω. V<sub>o,ort</sub>, I<sub>o,ort</sub> ve bir diyodun ortalama akımı?`,
+      s:`V<sub>o</sub> = 0.827·311 = <b>257 V</b>, I<sub>o</sub> = <b>25.7 A</b>. Her diyot periyodun üçte birinde iletir: I<sub>D,ort</sub> = 25.7/3 ≈ <b>8.6 A</b>.`}},
+  { id:"9.2", title:"Üç fazlı kontrollü yarım dalga", min:25, hp:[5,6,7,8,18],
+    why:"Tristörle aynı devre. Tek fark: α, sinüsün sıfırından değil doğal iletim anından (30°) ölçülür. Sınavın en sık tuzağı bu.",
+    video:{id:"xpZib6zYe_Y",s:960,e:1920,src:"Nuray Sağlam Bedir, Ders 12",watch:["Hoca α'yı hangi noktadan ölçüyor?","α > 30°'de R yükte akım neden kesiliyor?"]},
+    note:`${hn(5,8)}: α &lt; 30° ve α &gt; 30°, R-L yük, serbest geçiş diyotu. ${hn(18)}: R-L akımı.`,
+    quiz:[
+     {q:"Üç fazlı kontrollü yarım dalgada α nereden ölçülür?", o:["Faz geriliminin sıfır geçişinden (0°)","Doğal iletim anından (ωt = 30°)","Tepe noktasından (90°)"], a:1,
+      w:["Tek fazlıda öyle. Üç fazlıda diyot zaten 30°'de açılırdı, α oradan sayılır.","Doğru: α = 0, diyotlu devreyle aynı çıkışı verir.","Tepe noktası referans değil."]},
+     {q:"Akım sürekliyken (R'de α ≤ 30° ya da büyük L) V<sub>o,ort</sub>?", o:["(3√3V<sub>m</sub>/2π)·cos α","(3V<sub>m</sub>/2π)[1 + cos(α + 30°)]","(V<sub>m</sub>/π)(1 + cos α)"], a:0,
+      w:["Doğru: diyotlu sonucun cos α katı.","Bu R yükte α &gt; 30° (kesintili) formülü.","Bu tek fazlı yarım kontrollü köprünün formülü."]},
+     {q:"R yükte çıkış hangi α'da tamamen sıfır olur?", o:["90°","120°","150°"], a:2,
+      w:["90° büyük L'li (sürekli akım) devrede ortalamanın sıfır olduğu yer.","120° değil. Faz gerilimi 180°'de sıfırlanır: 30° + α = 180°.","Doğru: 30° + 150° = 180°, tetiklendiği an faz gerilimi sıfır."]},
+     {q:"Doğru mu, yanlış mı? “Serbest geçiş diyotu, çıkışın negatif kısımlarını keser ve ortalamayı artırır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: v<sub>o</sub> &lt; 0 olmaya çalışınca akım diyota geçer, v<sub>o</sub> = 0 olur.","Aslında doğru: tek fazlıdaki D<sub>m</sub> ile aynı iş."]}
+    ],
+    exam:{t:`Kendin çöz: V<sub>m</sub> = 311 V, α = 60°. a) R yük, b) çok büyük L'li R-L yük için V<sub>o,ort</sub>?`,
+      s:`a) α &gt; 30°, kesintili: (3·311/2π)[1 + cos 90°] = <b>148.5 V</b>. b) Sürekli akım: 257·cos 60° = <b>128.6 V</b>. L negatif parçaları da çıkışa taşıdığı için daha düşük.`}},
+  { id:"9.3", title:"Üç fazlı köprü (6 darbe) ve örnek", min:30, hp:[9,10,11,12,22,24],
+    why:"Endüstride en çok kullanılan doğrultucu. Hocanın tam çözümlü örneği (H22, I<sub>ort</sub> = 50 A) sınav tipinde.",
+    video:{id:"NJ0NlLCAdCM",s:3000,e:3210,src:"Başoğlu, 6. ders",watch:["Her an bir üst bir alt diyot iletiyor. Hangi ikisi?","Çıkış, en büyük hat gerilimini izliyor."],alt:`Kısa alternatif: <a href="https://youtu.be/yJl0pQTlPhc" target="_blank">AcEdumy #07, üç fazlı köprü</a>.`},
+    note:`${hn(9,12)}: diyotlu ve tristörlü köprü, faz akımları. ${hn(22)}: örnek. ${hn(24)}: evirici çalışma.`,
+    quiz:[
+     {q:"Köprüde her an kaç diyot iletir?", o:["1","2","3"], a:1,
+      w:["Akım bir üst diyottan girip bir alt diyottan dönmek zorunda.","Doğru: en yüksek fazın üst diyotu ve en düşük fazın alt diyotu.","Üç tane 180° iletimli eviricide olur."]},
+     {q:"Hat gerilimi 380 V (etkin). Diyotlu köprünün V<sub>o,ort</sub>?", o:["257 V","380 V","513 V"], a:2,
+      w:["257 V faz-nötr 220 V'lu yarım dalganın sonucu.","Ortalama, hat geriliminin etkin değeri değil.","Doğru: 3·(380√2)/π = 1.35·380 ≈ 513 V."]},
+     {q:"50 Hz'de çıkış dalgalanma frekansı?", o:["150 Hz","300 Hz","600 Hz"], a:1,
+      w:["150 Hz yarım dalgada (3 darbe).","Doğru: 6 darbe, 6·50 = 300 Hz.","600 Hz 12 darbeli devrede olur."]},
+     {q:"Doğru mu, yanlış mı? “Büyük L'li kontrollü köprüde α = 90°'de ortalama gerilim sıfırdır; α &gt; 90°'de negatif olur ve DC taraftan şebekeye güç akar.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: V<sub>o</sub> = (3V<sub>Hm</sub>/π)cos α. Negatif bölge evirici çalışmadır; bunun için DC tarafta bir kaynak (E) gerekir (H24).","Aslında doğru: cos α &lt; 0 olunca ortalama negatif olur."]}
+    ],
+    exam:{t:`Hocanın örneği (H22): 480 V (hat, etkin), 60 Hz, R = 10 Ω, L = 50 mH. Ortalama yük akımı 50 A olması için α kaç?`,
+      s:`V<sub>o</sub> = 50·10 = 500 V. V<sub>Hm</sub> = 480√2 = 678.8 V. cos α = 500/(3·678.8/π) = 0.771 ⇒ α ≈ <b>39.5°</b>.`}}
+  ],
+  summary:["Üç fazlı yarım dalga: her diyot 120°, V<sub>o</sub> = 0.827V<sub>m</sub>, 3 darbe. Köprü: her an 2 diyot, V<sub>o</sub> = 1.35V<sub>H,etk</sub>, 6 darbe.",
+           "Kontrollüde α, doğal iletim anından (30°) ölçülür. Sürekli akımda V<sub>o</sub> = V<sub>o0</sub>·cos α.",
+           "Köprüde α &gt; 90° evirici çalışmadır (DC tarafta kaynak gerekir)."],
+  mistake:"Üç fazlıda α'yı faz geriliminin sıfır geçişinden ölçmek. α = 0, diyotun kendiliğinden açılacağı an (30°) demektir.",
+  stuck:"Üç fazı yan yana üç sinüs gibi düşün. Diyotlar bir yarış gibi çalışır: hangi faz en yüksekse onun diyotu iletir, diğerleri ters kutuplanır. Bu yüzden çıkış, üç sinüsün üst zarfıdır ve hiç sıfıra inmez. Köprüde aynı yarış iki kere yapılır: üst grupta en yüksek faz, alt grupta en düşük faz kazanır; çıkış ikisinin farkı, yani en büyük hat gerilimidir. Tristör koyunca kazanana hemen değil, α kadar sonra izin verirsin. Bu kadar süre bir önceki faz iletmeye devam eder."
+},
+{ id:"h2", hoca:1, title:"AA kıyıcılar (AC voltage controller)", pages:"Hoca notu H13–H17, H19–H21, H25",
+  steps:[
+  { id:"10.1", title:"Tek fazlı AA kıyıcı, R yük", min:25, hp:[13,14,15,21],
+    why:"Ters paralel iki tristörle AC'nin etkin değeri ayarlanır (dimmer, ısıtıcı). Formül tek, sınavda hep α'yı bulduruyor.",
+    video:{id:"MxjUGz1qykY",s:1320,e:2100,src:"Başoğlu, 5. ders",watch:["T<sub>1</sub> pozitif yarıda α'da, T<sub>2</sub> negatif yarıda π+α'da tetikleniyor.","Etkin değer formülünü hoca nasıl çıkarıyor?"]},
+    note:`${hn(13,15)}: R yük, güç faktörü, harmonikler. ${hn(21)}: 500 W örneği.`,
+    quiz:[
+     {q:"R yüklü AA kıyıcıda çıkışın ortalama değeri?", o:["0","(V<sub>m</sub>/π)(1 + cos α)","V<sub>m</sub>/2"], a:0,
+      w:["Doğru: pozitif ve negatif yarılar simetrik. Önemli olan etkin değer.","Bu doğrultucunun ortalaması. Burada negatif yarı da çıkışa geçiyor.","Ortalama değil."]},
+     {q:"α = 90°'de V<sub>o,etk</sub>?", o:["0.5·V<sub>s</sub>","0.707·V<sub>s</sub>","0.9·V<sub>s</sub>"], a:1,
+      w:["Formül: V<sub>s</sub>√[1 − α/π + sin2α/(2π)] = V<sub>s</sub>√0.5.","Doğru: √0.5 ≈ 0.707.","Kökü unutma."]},
+     {q:"R yükte güç faktörü neye eşittir?", o:["cos α","V<sub>o,etk</sub>/V<sub>s</sub>","1"], a:1,
+      w:["Akım sinüs değil, cos α PF'yi vermez.","Doğru: P = V<sub>o</sub>²/R ve S = V<sub>s</sub>·I ⇒ PF = V<sub>o</sub>/V<sub>s</sub>.","α = 0'da 1'dir, α büyüdükçe düşer."]},
+     {q:"Doğru mu, yanlış mı? “Her tristör yük akımının etkin değerinin 1/√2'sini taşır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: her biri bir yarı periyot taşır, I<sub>T,etk</sub> = I<sub>etk</sub>/√2.","Aslında doğru: akımın karesinin yarısı her tristörde."]}
+    ],
+    exam:{t:`Hocanın örneği (H21): 120 V, 60 Hz, R = 15 Ω. Yüke 500 W verilecek. α, I<sub>etk</sub> ve PF?`,
+      s:`V<sub>o</sub> = √(500·15) = 86.6 V. 120√[1 − α/π + sin2α/(2π)] = 86.6 ⇒ deneme ile α ≈ <b>88°</b>. I<sub>etk</sub> = 86.6/15 = <b>5.77 A</b>, PF = 86.6/120 = <b>0.72</b>.`}},
+  { id:"10.2", title:"R-L yük: β ve kontrol sınırı", min:30, hp:[16,19,20],
+    why:"R-L yükte akım π'de bitmez, β'ya uzar. Doğrultucudaki β hesabının aynısı. α &lt; φ ise kontrol kaybolur; sınavda sözel soru olarak çıkıyor.",
+    video:{id:"MxjUGz1qykY",s:2190,e:2670,src:"Başoğlu, 5. ders (sayısal örnek)",watch:["Akım ifadesi: sinüs + sönen üstel. Katsayı i(α) = 0'dan.","β'yı hoca nasıl buluyor?"],warn:"Bu aralığın dakikaları kontrol edilmedi, ±2 dk kayabilir."},
+    note:`${hn(16)}: saf L ve kesintili akım. ${hn(19,20)}: tam çözümlü örnek.`,
+    quiz:[
+     {q:"R-L yükte α &lt; φ ise ne olur?", o:["Çıkış sıfır olur","Kontrol kaybolur, yük tam sinüs görür","Akım kesintili olur"], a:1,
+      w:["Tersine, tam gerilim geçer.","Doğru: akım φ'de sıfırlanır; α &lt; φ'deki tetik etkisiz kalır, çıkış ayarlanamaz.","Kesintili akım α &gt; φ'de olur."]},
+     {q:"Saf endüktif yükte kontrol aralığı?", o:["0°–180°","90°–180°","0°–90°"], a:1,
+      w:["R yük için öyle.","Doğru: φ = 90°, α 90°'nin altında anlamsız.","Bu aralıkta kontrol yok."]},
+     {q:"β nasıl bulunur?", o:["β = π + α","i(β) = 0 denkleminin sayısal çözümüyle","β = π − α"], a:1,
+      w:["Bu ancak α = φ sınırında olur.","Doğru: sin(β − φ) − sin(α − φ)e<sup>(α−β)/ωτ</sup> = 0, deneme ile.","Böyle bir kural yok."]}
+    ],
+    exam:{t:`Hocanın örneği (H19–H20): 120 V, 60 Hz, R = 20 Ω, L = 50 mH, α = 90°. Z, φ, β, I<sub>etk</sub> ve P?`,
+      s:`Z = <b>27.5 Ω</b>, φ = <b>43.3°</b>, ωτ = 0.943 rad. i = 6.18 sin(ωt − 43.3°) − 23.8 e<sup>−ωt/0.943</sup>. i(β) = 0 ⇒ β ≈ <b>220°</b>. I<sub>etk</sub> ≈ <b>2.71 A</b>, P = 2.71²·20 ≈ <b>147 W</b>, PF ≈ 0.45.`}},
+  { id:"10.3", title:"Üç fazlı AA kıyıcı", min:20, hp:[17,25],
+    why:"Nötr bağlı olmadığı için akım en az iki fazdan akar. Hangi α aralığında kaç fazın ilettiğini bilmek yeterli.",
+    note:`${hn(17)}: R yük, çalışma modları. ${hn(25)}: akım yolları. Bu konu için uygun Türkçe video bulamadım, iki sayfa kısa.`,
+    quiz:[
+     {q:"Nötrsüz yıldız R yükte iki faz (A, B) iletirken v<sub>AN</sub>?", o:["v<sub>A</sub>","v<sub>AB</sub>/2","0"], a:1,
+      w:["Bu üç faz iletimdeyken.","Doğru: hat gerilimi iki eşit dirence bölünür.","Üçüncü faz boştayken onun gerilimi sıfırdır, A'nın değil."]},
+     {q:"Çıkış hangi α'da sıfıra iner?", o:["90°","150°","180°"], a:1,
+      w:["90°'de hâlâ iki faz iletim dönemi var.","Doğru: notta 90°–150° arası 2 faz / 0 faz dönemleri, 150°'de sıfır.","Tek fazlı R yükte 180°."]},
+     {q:"Doğru mu, yanlış mı? “60° ≤ α ≤ 90° aralığında her an iki faz iletir.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru (H17).","Aslında doğru: 0–60° 3/2 faz, 60–90° hep 2 faz."]}
+    ]}
+  ],
+  summary:["AA kıyıcı: ters paralel iki tristör, çıkış ortalaması 0, etkin değer V<sub>s</sub>√[1 − α/π + sin2α/(2π)].",
+           "R yükte PF = V<sub>o,etk</sub>/V<sub>s</sub>. Tristör etkin akımı I/√2.",
+           "R-L yükte akım β'ya uzar; α &lt; φ ise kontrol yok. Üç fazlıda nötrsüz yükte en az iki faz iletir."],
+  mistake:"AA kıyıcıda ortalama gerilim hesaplamak. Çıkış simetrik, ortalama 0; istenen hep etkin değer.",
+  stuck:"AA kıyıcıyı ışık dimmeri gibi düşün: her yarım periyodun başından bir parça kesip atıyorsun. Ne kadar geç tetiklersen (α büyük), o kadar az enerji geçer. Negatif yarıyı da ikinci tristör aynı şekilde keser, bu yüzden çıkış hâlâ AC'dir. Bobin varsa akım gerilim sıfırlandığında hemen durmaz, β'ya kadar sürer; tetiklemeyi φ'den önce yaparsan zaten iletim sürmektedir ve kesme etkisi kaybolur."
+},
+{ id:"h3", hoca:1, title:"DA-DA çeviriciler: buck ve boost", pages:"Hoca notu H26–H55",
+  steps:[
+  { id:"11.1", title:"Lineer regülatör, PWM ve kıyıcı sınıfları", min:15, hp:[26,27,42],
+    why:"Neden anahtarlamalı çevirici kullandığımızın cevabı: lineer regülatör farkı ısıya çevirir. PWM'de D = t<sub>on</sub>/T her formülün başında.",
+    note:`${hn(26,27)}: gerilim bölücü, LM7805, PWM. ${hn(42)}: A–E sınıfları. Video yok, sayfalar kısa.`,
+    quiz:[
+     {q:"LM7805: giriş 12 V, çıkış 5 V, 1 A. Regülatörde ısıya giden güç?", o:["5 W","7 W","12 W"], a:1,
+      w:["5 W yüke giden güç.","Doğru: (12 − 5)·1 = 7 W. Verim yalnız %42.","12 W toplam güç."]},
+     {q:"Doluluk oranı D nedir?", o:["t<sub>off</sub>/T","t<sub>on</sub>/T","t<sub>on</sub>/t<sub>off</sub>"], a:1,
+      w:["Ters.","Doğru: anahtarın kapalı kaldığı oran.","Bu oran değil."]},
+     {q:"Yalnız V<sub>o</sub> &gt; 0, I<sub>o</sub> &gt; 0 bölgesinde çalışan kıyıcı hangi sınıftır?", o:["A","B","E"], a:0,
+      w:["Doğru: tek bölge (I). Buck böyledir.","B ikinci bölgede (akım ters, rejeneratif).","E dört bölgeli."]}
+    ]},
+  { id:"11.2", title:"Buck (alçaltan): sürekli akım", min:30, hp:[28,29,30,31,43,44,45,46,48],
+    why:"Volt-saniye dengesi: bobinin ortalama gerilimi sıfır. Bu tek fikirden V<sub>o</sub> = DV<sub>s</sub>, ΔI ve L<sub>min</sub> çıkıyor.",
+    video:{id:"HtwNxC7mc6M",s:2100,e:3480,src:"Başoğlu, 7. ders (Buck)",watch:["Anahtar kapalıyken v<sub>L</sub> = V<sub>s</sub> − V<sub>o</sub>, açıkken −V<sub>o</sub>.","Kesintili/kesintisiz sınırını hoca nasıl buluyor?"],warn:"Bu aralığın dakikaları kontrol edilmedi, ±2 dk kayabilir."},
+    note:`${hn(28,31)} ve ikinci anlatım ${hn(43,46)}.`,
+    quiz:[
+     {q:"Sürekli akımda buck çıkışı?", o:["V<sub>o</sub> = DV<sub>s</sub>","V<sub>o</sub> = V<sub>s</sub>/(1 − D)","V<sub>o</sub> = V<sub>s</sub>D/(1 − D)"], a:0,
+      w:["Doğru.","Bu boost.","Bu buck-boost (işaret hariç)."]},
+     {q:"Bobin akımı dalgalanması ΔI<sub>L</sub>?", o:["(V<sub>s</sub> − V<sub>o</sub>)DT/L","V<sub>s</sub>T/L","V<sub>o</sub>/R"], a:0,
+      w:["Doğru: t<sub>on</sub>'da di/dt = (V<sub>s</sub> − V<sub>o</sub>)/L, süre DT.","Bu çıkışı yok sayar.","Bu ortalama akım."]},
+     {q:"Bobin akımının ortalaması neye eşittir?", o:["Giriş akımı","Yük akımı V<sub>o</sub>/R","Sıfır"], a:1,
+      w:["Giriş akımı ortalaması D·I<sub>L</sub>.","Doğru: kondansatörün ortalama akımı sıfır.","Sıfır olan kondansatörün ortalaması."]},
+     {q:"Kesintisiz akım için en küçük L?", o:["L<sub>min</sub> = (1 − D)R/(2f)","L<sub>min</sub> = DR/f","L<sub>min</sub> = R/(2f)"], a:0,
+      w:["Doğru: I<sub>min</sub> = 0 sınırından.","Formül bu değil.","D'yi unutma."]}
+    ],
+    exam:{t:`Hocanın örneği (H48): V<sub>s</sub> = 50 V, D = 0.4, L = 400 μH, C = 100 μF, f = 20 kHz, R = 20 Ω. V<sub>o</sub>, I<sub>max</sub>, I<sub>min</sub>, ΔV<sub>o</sub>?`,
+      s:`V<sub>o</sub> = <b>20 V</b>, I<sub>o</sub> = 1 A. ΔI = (50 − 20)·0.4·50μ/400μ = 1.5 A ⇒ I<sub>max</sub> = <b>1.75 A</b>, I<sub>min</sub> = <b>0.25 A</b>. ΔV<sub>o</sub> = V<sub>o</sub>(1 − D)/(8LCf²) ≈ <b>94 mV</b>.`}},
+  { id:"11.3", title:"Buck: kesintili akım ve dalgalılık", min:20, hp:[32,33,47],
+    why:"L küçükse akım sıfıra iner ve V<sub>o</sub> artık DV<sub>s</sub> değildir. Sınavda “L kritikten küçük, V<sub>o</sub> kaç?” diye gelir.",
+    video:{id:"72JPldcmJbU",s:0,e:600,src:"Başoğlu, 12. ders (buck tasarımı)",watch:["Tasarımda önce L, sonra C seçiliyor. Sıraya dikkat et."]},
+    note:`${hn(32,33)}: kesintili akım, karakteristik, dalgalılık. ${hn(47)}: üç çeviricinin oranları.`,
+    quiz:[
+     {q:"Kesintili akımda bir periyotta kaç aralık vardır?", o:["2","3","4"], a:1,
+      w:["Kesintisizde 2.","Doğru: t<sub>on</sub>, akımın sıfıra indiği Δ<sub>1</sub>T ve akımın sıfır kaldığı Δ<sub>2</sub>T.","4 aralık yok."]},
+     {q:"Çıkış dalgalılığını azaltmak için hangisi işe yaramaz?", o:["f'yi artırmak","C'yi büyütmek","D'yi değiştirmeden R'yi değiştirmek"], a:2,
+      w:["f² ile azalır.","1/C ile azalır.","Doğru: ΔV<sub>o</sub>/V<sub>o</sub> = (1 − D)/(8LCf²), R içermez."]}
+    ]},
+  { id:"11.4", title:"Boost (yükselten): sürekli akım", min:30, hp:[34,35,36,49,50,51,53],
+    why:"Bobin t<sub>on</sub>'da enerji alır, t<sub>off</sub>'ta kaynakla birlikte çıkışa verir; çıkış girişten büyük olur.",
+    video:{id:"a1dygHse7xE",s:0,e:1980,src:"Başoğlu, 8. ders (Boost)",watch:["Anahtar kapalıyken diyot neden ters kutuplu?","Volt-saniye dengesinden V<sub>s</sub>/(1 − D)."],warn:"Bu aralığın dakikaları kontrol edilmedi, ±2 dk kayabilir."},
+    note:`${hn(34,36)} ve ikinci anlatım ${hn(49,51)}, ${hn(53)}.`,
+    quiz:[
+     {q:"Boost çıkışı?", o:["DV<sub>s</sub>","V<sub>s</sub>/(1 − D)","V<sub>s</sub>(1 − D)"], a:1,
+      w:["Bu buck.","Doğru: V<sub>s</sub>DT = (V<sub>o</sub> − V<sub>s</sub>)(1 − D)T.","Bu çıkışı düşürür."]},
+     {q:"Bobinin ortalama akımı?", o:["V<sub>o</sub>/R","V<sub>o</sub>/(R(1 − D))","V<sub>s</sub>/R"], a:1,
+      w:["Bu yük akımı; bobin daha fazlasını taşır.","Doğru: güç dengesi V<sub>s</sub>I<sub>L</sub> = V<sub>o</sub>²/R.","Formül bu değil."]},
+     {q:"Anahtar kapalıyken kondansatör akımı?", o:["0","−V<sub>o</sub>/R","i<sub>L</sub>"], a:1,
+      w:["Yük hâlâ akım çekiyor.","Doğru: diyot kesimde, yükü yalnız C besler.","i<sub>L</sub> anahtardan akar."]},
+     {q:"Doğru mu, yanlış mı? “Diyotun ortalama akımı yük akımına eşittir.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: C'nin ortalama akımı sıfır.","Aslında doğru."]}
+    ]},
+  { id:"11.5", title:"Boost: örnek ve kesintili akım", min:30, hp:[37,38,39,40,41,52,54,55],
+    why:"Hocanın tam çözümlü sayısal örneği. Sınavda aynı tip: D, I<sub>min</sub>/I<sub>max</sub>, I<sub>D</sub>, I<sub>C,etk</sub>.",
+    video:{id:"72JPldcmJbU",s:630,e:1120,src:"Başoğlu, 12. ders (boost örneği)",watch:["Önce D, sonra ortalama bobin akımı, sonra dalgalanma."],warn:"Bu aralığın dakikaları kontrol edilmedi, ±2 dk kayabilir."},
+    note:`${hn(37,38)}: örnek. ${hn(39,41)}: kesintili akım. ${hn(52)}: aynı örneğin ikinci anlatımı.`,
+    quiz:[
+     {q:"V<sub>s</sub> = 40 V, V<sub>o</sub> = 150 V. D?", o:["0.267","0.733","0.8"], a:1,
+      w:["Bu 1 − D.","Doğru: 1 − 40/150 = 0.733.","Hesap: 1 − V<sub>s</sub>/V<sub>o</sub>."]},
+     {q:"Kondansatörün etkin akımı neden önemli?", o:["Ortalaması sıfır olsa bile C'yi ısıtır","Çıkış gerilimini belirler","Diyotu korur"], a:0,
+      w:["Doğru: kondansatör seçiminde etkin akım (ripple current) sınırı var.","Çıkışı D belirler.","İlgisiz."]}
+    ],
+    exam:{t:`Hocanın örneği (H37–H38): V<sub>s</sub> = 40 V, V<sub>o</sub> = 150 V, R = 25 Ω, L = 200 μH, T = 200 μs, C sonsuz. D, I<sub>min</sub>, I<sub>max</sub>, I<sub>D,ort</sub>, I<sub>C,etk</sub>?`,
+      s:`D = <b>0.733</b>. I<sub>L</sub> = 150²/25/40 = 22.5 A, ΔI/2 = 40·0.733·200μ/(2·200μ) = 14.67 A ⇒ I<sub>min</sub> = <b>7.83 A</b>, I<sub>max</sub> = <b>37.17 A</b>. I<sub>D</sub> = 150/25 = <b>6 A</b>. I<sub>C,etk</sub> ≈ <b>10.87 A</b>.`}}
+  ],
+  summary:["Volt-saniye dengesi: buck V<sub>o</sub> = DV<sub>s</sub>, boost V<sub>o</sub> = V<sub>s</sub>/(1 − D), buck-boost V<sub>o</sub> = −DV<sub>s</sub>/(1 − D).",
+           "Buck: I<sub>L,ort</sub> = I<sub>o</sub>, ΔI = (V<sub>s</sub> − V<sub>o</sub>)DT/L. Boost: I<sub>L,ort</sub> = I<sub>o</sub>/(1 − D), ΔI = V<sub>s</sub>DT/L.",
+           "I<sub>min</sub> = 0 sınırı kritik L'yi verir; altında akım kesintili ve oran formülü geçersiz."],
+  mistake:"Kesintili akımda da V<sub>o</sub> = DV<sub>s</sub> kullanmak. Önce I<sub>min</sub> &gt; 0 mı kontrol et.",
+  stuck:"Bobini bir volan gibi düşün: akımı birden değişmez. Anahtar kapalıyken bobin uçlarına bir gerilim düşer ve akım doğrusal artar, açıkken ters gerilim düşer ve akım azalır. Kararlı hâlde artış ve azalış eşit olmak zorunda; yoksa akım her periyot büyür. Bu eşitlik (volt-saniye dengesi) tek başına çıkış gerilimini verir. Buck'ta bobin kaynakla yük arasında 'süzgeç', boost'ta ise kaynağa seri bir 'pompa'dır: önce enerji depolar, sonra kaynağın üstüne ekleyerek verir."
+},
+{ id:"h4", hoca:1, title:"Eviriciler (DA → AA)", pages:"Hoca notu H56–H74",
+  steps:[
+  { id:"12.1", title:"Yarım köprü evirici ve R-L akımı", min:25, hp:[56,57],
+    why:"Bütün eviricilerin temeli: iki anahtar sırayla açılıp yüke ±V<sub>s</sub>/2 verir. R-L yükte önce diyot, sonra anahtar iletir.",
+    note:`${hn(56,57)}. Evirici konusunda uygun Türkçe video bulamadım; sayfalar şekilli ve kısa.`,
+    quiz:[
+     {q:"Yarım köprüde çıkış gerilimi hangi değerleri alır?", o:["±V<sub>s</sub>","±V<sub>s</sub>/2","0 ve V<sub>s</sub>"], a:1,
+      w:["Tam köprüde ±V<sub>s</sub>.","Doğru: yük kondansatör orta noktasına bağlı.","Bu DC kıyıcı gibi."]},
+     {q:"R-L yükte Q<sub>1</sub> tetiklendiği anda akım hâlâ negatifse ne iletir?", o:["Q<sub>1</sub>","D<sub>1</sub>","Q<sub>2</sub>"], a:1,
+      w:["Q<sub>1</sub> ters yönde akım taşıyamaz.","Doğru: akım sıfırı geçene kadar D<sub>1</sub>, sonra Q<sub>1</sub>.","Q<sub>2</sub> kapatıldı."]},
+     {q:"Doğru mu, yanlış mı? “Aynı koldaki iki anahtar aynı anda açılmamalıdır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: kaynak kısa devre olur (shoot-through).","Aslında doğru."]}
+    ]},
+  { id:"12.2", title:"Harmonikler, push-pull", min:20, hp:[58,59,60,61],
+    why:"Kare dalganın Fourier serisi: yalnız tek harmonikler, genlik 1/n. Endüktans yüksek harmonik akımları daha da küçültür.",
+    note:`${hn(58,60)}: Fourier, temel bileşen, harmonik empedans. ${hn(61)}: push-pull.`,
+    quiz:[
+     {q:"±V<sub>s</sub>/2 kare dalganın b<sub>n</sub>'si?", o:["2V<sub>s</sub>/(nπ), n tek","4V<sub>s</sub>/(nπ), n çift","V<sub>s</sub>/n, tüm n"], a:0,
+      w:["Doğru (±V<sub>s</sub> için 4V<sub>s</sub>/(nπ)).","Çift harmonik yok (yarım dalga simetrisi).","Katsayı π içerir ve çiftler yok."]},
+     {q:"Temel bileşenin etkin değeri?", o:["0.45V<sub>s</sub>","0.5V<sub>s</sub>","0.707V<sub>s</sub>"], a:0,
+      w:["Doğru: (2V<sub>s</sub>/π)/√2 ≈ 0.45V<sub>s</sub>.","Bu kare dalganın kendi etkin değeri.","Yanlış katsayı."]},
+     {q:"Neden 3. harmonik akımı 3. harmonik geriliminden oransal olarak daha küçüktür?", o:["Z<sub>3</sub> = R + j3ωL daha büyük","3. harmonik gerilimi sıfır","Diyotlar keser"], a:0,
+      w:["Doğru: I<sub>n</sub> = V<sub>n</sub>/|Z<sub>n</sub>|.","Sıfır değil, 1/3'ü.","İlgisiz."]}
+    ]},
+  { id:"12.3", title:"PWM türleri", min:30, hp:[62,63,64,65,66,67],
+    why:"Çıkış genliğini ve harmonikleri ayarlamanın yolu PWM. m<sub>a</sub> ve m<sub>f</sub> tanımları ve tek darbede δ etkisi sınavlık.",
+    note:`${hn(62,63)}: tek darbe. ${hn(64)}: çok darbe. ${hn(65,67)}: sinüs PWM, unipolar/bipolar, modifiye PWM.`,
+    quiz:[
+     {q:"Genlik modülasyon oranı m<sub>a</sub>?", o:["V<sub>ref</sub>/V<sub>taşıyıcı</sub>","f<sub>taşıyıcı</sub>/f<sub>ref</sub>","V<sub>s</sub>/V<sub>o</sub>"], a:0,
+      w:["Doğru. m<sub>a</sub> &gt; 1 aşırı modülasyon.","Bu m<sub>f</sub>.","İlgisiz."]},
+     {q:"Tek darbeli PWM'de δ = 120° seçilirse hangi harmonik yok olur?", o:["3.","5.","7."], a:0,
+      w:["Doğru: b<sub>n</sub> ∝ sin(nδ/2), n = 3'te sin180° = 0.","5. için δ = 72° gerekir.","7. değil."]},
+     {q:"Tek darbeli PWM'de V<sub>o,etk</sub>?", o:["V<sub>s</sub>√(δ/π)","V<sub>s</sub>δ/π","V<sub>s</sub>/√2"], a:0,
+      w:["Doğru.","Kökü unutma.","Bu sinüsün etkin değeri."]},
+     {q:"Doğru mu, yanlış mı? “Unipolar PWM'de çıkış +V<sub>s</sub>, 0 ve −V<sub>s</sub> değerlerini alır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: bipolarda yalnız ±V<sub>s</sub>.","Aslında doğru."]}
+    ]},
+  { id:"12.4", title:"Üç fazlı evirici (180°, 120°) ve çok seviyeli", min:30, hp:[68,69,70,71,72,73,74],
+    why:"Her 60°'de bir anahtar değişir. Her aralık için yük devresini çizip faz gerilimini yazmak bütün sorunun çözümü.",
+    note:`${hn(68,71)}: 180° iletim. ${hn(72,73)}: 120° iletim. ${hn(74)}: çok seviyeli.`,
+    quiz:[
+     {q:"180° iletimde her an kaç anahtar iletir?", o:["2","3","6"], a:1,
+      w:["Bu 120° iletim.","Doğru: üç kolun her birinden bir tane.","Kısa devre olur."]},
+     {q:"180° iletimde faz gerilimi (v<sub>an</sub>) hangi değerleri alır?", o:["±V<sub>s</sub>/3, ±2V<sub>s</sub>/3","±V<sub>s</sub>/2, 0","±V<sub>s</sub>"], a:0,
+      w:["Doğru: paralel iki faz V<sub>s</sub>/3, tek kalan 2V<sub>s</sub>/3.","Bu 120° iletim.","Bu hat gerilimi v<sub>ab</sub>."]},
+     {q:"180° iletimde hat gerilimi v<sub>ab</sub>?", o:["±V<sub>s</sub> ve 0, 120°'lik bloklar","Altı basamaklı","Kare dalga ±V<sub>s</sub>/2"], a:0,
+      w:["Doğru.","Altı basamaklı olan faz gerilimi.","Yanlış."]},
+     {q:"k kondansatörlü çok seviyeli eviricide her kondansatörün gerilimi?", o:["V<sub>s</sub>/k","V<sub>s</sub>","kV<sub>s</sub>"], a:0,
+      w:["Doğru: seri k kondansatör DC barayı böler.","Tümü değil.","Toplam V<sub>s</sub>'yi aşamaz."]}
+    ],
+    exam:{t:`Kendin çöz: V<sub>s</sub> = 600 V, 180° iletim, dengeli yıldız R yük. 5-6-1 aralığında v<sub>an</sub>, v<sub>bn</sub>, v<sub>cn</sub> ve hat geriliminin etkin değeri?`,
+      s:`a ve c üst baraya, b alt baraya bağlı: a∥c ile b seri. v<sub>an</sub> = v<sub>cn</sub> = <b>200 V</b>, v<sub>bn</sub> = <b>−400 V</b>. V<sub>H,etk</sub> = √(2/3)·600 ≈ <b>490 V</b>.`}}
+  ],
+  summary:["Yarım köprü ±V<sub>s</sub>/2, tam köprü ±V<sub>s</sub>; kare dalgada yalnız tek harmonikler, genlik 1/n.",
+           "PWM: m<sub>a</sub> = V<sub>ref</sub>/V<sub>taş</sub> genliği, m<sub>f</sub> harmoniklerin yerini belirler. Tek darbe: V<sub>s</sub>√(δ/π).",
+           "Üç fazlı 180°: 3 anahtar, v<sub>an</sub> = ±V<sub>s</sub>/3, ±2V<sub>s</sub>/3. 120°: 2 anahtar, ±V<sub>s</sub>/2 ve 0."],
+  mistake:"180° iletimde faz gerilimini ±V<sub>s</sub>/2 sanmak. Her aralıkta yük devresini (paralel/seri) çizip gerilim bölücüyle bul.",
+  stuck:"Evirici, doğrultucunun tersidir: DC'yi anahtarlarla sırayla yükün bir ucuna artı, sonra eksi olarak bağlarsın; yük AC görür. Kare dalga temel sinüs + tek harmoniklerdir. PWM, darbelerin genişliğini sinüse göre ayarlayarak bu harmonikleri yükseğe iter, orada bobin kolayca süzer. Üç fazlı evirici üç yarım köprüdür; 60°'lik her aralıkta hangi kolun üstte, hangisinin altta olduğunu yazarsan yük basit bir seri-paralel direnç devresine döner."
+}
+];
+CH.push(...HCH);
+
+const chNo = ci => CH[ci].hoca ? ci + 1 + FUTURE.length : ci + 1;
 const PG = {"1.1":[1],"1.2":[1],"1.3":[2,3],"1.4":[4,5],"1.5":[6],"1.6":[6],"2.1":[9],"2.2":[9],"2.3":[10,11,12,13],"2.5":[9]};
 CH.forEach(c => c.steps.forEach(s => s.pg = PG[s.id] || []));
 
@@ -368,6 +613,9 @@ function drawMinis(){
 }
 window.addEventListener("resize", () => { if (view.name === "step") drawMinis(); });
 function pgHTML(s){
+  if (s.hp) return `<details class="pgs" ${s.video ? "" : "open"}><summary>📄 Hocanın notunda bu konu (H${s.hp.join(", H")})</summary>
+    ${s.hp.map(p => { const u = `GE_Yol_img/hoca_${String(p).padStart(2,"0")}.jpg?v=1`; return `<div class="pg"><a href="${u}" target="_blank"><img loading="lazy" src="${u}" alt="Hoca notu H${p}"></a><div class="mut" style="font-size:13px">H${p} · büyütmek için dokun</div></div>`; }).join("")}
+  </details>`;
   if (!s.pg.length) return "";
   return `<details class="pgs" ${s.video ? "" : "open"}><summary>📄 Temiz notta bu konu (s.${s.pg.join(", ")})</summary>
     ${s.pg.map(p => { const u = `GE_Yol_img/not_${String(p).padStart(2,"0")}.jpg?v=2`; return `<div class="pg"><a href="${u}" target="_blank"><img loading="lazy" src="${u}" alt="Temiz not s.${p}" onerror="this.closest('.pg').innerHTML='<p class=mut>Not görüntüsü bu sürümde yok.</p>'"></a><div class="mut" style="font-size:13px">s.${p} · büyütmek için dokun</div></div>`; }).join("")}
@@ -426,16 +674,16 @@ function home(){
     card = `<div class="card now">
       <div class="lbl">ŞİMDİ YAP</div>
       <h2>${s.title}</h2>
-      <span class="pill">⏱ ${s.min} dk</span><span class="pill">Bölüm ${s.ci+1} · adım ${s.si+1}/${c.steps.length}</span>
+      <span class="pill">⏱ ${s.min} dk</span><span class="pill">Bölüm ${chNo(s.ci)} · adım ${s.si+1}/${c.steps.length}</span>
       <div style="margin-top:10px;font-weight:600">${s.video ? `▶ İzle ${Math.round((s.video.e-s.video.s)/60)} dk → ` : "📄 Oku → "}✎ Çöz ${s.quiz.length} soru${s.qvid ? " → 🎯 hocanın sınav sorusu" : s.exam ? " → 🎯 sınav tipi soru" : ""}</div>
       <div class="why"><b>Neden:</b> ${s.why}</div>
       <button class="big" onclick="go({name:'step',id:'${s.id}'})">Başla</button>
-      <div class="mut" style="margin-top:10px">Bölüm ${s.ci+1}: ${c.title}</div>
+      <div class="mut" style="margin-top:10px">Bölüm ${chNo(s.ci)}: ${c.title}</div>
       <div class="bar"><i style="width:${100*cd/c.steps.length}%"></i></div>
     </div>`;
   } else {
-    card = `<div class="card now"><div class="lbl">ŞİMDİLİK BU KADAR</div><h2>İlk iki bölüm bitti 🎉</h2>
-      <p>Sıradaki bölümler (yarım dalga R, RL, R-E…) henüz hazırlanmadı. Bu sayfayı beğendiysen, Claude'a “kalan bölümleri de yap” demen yeterli.</p></div>`;
+    card = `<div class="card now"><div class="lbl">ŞİMDİLİK BU KADAR</div><h2>Hazır bölümlerin hepsi bitti 🎉</h2>
+      <p>Defterin 3–7. bölümleri (yarım dalga, tam dalga, köprü) henüz hazırlanmadı. Claude'a “kalan bölümleri de yap” demen yeterli.</p></div>`;
   }
   return header() + card + `<div class="row"><button onclick="go({name:'map'})">Tüm yolu göster</button></div>`;
 }
@@ -493,7 +741,7 @@ function stepView(id){
      <div id="qv2"><button class="big" onclick="this.parentNode.innerHTML='<div class=sol>${s.qvid.a.replace(/'/g,"&#39;")}</div>'+emb('${s.qvid.id}',${s.qvid.ss},${s.qvid.se})">Denedim → hocanın çözümünü oynat (${mmss(s.qvid.ss)}–${mmss(s.qvid.se)})</button></div>
    </div>` : "";
   return `<button class="link" onclick="go({name:'home'})">← Geri</button>
-   <div class="mut">Bölüm ${s.ci+1} · adım ${s.si+1}/${c.steps.length} · ⏱ ${s.min} dk</div>
+   <div class="mut">Bölüm ${chNo(s.ci)} · adım ${s.si+1}/${c.steps.length} · ⏱ ${s.min} dk</div>
    <h2>${s.title}</h2>
    ${watch}${draw}${quiz}${note}${exam}${qv}
    <div class="card"><button class="link" onclick="this.nextElementSibling.classList.toggle('hide')">Takıldım, bana sezgisel anlat</button>
@@ -522,22 +770,25 @@ function finish(id){
 
 function chapterEnd(ci){
   const c = CH[ci], nxt = CH[ci+1] || null;
-  return header() + `<div class="card now"><div class="lbl">BÖLÜM ${ci+1} BİTTİ</div><h2>${c.title}</h2>
+  return header() + `<div class="card now"><div class="lbl">BÖLÜM ${chNo(ci)} BİTTİ</div><h2>${c.title}</h2>
     <b>Aklında kalması gereken üç şey</b><ul class="sum">${c.summary.map(x => `<li>${x}</li>`).join("")}</ul>
     <div class="mist"><b>En sık yapılan hata:</b> ${c.mistake}</div>
-    <p class="mut">${nxt ? `Sırada: Bölüm ${ci+2}, ${nxt.title}.` : "Sıradaki bölümler hazırlanınca burada açılacak."}</p>
+    <p class="mut">${nxt ? `Sırada: Bölüm ${chNo(ci+1)}, ${nxt.title}.` : "Sıradaki bölümler hazırlanınca burada açılacak."}</p>
     <button class="big" onclick="S.seenEnd['${c.id}']=1;save();go({name:'home'})">Devam</button></div>`;
 }
 
 function mapView(){
   const ns = nextStep();
-  let h = CH.map((c, ci) => `<div class="ch"><b>Bölüm ${ci+1}. ${c.title}</b> <span class="mut">${c.pages}</span>` +
+  const chH = (c, ci) => `<div class="ch"><b>Bölüm ${chNo(ci)}. ${c.title}</b> <span class="mut">${c.pages}</span>` +
     c.steps.map(s => { const d = S.done[s.id], cur = ns && ns.id === s.id;
-      return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${ci+1}.${c.steps.indexOf(s)+1} ${s.title} <span class="mut">· ${s.min} dk</span></span>${d || cur ? `<button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button>` : ""}</div>`; }).join("") +
-    `</div>`).join("");
-  h += FUTURE.map((f, i) => `<div class="ch lock"><b>Bölüm ${CH.length+i+1}. ${f.title}</b> <span class="mut">${f.pages} · ~${f.est} adım · hazırlanıyor</span></div>`).join("");
+      return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${chNo(ci)}.${c.steps.indexOf(s)+1} ${s.title} <span class="mut">· ${s.min} dk</span></span>${d || cur || c.hoca ? `<button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button>` : ""}</div>`; }).join("") +
+    `</div>`;
+  let h = CH.map((c, ci) => c.hoca ? "" : chH(c, ci)).join("");
+  h += FUTURE.map((f, i) => `<div class="ch lock"><b>Bölüm ${i+3}. ${f.title}</b> <span class="mut">${f.pages} · ~${f.est} adım · hazırlanıyor</span></div>`).join("");
+  h += `<div class="ch"><b>Hocanın notları (2025)</b> <span class="mut">Defterinin bittiği yerden sonrası. Bu bölümleri sırası gelmeden de açabilirsin.</span></div>`;
+  h += CH.map((c, ci) => c.hoca ? chH(c, ci) : "").join("");
   return `<button class="link" onclick="go({name:'home'})">← Geri</button><h2>Tüm yol</h2>
-    <p class="mut">Sıra, notların sırasını ve vize kapsamını izliyor. Videolar tam dakikasından açılıyor. Not sayfaları v1.5 PDF'teki numaralar.</p>
+    <p class="mut">Sıra, notların sırasını ve vize kapsamını izliyor. Videolar tam dakikasından açılıyor. Not sayfaları: s. = defterin v1.5 PDF'i, H = hocanın notlarının temiz PDF'i.</p>
     <div class="card map">${h}</div>`;
 }
 
@@ -552,7 +803,7 @@ function settings(){
 function render(){
   app.innerHTML = view.name === "step" ? stepView(view.id) : view.name === "map" ? mapView() : view.name === "settings" ? settings() : home();
   if (view.name === "step") drawMinis();
-  if (WEB) app.querySelectorAll('a[href^="ELK331"],a[href^="Ornek_"]').forEach(x => { x.removeAttribute("href"); x.removeAttribute("target"); x.title = "PDF bilgisayarındaki Guc_Elektronigi klasöründe"; x.style.textDecoration = "none"; x.style.fontWeight = "600"; });
+  if (WEB) app.querySelectorAll('a[href^="ELK331"],a[href^="Ornek_"],a[href^="Hoca_"]').forEach(x => { x.removeAttribute("href"); x.removeAttribute("target"); x.title = "PDF bilgisayarındaki Guc_Elektronigi klasöründe"; x.style.textDecoration = "none"; x.style.fontWeight = "600"; });
 }
 render();
 </script>

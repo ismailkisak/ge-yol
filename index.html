@@ -55,6 +55,15 @@ ul.sum{padding-left:20px;margin:6px 0}ul.sum li{margin:4px 0}
 input[type=date]{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 .f{font-family:"Cambria Math","Times New Roman",serif;font-style:italic}
 .hide{display:none}
+.sim label{font-size:15px}.sim select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.sl{display:block;margin-top:8px}.sl input{width:100%}
+.simcv{width:100%;height:300px;display:block;margin-top:10px}
+.opts.imgs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.imgopt{display:flex;flex-direction:column;gap:4px;padding:6px!important;text-align:center!important}
+.imgopt canvas{width:100%;height:70px}
+.pgs{margin-top:12px}.pgs summary{cursor:pointer;font-weight:600;padding:6px 0}
+.pg{margin:8px 0}.pg img{width:100%;border-radius:8px;border:1px solid var(--line);background:#fff}.pg button{margin-top:4px;font-size:14px;padding:6px 10px}
+@media(min-width:1000px){main{max-width:1100px}.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.wgrid .pgs{margin-top:0;max-height:85vh;overflow:auto}}
 .vid{display:block;position:relative;width:100%;aspect-ratio:16/9;margin:10px 0 4px;background:#000;border-radius:10px;overflow:hidden}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
 .thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e62117;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap}
@@ -233,6 +242,139 @@ const FUTURE = [
  {title:"Üç faz yarım dalga", pages:"s.68", est:2}
 ];
 
+/* ---------- GRAFİK ADIMLARI VE DEFTER SAYFALARI ---------- */
+const RULE = ["<b>Kaynağı çiz:</b> v<sub>s</sub> = V<sub>m</sub>sin ωt, ince kesik çizgi.",
+  "<b>İletime giriş:</b> diyot v<sub>s</sub> &gt; E olunca; tristör α'da (o an v<sub>s</sub> &gt; E ise).",
+  "<b>İletimde:</b> v<sub>o</sub> = v<sub>s</sub>. Akım yükün denkleminden çıkar.",
+  "<b>Kesime giriş:</b> akım sıfıra inince. R yükte π'de, RL yükte β'da. Serbest geçiş diyodu varsa v<sub>s</sub> &lt; 0 olunca akımı D<sub>m</sub> devralır ve v<sub>o</sub> = 0 olur.",
+  "<b>Kesimde:</b> akım yok, v<sub>o</sub> = E (E yoksa 0)."];
+const DRAW1 = { id:"1.6", title:"Grafiği sen çiz: yarım dalga R ve RL", min:15, draw:{sw:"D", load:"R", a:0, X:1, e:0.3},
+  why:"Bölüm 3'ten itibaren her soru “v<sub>o</sub> ve i<sub>o</sub>'yu çiz” diye başlıyor. Burada sürgüyle oynayıp çizim kuralını ezberden değil, görerek öğreniyorsun.",
+  note:`Simülatörde önce <b>R</b>, sonra <b>RL</b> seç ve ωL/R'yi 0'dan 3'e kaydır. β'nın nasıl büyüdüğünü izle. Bölüm 1'deki RL geçici rejimin doğrultucudaki hâli bu.`,
+  quiz:[
+   {q:"Diyot ve saf R yük. v<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"D",load:"RL",X:1},{sw:"D",load:"RLD",X:1}], show:"vo", o:["A","B","C"], a:0,
+    w:["Doğru: R yükte akım v<sub>s</sub> ile birlikte π'de sıfırlanır. π–2π arası v<sub>o</sub> = 0.","Bu RL yük: bobin akımı π'den sonra da sürdürür, v<sub>o</sub> kısa süre negatif olur. Saf R'de bobin yok.","Bu serbest geçiş diyotlu RL. Saf R'de akım zaten π'de biter, D<sub>m</sub>'ye gerek kalmaz."]},
+   {q:"Diyot ve RL yük, ωL/R = 1. Yük akımı i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"D",load:"RL",X:1},{sw:"D",load:"RLD",X:1}], show:"i", o:["A","B","C"], a:1,
+    w:["Bu saf R: akım π'de biter. Bobin varken akım birden sıfırlanamaz.","Doğru: akım π'yi geçer, β ≈ 225°'de sıfıra iner, sonra bir sonraki periyoda kadar sıfır kalır.","Bu serbest geçiş diyotlu devre: akım π'den sonra D<sub>m</sub> üzerinden yavaş söner. Soruda D<sub>m</sub> yok."]}
+  ]};
+const DRAW2 = { id:"2.5", title:"Grafiği sen çiz: tristör ve α", min:15, draw:{sw:"T", load:"R", a:60, X:1, e:0.3},
+  why:"Tristörde çizimin tek farkı iletimin α'da başlaması. Bitişi yine akım belirliyor. Bu adımda bunu sürgüyle görüyorsun.",
+  note:`Simülatörde tristörü seç, α'yı 0'dan 150°'ye kaydır. Sonra yükü RL yap ve <b>serbest geçiş diyotlu</b> ile karşılaştır.`,
+  quiz:[
+   {q:"Tristör, R yük, α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"R",a:60},{sw:"D",load:"R"},{sw:"T",load:"RL",X:1,a:60}], show:"vo", o:["A","B","C"], a:0,
+    w:["Doğru: SCR 60°'de açılır, R yükte akım π'de sıfırlanınca kapanır.","Bu diyotlu devre: iletim 0'da başlıyor. Tristörde α'yı beklemek gerekir.","Bu RL yük: v<sub>o</sub> π'den sonra negatife iniyor. Saf R'de böyle olmaz."]},
+   {q:"Tristör, RL yük (ωL/R = 1), α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"R",a:60},{sw:"T",load:"RL",X:1,a:60},{sw:"T",load:"RLD",X:1,a:60}], show:"vo", o:["A","B","C"], a:1,
+    w:["Bu saf R: π'de bitiyor. Bobin akımı sürdürdüğü için SCR π'de kapanamaz.","Doğru: SCR β'ya kadar iletir, π–β arası v<sub>o</sub> = v<sub>s</sub> &lt; 0.","Bu serbest geçiş diyotlu devre: π'den sonra v<sub>o</sub> = 0. Soruda D<sub>m</sub> yok."]},
+   {q:"Tristör, RL yük ve serbest geçiş diyodu, α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",X:1,a:60},{sw:"T",load:"RLD",X:1,a:60},{sw:"D",load:"R"}], show:"vo", o:["A","B","C"], a:1,
+    w:["Bu D<sub>m</sub>'siz hâl: negatif kısım var. D<sub>m</sub> bu negatif kısmı keser.","Doğru: v<sub>s</sub> negatife dönünce akım D<sub>m</sub>'ye geçer, v<sub>o</sub> = 0 olur. Negatif kısım yok, ortalama artar.","Bu diyotlu saf R devre: iletim 0'da başlıyor."]}
+  ]};
+CH[0].steps.push(DRAW1);
+CH[1].steps.splice(3, 0, DRAW2);
+const PG = {"1.1":[1],"1.2":[1],"1.3":[2,3],"1.4":[4,5],"1.5":[6],"1.6":[6],"2.1":[9],"2.2":[9],"2.3":[10,11,12,13],"2.5":[9]};
+CH.forEach(c => c.steps.forEach(s => s.pg = PG[s.id] || []));
+
+/* ---------- SİMÜLATÖR (V_m = 1, R = 1; açılar derece) ---------- */
+function simulate(cfg){
+  const hasL = /L/.test(cfg.load), hasE = /E/.test(cfg.load), fw = cfg.load === "RLD";
+  const X = hasL ? Math.max(cfg.X, 0) : 0, e = hasE ? cfg.e : 0, al = (cfg.sw === "T" ? cfg.a : 0) * Math.PI / 180;
+  const N = 720, d = 2*Math.PI/N, cyc = Math.min(40, 4 + Math.ceil(5*X/(2*Math.PI)));
+  let i = 0, m = 0; const out = {th:[], vs:[], vo:[], i:[], m:[]}; const start = (cyc - 2) * N;
+  let beta = null, on = null;
+  for (let k = 0; k <= cyc*N; k++){
+    const th = k*d, ph = th % (2*Math.PI), vs = Math.sin(th);
+    if (m !== 1){
+      const cond = vs > (m === 2 ? 0 : e) && vs > e - 1e-9;
+      const gate = cfg.sw === "D" ? true : (k % N) === Math.round(al/d) % N;
+      if (cond && gate){ m = 1; if (k >= start && on === null) on = (k-start)*d; }
+    }
+    if (m === 1 && fw && vs < 0){ m = 2; }
+    const u = m === 1 ? vs - e : -e;
+    if (m !== 0){
+      if (X < 1e-6){ i = Math.max(0, u); if (u <= 0){ i = 0; if (m && k >= start && beta === null && on !== null) beta = (k-start)*d; m = 0; } }
+      else { i = u + (i - u)*Math.exp(-d/X); if (i <= 0){ i = 0; if (k >= start && beta === null && on !== null) beta = (k-start)*d; m = 0; } }
+    }
+    if (k >= start){ out.th.push((k-start)*d); out.vs.push(vs); out.vo.push(m === 1 ? vs : m === 2 ? 0 : e); out.i.push(i); out.m.push(m); }
+  }
+  const n1 = N; let sv = 0, si = 0; for (let k = 0; k < n1; k++){ sv += out.vo[k]; si += out.i[k]; }
+  out.Vo = sv/n1; out.Io = si/n1; out.beta = beta; out.on = on; out.e = e; out.hasE = hasE; out.cfg = cfg;
+  return out;
+}
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function plot(cv, r, mini, show){
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const fg = css("--fg"), mut = css("--mut"), line = css("--line"), acc = css("--acc"), bad = css("--bad");
+  const panels = mini ? [show] : ["vo", "i"], L = mini ? 6 : 30, Rr = 6, T = mini ? 4 : 8, gap = mini ? 0 : 22;
+  const ph = (H - T - (mini ? 4 : 22) - gap*(panels.length-1)) / panels.length, x = t => L + (W - L - Rr) * t / (4*Math.PI);
+  const imax = Math.max(0.05, ...r.i);
+  panels.forEach((p, pi) => {
+    const y0 = T + pi*(ph + gap), isV = p === "vo";
+    const lo = isV ? -1.05 : 0, hi = isV ? 1.05 : imax*1.15, y = v => y0 + ph*(1 - (v - lo)/(hi - lo));
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y(0)); g.lineTo(W - Rr, y(0)); g.stroke();
+    if (!mini){ g.fillStyle = mut; g.font = "12px system-ui"; g.fillText(isV ? "v" : "i", 4, y0 + 12); g.font = "9px system-ui"; g.fillText(isV ? "o" : "o", 11, y0 + 15); }
+    for (let k = 1; k <= 4; k++){ g.strokeStyle = line; g.setLineDash([2,3]); g.beginPath(); g.moveTo(x(k*Math.PI), y0); g.lineTo(x(k*Math.PI), y0 + ph); g.stroke(); g.setLineDash([]); }
+    if (isV){
+      g.fillStyle = bad + "33"; g.beginPath(); let inn = false;
+      r.th.forEach((t, k) => { const v = r.vo[k]; if (v < 0 && r.m[k] === 1){ if (!inn){ g.moveTo(x(t), y(0)); inn = true; } g.lineTo(x(t), y(v)); } else if (inn){ g.lineTo(x(t), y(0)); g.closePath(); g.fill(); g.beginPath(); inn = false; } }); if (inn){ g.lineTo(x(r.th[r.th.length-1]), y(0)); g.closePath(); g.fill(); }
+      g.strokeStyle = mut; g.setLineDash([4,3]); g.lineWidth = 1; g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(r.vs[k])) : g.moveTo(x(t), y(r.vs[k]))); g.stroke(); g.setLineDash([]);
+      if (r.hasE){ g.strokeStyle = bad; g.setLineDash([6,4]); g.beginPath(); g.moveTo(L, y(r.e)); g.lineTo(W - Rr, y(r.e)); g.stroke(); g.setLineDash([]); if (!mini){ g.fillStyle = bad; g.font = "11px system-ui"; g.fillText("E", W - Rr - 10, y(r.e) - 3); } }
+    }
+    g.strokeStyle = isV ? acc : "#e07b24"; g.lineWidth = mini ? 1.6 : 2; g.beginPath();
+    r.th.forEach((t, k) => { const v = isV ? r.vo[k] : r.i[k]; k ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v)); }); g.stroke();
+  });
+  if (!mini){
+    g.fillStyle = mut; g.font = "11px system-ui"; const yb = H - 6;
+    ["π","2π","3π","4π"].forEach((s, k) => g.fillText(s, x((k+1)*Math.PI) - 6, yb));
+    const mark = (t, s, col) => { if (t == null) return; g.strokeStyle = col; g.setLineDash([3,3]); g.beginPath(); g.moveTo(x(t), T); g.lineTo(x(t), H - 18); g.stroke(); g.setLineDash([]); g.fillStyle = col; g.font = "bold 12px system-ui"; g.fillText(s, x(t) + 3, T + 12); };
+    if (r.cfg.sw === "T") mark(r.on, "α", acc);
+    else if (r.on > 0.01) mark(r.on, "θ₁", acc);
+    mark(r.beta, "β", "#e07b24");
+  }
+}
+const SIM = {};
+function simHTML(id, d){
+  SIM[id] = SIM[id] || {...d};
+  const c = SIM[id];
+  const opt = (v, t) => `<option value="${v}" ${c.load === v ? "selected" : ""}>${t}</option>`;
+  return `<div class="card sim">
+    <div class="row" style="align-items:center">
+      <label>Anahtar <select onchange="SIM['${id}'].sw=this.value;simRun('${id}')"><option value="D" ${c.sw==="D"?"selected":""}>Diyot</option><option value="T" ${c.sw==="T"?"selected":""}>Tristör</option></select></label>
+      <label>Yük <select onchange="SIM['${id}'].load=this.value;simRun('${id}')">${opt("R","R")}${opt("RL","R-L")}${opt("RE","R-E")}${opt("RLE","R-L-E")}${opt("RLD","R-L + serbest geçiş diyodu")}</select></label>
+    </div>
+    <label class="sl">α = <b id="va-${id}">${c.a}°</b><input type="range" min="0" max="170" step="5" value="${c.a}" oninput="SIM['${id}'].a=+this.value;simRun('${id}')"></label>
+    <label class="sl">ωL/R = <b id="vx-${id}">${c.X}</b><input type="range" min="0" max="5" step="0.1" value="${c.X}" oninput="SIM['${id}'].X=+this.value;simRun('${id}')"></label>
+    <label class="sl">E/V<sub>m</sub> = <b id="ve-${id}">${c.e}</b><input type="range" min="0" max="0.9" step="0.05" value="${c.e}" oninput="SIM['${id}'].e=+this.value;simRun('${id}')"></label>
+    <canvas id="cv-${id}" class="simcv"></canvas>
+    <div class="mut" style="font-size:13px"><span style="color:var(--acc)">━ v<sub>o</sub></span> · <span>┅ v<sub>s</sub></span> · <span style="color:#e07b24">━ i<sub>o</sub></span> · <span style="color:var(--bad)">┅ E</span> · kırmızı taralı: v<sub>o</sub> &lt; 0</div>
+    <div id="rd-${id}" class="why" style="margin-bottom:0"></div>
+  </div>`;
+}
+function simRun(id){
+  const c = SIM[id], r = simulate(c), cv = document.getElementById("cv-" + id); if (!cv) return;
+  document.getElementById("va-" + id).textContent = c.a + "°" + (c.sw === "T" ? "" : " (diyotta etkisiz)");
+  document.getElementById("vx-" + id).textContent = c.X + (/L/.test(c.load) ? "" : " (yükte L yok)");
+  document.getElementById("ve-" + id).textContent = c.e + (/E/.test(c.load) ? "" : " (yükte E yok)");
+  plot(cv, r, false);
+  const deg = t => t == null ? "—" : Math.round(t*180/Math.PI) + "°";
+  const cont = r.i.every(v => v > 1e-6);
+  document.getElementById("rd-" + id).innerHTML = (r.on == null ? "Anahtar hiç iletime girmiyor (tetiklemede v<sub>s</sub> &lt; E)." :
+    `İletim ${deg(r.on)}'de başlıyor, ${cont ? "akım hiç sıfıra inmiyor (sürekli akım)" : `β = ${deg(r.beta)}'de bitiyor`}.`) +
+    ` V<sub>o,ort</sub> = <b>${r.Vo.toFixed(3)} V<sub>m</sub></b>, I<sub>o,ort</sub> = <b>${r.Io.toFixed(3)} V<sub>m</sub>/R</b>.`;
+}
+function drawMinis(){
+  document.querySelectorAll("canvas[data-mini]").forEach(cv => { const [id, qi, oi] = cv.dataset.mini.split(","); const q = ALL.find(x => x.id === id).quiz[+qi];
+    const c = Object.assign({sw:"D", load:"R", a:0, X:1, e:0.3}, q.img[+oi]); plot(cv, simulate(c), true, q.show); });
+  Object.keys(SIM).forEach(id => simRun(id));
+}
+window.addEventListener("resize", () => { if (view.name === "step") drawMinis(); });
+function pgHTML(s){
+  if (!s.pg.length) return "";
+  return `<details class="pgs" ${s.video ? "" : "open"}><summary>📓 Defterde bu konu (not s.${s.pg.join(", ")})</summary>
+    ${s.pg.map(p => `<div class="pg"><img loading="lazy" src="GE_Yol_img/not_${String(p).padStart(2,"0")}.jpg" alt="Temiz not s.${p}" onerror="this.parentNode.innerHTML='<p class=mut>Defter görüntüleri bu sürümde yok.</p>'">
+      <button onclick="const i=this.previousElementSibling;const o=i.src.includes('not_');i.src=i.src.replace(o?'not_':'defter_',o?'defter_':'not_');this.textContent=o?'Temiz nota dön':'Defterin aslı'">Defterin aslı</button></div>`).join("")}
+  </details>`;
+}
+
 /* ---------- DURUM ---------- */
 const KEY = "ge_yol_v1";
 let LS = null; try { LS = window.localStorage; LS.getItem(KEY); } catch(e) { LS = null; }
@@ -311,10 +453,11 @@ function qHTML(id, qi){
   const s = ALL.find(x => x.id === id), q = s.quiz[qi], st = (S.answers[id] || {})[qi] || {};
   const opts = q.o.map((o, oi) => {
     let cls = ""; if (st.tried && st.tried.includes(oi)) cls = oi === q.a ? "ok" : "no";
-    return `<button class="${cls}" onclick="pick('${id}',${qi},${oi})">${o}</button>`;
+    return q.img ? `<button class="${cls} imgopt" onclick="pick('${id}',${qi},${oi})"><b>${o}</b><canvas data-mini="${id},${qi},${oi}"></canvas></button>`
+                 : `<button class="${cls}" onclick="pick('${id}',${qi},${oi})">${o}</button>`;
   }).join("");
   const fb = st.last != null ? `<div class="fb ${st.last === q.a ? "ok" : "no"}">${st.last === q.a ? "✓ " : "✗ "}${q.w[st.last]}</div>` : "";
-  return `<p>${qi+1}. ${q.q}</p><div class="opts">${opts}</div>${fb}`;
+  return `<p>${qi+1}. ${q.q}</p><div class="opts ${q.img ? "imgs" : ""}">${opts}</div>${fb}`;
 }
 const allOk = id => { const s = ALL.find(x => x.id === id), A = S.answers[id] || {}; return s.quiz.every((q, qi) => A[qi] && A[qi].tried && A[qi].tried.includes(q.a)); };
 function finBtn(id){
@@ -328,16 +471,18 @@ function stepView(id){
   S.watched = S.watched || {};
   const open = !s.video || S.watched[id];
   let n = 0;
-  const watch = s.video ? `<h3>${++n}. İzle</h3><div class="card">
+  const watch = s.video ? `<h3>${++n}. İzle</h3><div class="card"><div class="wgrid"><div>
      <div class="mut">${s.video.src} · <b>${mmss(s.video.s)} → ${mmss(s.video.e)}</b> (${Math.round((s.video.e - s.video.s)/60)} dk). ${WEB ? "Video bu aralıkta durur." : ""}</div>
      ${emb(s.video.id, s.video.s, s.video.e)}
      ${s.video.warn ? `<div class="mut" style="font-size:14px">⚠ ${s.video.warn}</div>` : ""}
      <div class="why"><b>İzlerken dikkat et:</b><ul class="sum">${s.video.watch.map(w => `<li>${w}</li>`).join("")}</ul></div>
      ${s.video.alt ? `<div class="mut" style="font-size:14px">${s.video.alt}</div>` : ""}
+     </div><div>${pgHTML(s)}</div></div>
      ${open ? "" : `<button class="big" id="izl" onclick="watched('${id}')">İzledim → sorulara geç</button>`}
    </div>` : "";
+  const draw = s.draw ? `<h3>${++n}. Grafiği sen çiz</h3><div class="card"><b>Çizim kuralı</b><ol class="sum">${RULE.map(x => `<li>${x}</li>`).join("")}</ol></div>${simHTML(id, s.draw)}` : "";
   const quiz = `<h3>${++n}. Çöz</h3>${open ? "" : `<div class="card mut" id="czl">🔒 ${s.quiz.length} soru, videoyu izleyip “İzledim”e basınca açılır.</div>`}<div id="cz" class="${open ? "" : "hide"}"><div class="card">${s.quiz.map((q, qi) => `<div class="q" id="q${qi}">${qHTML(id, qi)}</div>`).join("")}</div></div>`;
-  const note = `<h3>${++n}. Notta</h3><div class="card">${s.note}</div>`;
+  const note = `<h3>${++n}. Notta</h3><div class="card">${s.note}${s.video ? "" : pgHTML(s)}</div>`;
   const exam = s.exam ? `<h3>Sınav tipi: kendin çöz</h3><div class="card"><div>${s.exam.t}</div>
      <button class="link" onclick="this.nextElementSibling.classList.toggle('hide')">Çözümü göster</button>
      <div class="sol hide">${s.exam.s}</div></div>` : "";
@@ -351,7 +496,7 @@ function stepView(id){
   return `<button class="link" onclick="go({name:'home'})">← Geri</button>
    <div class="mut">Bölüm ${s.ci+1} · adım ${s.si+1}/${c.steps.length} · ⏱ ${s.min} dk</div>
    <h2>${s.title}</h2>
-   ${watch}${quiz}${note}${exam}${qv}
+   ${watch}${draw}${quiz}${note}${exam}${qv}
    <div class="card"><button class="link" onclick="this.nextElementSibling.classList.toggle('hide')">Takıldım, bana sezgisel anlat</button>
      <div class="stuck hide">${c.stuck}</div></div>
    <div id="fin">${finBtn(id)}</div>`;
@@ -360,14 +505,14 @@ function stepView(id){
 function watched(id){
   S.watched = S.watched || {}; S.watched[id] = 1; save();
   document.getElementById("izl").remove(); document.getElementById("czl")?.remove();
-  const cz = document.getElementById("cz"); cz.classList.remove("hide"); cz.scrollIntoView({behavior:"smooth"});
+  const cz = document.getElementById("cz"); cz.classList.remove("hide"); drawMinis(); cz.scrollIntoView({behavior:"smooth"});
 }
 function pick(id, qi, oi){
   const A = S.answers[id] || (S.answers[id] = {});
   const st = A[qi] || (A[qi] = {tried:[]});
   if (!st.tried.includes(oi)) st.tried.push(oi);
   st.last = oi; save();
-  document.getElementById("q" + qi).innerHTML = qHTML(id, qi);
+  document.getElementById("q" + qi).innerHTML = qHTML(id, qi); drawMinis();
   document.getElementById("fin").innerHTML = finBtn(id);
 }
 function finish(id){
@@ -389,7 +534,7 @@ function mapView(){
   const ns = nextStep();
   let h = CH.map((c, ci) => `<div class="ch"><b>Bölüm ${ci+1}. ${c.title}</b> <span class="mut">${c.pages}</span>` +
     c.steps.map(s => { const d = S.done[s.id], cur = ns && ns.id === s.id;
-      return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${s.id} ${s.title} <span class="mut">· ${s.min} dk</span></span>${d || cur ? `<button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button>` : ""}</div>`; }).join("") +
+      return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${ci+1}.${c.steps.indexOf(s)+1} ${s.title} <span class="mut">· ${s.min} dk</span></span>${d || cur ? `<button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button>` : ""}</div>`; }).join("") +
     `</div>`).join("");
   h += FUTURE.map((f, i) => `<div class="ch lock"><b>Bölüm ${CH.length+i+1}. ${f.title}</b> <span class="mut">${f.pages} · ~${f.est} adım · hazırlanıyor</span></div>`).join("");
   return `<button class="link" onclick="go({name:'home'})">← Geri</button><h2>Tüm yol</h2>
@@ -407,6 +552,7 @@ function settings(){
 
 function render(){
   app.innerHTML = view.name === "step" ? stepView(view.id) : view.name === "map" ? mapView() : view.name === "settings" ? settings() : home();
+  if (view.name === "step") drawMinis();
   if (WEB) app.querySelectorAll('a[href^="ELK331"],a[href^="Ornek_"]').forEach(x => { x.removeAttribute("href"); x.removeAttribute("target"); x.title = "PDF bilgisayarındaki Guc_Elektronigi klasöründe"; x.style.textDecoration = "none"; x.style.fontWeight = "600"; });
 }
 render();

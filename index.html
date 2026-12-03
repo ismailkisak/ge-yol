@@ -369,9 +369,8 @@ function drawMinis(){
 window.addEventListener("resize", () => { if (view.name === "step") drawMinis(); });
 function pgHTML(s){
   if (!s.pg.length) return "";
-  return `<details class="pgs" ${s.video ? "" : "open"}><summary>📓 Defterde bu konu (not s.${s.pg.join(", ")})</summary>
-    ${s.pg.map(p => `<div class="pg"><img loading="lazy" src="GE_Yol_img/not_${String(p).padStart(2,"0")}.jpg" alt="Temiz not s.${p}" onerror="this.parentNode.innerHTML='<p class=mut>Defter görüntüleri bu sürümde yok.</p>'">
-      <button onclick="const i=this.previousElementSibling;const o=i.src.includes('not_');i.src=i.src.replace(o?'not_':'defter_',o?'defter_':'not_');this.textContent=o?'Temiz nota dön':'Defterin aslı'">Defterin aslı</button></div>`).join("")}
+  return `<details class="pgs" ${s.video ? "" : "open"}><summary>📄 Temiz notta bu konu (s.${s.pg.join(", ")})</summary>
+    ${s.pg.map(p => { const u = `GE_Yol_img/not_${String(p).padStart(2,"0")}.jpg`; return `<div class="pg"><a href="${u}" target="_blank"><img loading="lazy" src="${u}" alt="Temiz not s.${p}" onerror="this.closest('.pg').innerHTML='<p class=mut>Not görüntüsü bu sürümde yok.</p>'"></a><div class="mut" style="font-size:13px">s.${p} · büyütmek için dokun</div></div>`; }).join("")}
   </details>`;
 }
 

@@ -277,7 +277,7 @@ CH[1].steps.splice(3, 0, DRAW2);
 const CZ1 = `<a href="GE_Cozum_Yolu_1_RLE.html" target="_blank">Çözüm yolu 1</a>`, CZ2 = `<a href="GE_Cozum_Yolu_2_Kopru.html" target="_blank">Çözüm yolu 2</a>`;
 const pdfp = (a, b) => `<a href="${PDF}#page=${a}" target="_blank">s.${a}${b ? "–" + b : ""}</a>`;
 const NEWCH = [
-{ id:"b3", title:"Yarım dalga: R ve RL yük, α ve β", pages:"s.19–23, 29–31, 50–51",
+{ id:"b3", title:"1 faz yarım dalga kontrolsüz (diyot): R, RL, D<sub>m</sub>, R-E, R-L-E", pages:"s.19–28, 60",
   steps:[
   { id:"3.1", title:"Diyot + R yük: çıkış, ortalama, etkin", min:20,
     why:"Bütün doğrultucuların en basiti. Burada kurduğun “önce iletim aralığını çiz, sonra integral al” alışkanlığı sonraki her soruda aynı.",
@@ -311,6 +311,71 @@ const NEWCH = [
     ],
     exam:{t:`Kendin çöz: V<sub>m</sub> = 325 V, R = 10 Ω, ωL = 10 Ω, diyot (Bölüm 1'deki devre). A, β ve V<sub>o,ort</sub>?`,
       s:`Z = 14.14 Ω, φ = 45°, ωτ = 1 rad. A = 23·sin45° = <b>16.25 A</b>, i(θ) = 23 sin(θ − 45°) + 16.25 e<sup>−θ</sup>. i(β) = 0'ı dene: 220°'de i ≈ +2.4 A, 230°'de i ≈ −1.7 A ⇒ β ≈ <b>226°</b>. V<sub>o,ort</sub> = 325(1 − cos226°)/(2π) ≈ <b>87.8 V</b>. R yükte 103.5 V olurdu; farkı π–β arasındaki negatif alan yiyor.`}},
+  { id:"4.1", title:"Diyot + RL + serbest geçiş diyodu (D<sub>m</sub>)", min:20,
+    why:"Yüke ters paralel tek bir diyot, RL yükteki negatif kısmı yok eder. Sınavda “D<sub>m</sub> eklenirse ne değişir?” diye sık geliyor.",
+    video:{id:"NJ0NlLCAdCM",s:820,e:990,src:"Başoğlu, 6. ders",watch:["π'de D<sub>m</sub> devreye giriyor: v<sub>o</sub> = 0, kaynaktan akım geçmiyor.","π–2π arası akım R-L-D<sub>m</sub> halkasında üstel sönüyor."]},
+    note:`${pdfp(22)}: diyotlu RL + D<sub>m</sub>, iki aralıkta akım.`,
+    quiz:[
+     {q:"Serbest geçiş diyodu ne zaman iletime girer?", o:["v<sub>s</sub> negatife dönünce (π'de)","α'da","Akım sıfıra inince"], a:0,
+      w:["Doğru: v<sub>o</sub> negatif olmaya çalıştığı anda D<sub>m</sub> doğru kutuplanır ve akımı devralır.","α'da tristör iletir, D<sub>m</sub> değil.","Akım sıfıra inince D<sub>m</sub> de kesime gider."]},
+     {q:"D<sub>m</sub>'li diyot + RL devresinde V<sub>o,ort</sub>?", o:["V<sub>m</sub>/π","V<sub>m</sub>(1 − cosβ)/(2π)","0"], a:0,
+      w:["Doğru: π'den sonra v<sub>o</sub> = 0, negatif kuyruk yok; R yükle aynı, L'den bağımsız.","Bu D<sub>m</sub>'siz hâl (3.2).","D<sub>m</sub> ortalamayı sıfırlamaz, artırır."]},
+     {q:"D<sub>m</sub> iletirken kaynak akımı i<sub>s</sub>?", o:["0","Yük akımına eşit","−i<sub>o</sub>"], a:0,
+      w:["Doğru (s.28): akım R-L ile D<sub>m</sub> arasında döner, kaynaktan çekilmez.","Yük akımı D<sub>m</sub>'den geçiyor, kaynaktan değil.","Tristör kesimde; kaynaktan akım yok."]},
+     {q:"Doğru mu, yanlış mı? “D<sub>m</sub>, bobinin enerjisini kaynağa geri göndermeden R'de harcatır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru (s.22).","Aslında doğru: akım R üzerinden üstel olarak söner."]}
+    ],
+    exam:{t:`Kendin çöz: V<sub>m</sub> = 325 V, R = 10 Ω, ωL = 30 Ω, diyot + serbest geçiş diyodu, sürekli rejim. i(π), i(0) (= i(2π)), V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
+      s:`Z = 31.62 Ω, φ = 71.57°, ωτ = 3 rad, V<sub>m</sub>/Z = 10.28 A. 0–π: i = 10.28 sin(θ − φ) + [i(0) + 10.28 sinφ]e<sup>−θ/3</sup>. π–2π: i = i(π)e<sup>−(θ−π)/3</sup>. Sürekli rejim şartı i(2π) = i(0) ⇒ i(0) ≈ <b>5.27 A</b>, i(π) ≈ <b>15.0 A</b> (akım sıfıra inmiyor: sürekli). V<sub>o,ort</sub> = V<sub>m</sub>/π = <b>103.5 V</b>, I<sub>o,ort</sub> = V<sub>o</sub>/R = <b>10.35 A</b>.`}},
+  { id:"4.2", title:"Diyot + R-E yük (akü): iletim θ<sub>1</sub>'de başlar", min:25,
+    why:"Akü şarjı ve DC motor bu modelle çözülüyor. Yeni olan tek şey: diyot v<sub>s</sub> &gt; E olunca iletir, kesimde yük gerilimi 0 değil E.",
+    video:{id:"G2kJbcBIwXI",s:1320,e:2040,src:"Nuray Sağlam Bedir, Ders 10",watch:["Diyot ancak v<sub>s</sub> &gt; E iken iletiyor. Kesişim θ<sub>1</sub> = asin(E/V<sub>m</sub>).","Kesimde yük gerilimi 0 değil, E."]},
+    note:`${pdfp(24,25)}: diyotlu R-E ve ortalama integrali.`,
+    quiz:[
+     {q:"V<sub>m</sub> = 311 V, E = 100 V. Diyot hangi açıda iletmeye başlar?", o:["18.7°","0°","71.3°"], a:0,
+      w:["Doğru: asin(100/311) ≈ 18.7°. Kesim 180° − 18.7° = 161.3°'de.","0°'de v<sub>s</sub> = 0 &lt; E, diyot ters kutuplu.","71.3° = acos(E/V<sub>m</sub>). Sinüsle kesişimde asin kullanılır."]},
+     {q:"Diyot kesimdeyken yük gerilimi v<sub>o</sub>?", o:["E","0","v<sub>s</sub>"], a:0,
+      w:["Doğru: akım yok, R'de düşüm yok, yükün uçlarında E görünür.","0 saf R yükte olur. Burada yükün içinde E var.","v<sub>s</sub> iletimdeyken görülür."]},
+     {q:"R-E yükte V<sub>o,ort</sub> ile I<sub>o,ort</sub> arasındaki bağ?", o:["V<sub>o</sub> = E + R·I<sub>o</sub>","V<sub>o</sub> = R·I<sub>o</sub>","V<sub>o</sub> = E"], a:0,
+      w:["Doğru: her an v<sub>o</sub> = E + R·i; ortalaması alınır. Hesabı kontrol etmenin en kısa yolu.","E'yi unutma.","E yalnız akımın sıfır olduğu aralıktaki değer."]}
+    ],
+    exam:{t:`Kendin çöz: 220 V, 50 Hz, diyot, R = 10 Ω, E = 100 V (akü şarjı). θ<sub>1</sub>, θ<sub>2</sub>, V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
+      s:`V<sub>m</sub> = 311.1 V. θ<sub>1</sub> = asin(100/311.1) = <b>18.75°</b>, θ<sub>2</sub> = 180° − 18.75° = <b>161.25°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cosθ<sub>1</sub> − cosθ<sub>2</sub>) + E(2π − (θ<sub>2</sub> − θ<sub>1</sub>))] = <b>154.2 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R = <b>5.42 A</b>. Kontrol: kesim aralığında v<sub>o</sub> = E, bu parça integrale girmezse sonuç yanlış çıkar.`}},
+  { id:"4.3", title:"Diyot + R-L-E yük: üç parçalı akım", min:30,
+    why:"Vizenin en uzun sorusu bu tipte geliyor. Akım = kaynaktan gelen sinüs + E'nin −E/R'si + sönen üstel; gerisi i(θ<sub>on</sub>) = 0 ve i(β) = 0.",
+    note:`${pdfp(26,27)}: diyotlu R-L-E, süperpozisyon ve V<sub>o,ort</sub>. ${pdfp(28)}: D<sub>m</sub>'li R-L-E. ${pdfp(60)}: A alanı ve β. Videolarda bu konu yok; sayfalar şekilli.`,
+    quiz:[
+     {q:"R-L-E yükte iletim aralığındaki akım hangisi?", o:["(V<sub>m</sub>/Z)sin(θ − φ) − E/R + A·e<sup>−(θ−θ<sub>on</sub>)/ωτ</sup>","(V<sub>m</sub>sinθ − E)/R","(V<sub>m</sub>/Z)sin(θ − φ)"], a:0,
+      w:["Doğru (s.26): zorlanmış + E'nin kalıcı etkisi −E/R + geçici terim.","Bu L yokken (R-E) doğru.","E ve geçici terim eksik."]},
+     {q:"Diyotlu R-L-E'de iletim nerede başlar?", o:["θ<sub>1</sub> = asin(E/V<sub>m</sub>)","0°","φ"], a:0,
+      w:["Doğru: diyot v<sub>s</sub> E'yi geçince açılır.","0°'de v<sub>s</sub> &lt; E.","φ akımın kaynağa göre gecikmesi, iletim başlangıcı değil."]},
+     {q:"s.60'taki A alanı (v<sub>s</sub> &gt; E aralığı) neyle ilgilidir?", o:["L'de depolanan enerjiyle; β bu alana, R'ye ve L'ye bağlı","Tetikleme açısıyla","Kaynağın frekansıyla"], a:0,
+      w:["Doğru: v<sub>s</sub> &gt; E iken L dolar, θ<sub>2</sub>'den sonra bu enerjiyi geri vererek akımı β'ya taşır.","α iletimin başlangıcıdır, A alanını değil.","Frekans ωL'yi etkiler ama alanın anlamı bu değil."]},
+     {q:"Doğru mu, yanlış mı? “R-L-E yükte akım kesintiliyse, akım sıfırken v<sub>o</sub> = E'dir.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: anahtar kesimde, yük uçlarında yalnız E kalır.","Aslında doğru: i = 0 iken R ve L'de gerilim yok, geriye E kalır."]}
+    ],
+    exam:{t:`Kendin çöz: 220 V, 50 Hz, diyot, R = 2 Ω, L = 20 mH, E = 100 V. α<sub>1</sub> (= θ<sub>1</sub>), Z, φ, A, β, V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
+      s:`α<sub>1</sub> = asin(100/311.1) = <b>18.75°</b>. ωL = 6.28 Ω, Z = <b>6.59 Ω</b>, φ = <b>72.3°</b>, ωτ = π rad, V<sub>m</sub>/Z = 47.2 A. i(θ) = 47.2 sin(θ − 72.3°) − 50 + A·e<sup>−(θ−α<sub>1</sub>)/π</sup>; i(α<sub>1</sub>) = 0 ⇒ A = 50 − 47.2·sin(18.75° − 72.3°) ≈ <b>88.0 A</b>. i(β) = 0 (dene) ⇒ β ≈ <b>224.6°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cosα<sub>1</sub> − cosβ) + E(2π − β + α<sub>1</sub>)] ≈ <b>125.0 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R ≈ <b>12.5 A</b>.`}},
+  { id:"4.4", title:"Grafiği sen çiz: E ve D<sub>m</sub>", min:15, draw:{sw:"D", load:"RE", a:0, X:1, e:0.4},
+    why:"E'li yüklerde dalga şeklinin üç parçası var: iletim, kuyruk (L varsa) ve E'de bekleme. Sürgüyle bunları ayırt etmeyi öğreniyorsun.",
+    note:`Önce R-E'de E/V<sub>m</sub>'yi 0'dan 0.8'e kaydır: iletim daralır. Sonra R-L-E seç. Tristörde α &lt; θ<sub>1</sub> seçince simülatör kısa kapı darbesi kabul ediyor ve tristör hiç iletmiyor (s.66'daki not).`,
+    quiz:[
+     {q:"Diyot, R-E (E = 0.4V<sub>m</sub>). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"R"},{sw:"D",load:"RLE",X:1,e:0.4}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: iletim θ<sub>1</sub>–θ<sub>2</sub>, kesimde v<sub>o</sub> = E.","Bu saf R: kesimde 0 ve iletim 0°'de başlıyor.","Bu R-L-E: akım θ<sub>2</sub>'den sonra da sürüyor, v<sub>o</sub> E'nin altına iniyor."]},
+     {q:"Diyot, R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RLE",X:1,e:0.4},{sw:"D",load:"RL",X:1}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu R-E: akım (v<sub>s</sub> − E)/R, keskin başlayıp keskin bitiyor.","Doğru: yumuşak yükselip θ<sub>2</sub>'yi geçerek β'da sönüyor.","Bu E'siz RL: iletim 0°'de başlıyor."]},
+     {q:"R-E, E/V<sub>m</sub> = 0.4 iken diyot bir periyotta kaç derece iletir?", o:["≈ 133°","180°","≈ 47°"], a:0,
+      w:["Doğru: θ<sub>1</sub> = asin0.4 = 23.6°, iletim 180° − 2·23.6° ≈ 133°.","180° saf R'de.","47° iletim değil, θ<sub>1</sub>'in iki katı."]}
+    ]}
+  ],
+  summary:["Diyot + R: V<sub>o</sub> = V<sub>m</sub>/π, V<sub>etk</sub> = V<sub>m</sub>/2. RL: i = (V<sub>m</sub>/Z)sin(θ − φ) + A·e<sup>−θ/ωτ</sup>, A = (V<sub>m</sub>/Z)sinφ; β, i(β) = 0'dan (deneme); V<sub>o</sub> = V<sub>m</sub>(1 − cosβ)/(2π).",
+           "Serbest geçiş diyodu π'de akımı devralır: v<sub>o</sub> = 0, kaynak akımı 0, V<sub>o</sub> = V<sub>m</sub>/π (L'den bağımsız).",
+           "R-E: iletim θ<sub>1</sub> = asin(E/V<sub>m</sub>) ile π − θ<sub>1</sub> arası, kesimde v<sub>o</sub> = E. R-L-E: i = (V<sub>m</sub>/Z)sin(θ − φ) − E/R + A·e<sup>−(θ−θ<sub>1</sub>)/ωτ</sup>. Her zaman I<sub>o</sub> = (V<sub>o</sub> − E)/R."],
+  mistake:"RL yükte iletimi π'de bitirmek; E'li yükte kesim aralığında v<sub>o</sub>'yu 0 almak. Önce aralıkları çiz, sonra integral al.",
+  stuck:"Yarım dalga doğrultucuyu bir kapı gibi düşün: kaynak her periyotta bir kez “ileri” iter, diyot o itişi yüke geçirir. R yükte akım gerilimle birlikte doğar ve ölür. Bobin eklenince akımın ataleti olur: kaynak sıfıra inse bile akım β'ya kadar sürer ve yük negatif gerilim görür. Serbest geçiş diyodu bobine kaynağa uğramadan dönebileceği kısa bir yol verir, negatif kısım kaybolur. E ise yükün içindeki aküdür: kaynak ancak aküden yüksekken akım itebilir, akım yokken yükün uçlarında E okunur."
+},
+{ id:"b4", title:"1 faz yarım dalga kontrollü (tristör): R, R-E, RL, D<sub>m</sub>, R-L-E", pages:"s.29–33, 38–39, 50–51",
+  steps:[
   { id:"3.3", title:"Tristör + R yük: α ile ayar", min:20,
     why:"Kontrollü doğrultucunun bütün fikri: ortalamayı α ile ayarlamak. Formül tek, ama integralin alt sınırının neden α olduğunu görmek önemli.",
     video:{id:"T2ibiAfrnFQ",s:1680,e:2400,src:"Nuray Sağlam Bedir, Ders 11",watch:["İletim α'da başlıyor, π'de bitiyor. Neden π'de?","Ortalama integralinin alt sınırı artık α."]},
@@ -325,9 +390,22 @@ const NEWCH = [
     ],
     exam:{t:`Notun örneği (s.50): 220 V, 50 Hz, R = 15 Ω, α = 30°. V<sub>o,ort</sub>, I<sub>o,ort</sub> ve V<sub>o,etk</sub>?`,
       s:`V<sub>m</sub> = 311.1 V. V<sub>o,ort</sub> = 311.1(1 + cos30°)/(2π) = <b>92.4 V</b>, I<sub>o,ort</sub> = <b>6.16 A</b>. V<sub>o,etk</sub> = V<sub>m</sub>√[(π − α)/(4π) + sin2α/(8π)] ≈ <b>153.3 V</b>. Notta 153.58 yazıyor, doğrudan integral 153.3 veriyor.`}},
+  { id:"t.re", title:"Tristör + R-E yük: θ<sub>on</sub> = max(α, θ<sub>1</sub>)", min:20,
+    why:"Diyotlu R-E'nin aynısı, tek fark başlangıç: tristör ancak hem α gelmiş hem v<sub>s</sub> &gt; E olmuşsa iletir. Kesimde yine v<sub>o</sub> = E.",
+    note:`${pdfp(32)}: tristörlü R-E, θ<sub>on</sub> = max(α, θ<sub>1</sub>). Videolarda tristörlü R-E yok; 3. bölümdeki diyotlu hâli ile karşılaştır.`,
+    quiz:[
+     {q:"Tristör + R-E, α &lt; θ<sub>1</sub> ise iletim ne zaman başlar?", o:["θ<sub>1</sub>'de (kapı darbesi hâlâ sürüyorsa)","α'da","Hiçbir zaman"], a:0,
+      w:["Doğru (s.32): θ<sub>on</sub> = max(α, θ<sub>1</sub>). Darbe kısaysa hiç iletmeyebilir.","α'da v<sub>s</sub> &lt; E, tristör ters kutuplu.","Darbe uzunsa θ<sub>1</sub>'de iletir."]},
+     {q:"Tristör + R-E, α &gt; θ<sub>1</sub>. İletim aralığı?", o:["α'dan π − θ<sub>1</sub>'e","θ<sub>1</sub>'den π'ye","α'dan π'ye"], a:0,
+      w:["Doğru: α'da v<sub>s</sub> zaten E'nin üstünde, tristör açılır; R-E'de akım v<sub>s</sub> = E olunca (π − θ<sub>1</sub>) biter.","α &gt; θ<sub>1</sub> olduğu için θ<sub>1</sub>'de kapı darbesi yok.","π'de değil: v<sub>s</sub> E'nin altına inince akım (v<sub>s</sub> − E)/R negatife döner, tristör söner."]},
+     {q:"Tristör + R-E (α &gt; θ<sub>1</sub>) V<sub>o,ort</sub>?", o:["(1/2π)[V<sub>m</sub>(cosα + cosθ<sub>1</sub>) + E(π + α + θ<sub>1</sub>)]","(1/2π)V<sub>m</sub>(cosα + cosθ<sub>1</sub>)","(1/2π)[V<sub>m</sub>(cosα − cosθ<sub>1</sub>) + E(π + α + θ<sub>1</sub>)]"], a:0,
+      w:["Doğru: iletimde ∫<sub>α</sub><sup>π−θ<sub>1</sub></sup>V<sub>m</sub>sinθ = V<sub>m</sub>(cosα + cosθ<sub>1</sub>); kesim süresi 2π − (π − θ<sub>1</sub> − α) boyunca v<sub>o</sub> = E.","Kesim aralığındaki E parçası unutulmuş.","cos(π − θ<sub>1</sub>) = −cosθ<sub>1</sub>; eksiyle eksi artı olur."]}
+    ],
+    exam:{t:`Özgür Üstün 2020 Vize-1 S1: 220 V, 50 Hz, tristör α = 60°, R = 10 Ω, E = 100 V <b>ters bağlı</b> (akımı destekliyor). v<sub>o</sub> ve i<sub>o</sub>'yu çiz, ortalamalarını bul.`,
+      s:`Ters bağlı E ⇒ iletimde i = (v<sub>s</sub> + E)/R. 60°'de v<sub>s</sub> + E &gt; 0, tristör iletir. Akım v<sub>s</sub> = −E olunca biter: β = 180° + 18.7° = <b>198.7°</b> (π'yi geçiyor, L olmadan!). Kesimde v<sub>o</sub> = <b>−100 V</b>. I<sub>o,ort</sub> = (1/2πR)∫<sub>60°</sub><sup>198.7°</sup>(V<sub>m</sub>sinθ + 100)dθ ≈ <b>11.0 A</b>. V<sub>o,ort</sub> = −100 + 10·11.0 ≈ <b>10.2 V</b>.`}},
   { id:"3.4", title:"Tristör + RL yük: α'dan β'ya", min:25,
     why:"3.2 ile aynı yöntem, tek fark başlangıç anı: akım 0'da değil α'da sıfırdan başlıyor. A katsayısı buna göre değişiyor.",
-    video:{id:"NJ0NlLCAdCM",s:1920,e:2040,src:"Başoğlu, 6. ders",watch:["İletim α'da başlıyor, akım β'da sönüyor.","Çok kısa bir parça; asıl çalışma aşağıdaki s.51 örneği."]},
+    video:{id:"NJ0NlLCAdCM",s:1910,e:2100,src:"Başoğlu, 6. ders",watch:["İletim α'da başlıyor, akım β'da sönüyor.","Kısa bir parça; asıl çalışma aşağıdaki s.51 örneği."]},
     note:`${pdfp(30)}: V<sub>o,ort</sub> = V<sub>m</sub>(cosα − cosβ)/(2π). ${pdfp(51)}: sayısal örnek, β ≈ 192°.`,
     quiz:[
      {q:"Tristör + RL. Akım ifadesindeki A hangi koşuldan bulunur?", o:["i(α) = 0","i(0) = 0","i(π) = 0"], a:0,
@@ -341,6 +419,35 @@ const NEWCH = [
     ],
     exam:{t:`Notun örneği (s.51): 220 V, 50 Hz, R = 15 Ω, L = 10 mH, α = 30°. Z, φ, A, β ve V<sub>o,ort</sub>?`,
       s:`ωL = 3.14 Ω, Z = <b>15.33 Ω</b>, φ = <b>11.8°</b>, ωτ = 0.209 rad, V<sub>m</sub>/Z = 20.3 A. A = −20.3·sin(30° − 11.8°) ≈ <b>−6.33 A</b>. i(θ) = 20.3 sin(θ − 11.8°) − 6.33 e<sup>−(θ−30°)/0.209</sup>. i(β) = 0 ⇒ β ≈ <b>191.8°</b> (üstel terim çabuk söndüğü için β ≈ π + φ). V<sub>o,ort</sub> = (311.1/2π)(cos30° − cos191.8°) ≈ <b>91.3 V</b>.`}},
+  { id:"t.rld", title:"Tristör + RL + serbest geçiş diyodu", min:25,
+    why:"Diyotlu D<sub>m</sub> devresinin aynısı, tek fark iletimin α'da başlaması. Sınavda en sık gelen kontrollü soru bu: iki aralıkta akım ve 5τ sönümü.",
+    video:{id:"NJ0NlLCAdCM",s:820,e:990,src:"Başoğlu, 6. ders (diyotlu hâli)",watch:["Videoda diyotlu hâli var. Tristörde iletim 0 yerine α'da başlar, gerisi aynı.","π'de D<sub>m</sub> akımı devralır, v<sub>o</sub> = 0."]},
+    note:`${pdfp(31)}: tristörlü RL + D<sub>m</sub>. ${pdfp(38,39)}: sayısal örnek ve 5τ sönümü.`,
+    quiz:[
+     {q:"D<sub>m</sub>'li tristör + RL devresinde V<sub>o,ort</sub>?", o:["V<sub>m</sub>(1 + cosα)/(2π)","V<sub>m</sub>(cosα − cosβ)/(2π)","0"], a:0,
+      w:["Doğru (s.31): π'den sonra v<sub>o</sub> = 0, integral α'dan π'ye. R yükle aynı.","Bu D<sub>m</sub>'siz hâl.","D<sub>m</sub> ortalamayı sıfırlamaz, artırır."]},
+     {q:"İlk periyotta tristör aralığındaki akımın A katsayısı hangi koşuldan?", o:["i(α) = 0","i(0) = 0","i(π) = 0"], a:0,
+      w:["Doğru: akım α'da sıfırdan başlar (sürekli rejimde i(α) = önceki periyottan kalan akım).","Tristörde iletim 0'da başlamaz.","π'de akım en büyük değerine yakın, sıfır değil."]},
+     {q:"π ile 2π + α arasında (D<sub>m</sub> iletirken) yük akımı?", o:["i(π)·e<sup>−(θ−π)/ωτ</sup>","0","(V<sub>m</sub>/Z)sin(θ − φ)"], a:0,
+      w:["Doğru: kaynak devre dışı, R-L-D<sub>m</sub> halkasında 0 = Ri + L di/dt.","Akım D<sub>m</sub> üzerinden sürer; sıfır olması için 5τ'dan uzun beklemek gerekir.","Kaynak bu aralıkta yükü beslemiyor."]}
+    ],
+    exam:{t:`Notun örneği (s.38): 230 V, 50 Hz, R = 10 Ω, L = 31.8 mH, tristör α = 90°, D<sub>m</sub> var. Tristör aralığında i(θ), i(π) ve V<sub>o,ort</sub>?`,
+      s:`V<sub>m</sub> = 325.3 V, ωL = 10 Ω, Z = 14.14 Ω, φ = 45°, ωτ = 1 rad, V<sub>m</sub>/Z = 23 A. i(90°) = 0 ⇒ A = −23·sin45° = −16.26 A. i(θ) = 23 sin(θ − 45°) − 16.26 e<sup>−(θ−90°)</sup>. i(π) = 16.26(1 − e<sup>−π/2</sup>) ≈ <b>12.9 A</b>. π'den sonra D<sub>m</sub>: i = 12.9 e<sup>−(θ−π)</sup>, yaklaşık 5τ'da söner. V<sub>o,ort</sub> = 325.3(1 + cos90°)/(2π) ≈ <b>51.8 V</b>.`}},
+  { id:"t.rle", title:"Tristör + R-L-E yük", min:30,
+    why:"Diyotlu R-L-E'nin üç parçalı akımı aynen geçerli; sadece başlangıç açısı θ<sub>on</sub> = max(α, θ<sub>1</sub>) oluyor ve A buna göre bulunuyor. Vizenin en uzun sorusu bu tipte.",
+    note:`${pdfp(33)}: aralık aralık KVL. Adım adım çözüm: ${CZ1}. Videolarda tristörlü R-L-E yok.`,
+    quiz:[
+     {q:"Tristörlü R-L-E, α = 45°, θ<sub>1</sub> = 18.7°. İletim nerede başlar?", o:["45°","18.7°","0°"], a:0,
+      w:["Doğru: θ<sub>on</sub> = max(α, θ<sub>1</sub>) = 45°.","18.7°'de v<sub>s</sub> &gt; E olur ama kapı darbesi daha gelmedi.","0°'de v<sub>s</sub> &lt; E."]},
+     {q:"A katsayısı hangi koşuldan bulunur?", o:["i(θ<sub>on</sub>) = 0","i(β) = 0","i(θ<sub>1</sub>) = 0"], a:0,
+      w:["Doğru: akım iletimin başladığı açıda sıfırdır; burada θ<sub>on</sub> = α.","Bu koşul β'yı bulmak için.","θ<sub>1</sub> ancak α &lt; θ<sub>1</sub> ise başlangıçtır."]},
+     {q:"α &lt; θ<sub>1</sub> ve kapı darbesi kısa ise ne olur?", o:["Tristör hiç iletmez","θ<sub>1</sub>'de iletir","α'da iletir"], a:0,
+      w:["Doğru: α'da v<sub>s</sub> &lt; E, tristör ters kutuplu; darbe bitince θ<sub>1</sub>'de tetik yok (s.66 notu).","Bunun için darbenin θ<sub>1</sub>'e kadar sürmesi gerekir.","α'da tristör ters kutuplu, iletemez."]},
+     {q:"Kesim aralığında v<sub>o</sub>?", o:["E","0","v<sub>s</sub>"], a:0,
+      w:["Doğru: akım yok, yük uçlarında akü kalır.","0 ancak E yoksa.","v<sub>s</sub> iletimde görülür."]}
+    ],
+    exam:{t:`Kendin çöz (${CZ1}): 220 V, 50 Hz, tristör, R = 2 Ω, L = 20 mH, E = 100 V, α = 45°, D<sub>m</sub> yok. θ<sub>1</sub>, Z, φ, A, β, V<sub>o,ort</sub>, I<sub>o,ort</sub> ve E'ye giden güç?`,
+      s:`θ<sub>1</sub> = asin(100/311.1) = <b>18.7°</b> &lt; α ⇒ iletim 45°'de başlar. ωL = 6.28 Ω, Z = <b>6.59 Ω</b>, φ = <b>72.3°</b>, ωτ = π rad. i(θ) = 47.2 sin(θ − 72.3°) − 50 + A·e<sup>−(θ−45°)/π</sup>; i(45°) = 0 ⇒ A ≈ <b>71.7 A</b>. i(β) = 0 ⇒ β ≈ <b>222.8°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cos45° − cosβ) + E(2π + 45° − β)] ≈ <b>122 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R ≈ <b>11 A</b>. P<sub>E</sub> = E·I<sub>o</sub> ≈ <b>1100 W</b>.`}},
   { id:"3.5", title:"Grafiği sen çiz: α ve β birlikte", min:15, draw:{sw:"T", load:"RL", a:30, X:0.2, e:0.3},
     why:"Bu bölümün iki örneğini (s.50 ve s.51) simülatörde kurup L'yi büyütünce β'nın nasıl kaydığını görüyorsun.",
     note:`Simülatör s.51'deki devreyle açılıyor: tristör, R-L, α = 30°, ωL/R = 0.2 (β ≈ 192°). ωL/R'yi 3'e çıkar: β büyür, v<sub>o</sub>'nun negatif kısmı uzar, ortalama düşer.`,
@@ -353,77 +460,11 @@ const NEWCH = [
       w:["Doğru: β büyür, π–β arasındaki negatif alan büyür; V<sub>m</sub>(cosα − cosβ)/(2π) küçülür.","Ters: L büyüdükçe negatif kısım uzar.","Kaydırıp okumaya bak: V<sub>o,ort</sub> düşüyor."]}
     ]}
   ],
-  summary:["Diyot + R: V<sub>o</sub> = V<sub>m</sub>/π, V<sub>etk</sub> = V<sub>m</sub>/2. Tristör + R: iletim α→π, V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/(2π).",
-           "RL yükte akım π'de bitmez: i = (V<sub>m</sub>/Z)sin(θ − φ) + A·e<sup>−(θ−α)/ωτ</sup>. A, i(α) = 0'dan; β, i(β) = 0'dan (deneme ile).",
-           "RL'de V<sub>o</sub> = V<sub>m</sub>(cosα − cosβ)/(2π). L büyüdükçe β büyür, ortalama düşer."],
-  mistake:"RL yükte iletimi π'de bitirmek. Önce β'yı bul; ortalama integralinin üst sınırı β, bölünen yine 2π.",
-  stuck:"Yarım dalga doğrultucuyu bir kapı gibi düşün: kaynak her periyotta bir kez “ileri” iter, diyot (ya da tristör) o itişin bir kısmını yüke geçirir. R yükte akım gerilimle birlikte doğar ve birlikte ölür, bu yüzden iletim tam π'de biter. Bobin eklenince akımın bir ataleti olur: kaynak gerilimi sıfıra inse bile akım hemen duramaz, bobin depoladığı enerjiyle onu bir süre daha iter. Bu sürede anahtar hâlâ iletimde olduğu için yük negatif kaynak gerilimini görür, ortalama düşer. Akım ancak bobinin enerjisi bitince, β'da durur. Tristörde tek fark, kapıyı α'ya kadar kilitli tutman: akım sıfırdan α'da başlar, katsayıyı da bu yüzden i(α) = 0'dan bulursun."
-},
-{ id:"b4", title:"Yarım dalga: R-E, R-L-E ve serbest geçiş diyodu", pages:"s.22, 24–28, 31–33, 38–39, 60",
-  steps:[
-  { id:"4.1", title:"Serbest geçiş diyodu (D<sub>m</sub>)", min:20,
-    why:"Yüke ters paralel tek bir diyot, RL yükteki negatif kısmı yok eder. Sınavda “D<sub>m</sub> eklenirse ne değişir?” diye sık geliyor.",
-    note:`${pdfp(22)}: diyotlu RL + D<sub>m</sub>. ${pdfp(31)}: tristörlü RL + D<sub>m</sub>. ${pdfp(38,39)}: sayısal örnek ve 5τ sönümü. Bu adım için ayrı bir video bulamadım; sayfalar şekilli.`,
-    quiz:[
-     {q:"Serbest geçiş diyodu ne zaman iletime girer?", o:["v<sub>s</sub> negatife dönünce (π'de)","α'da","Akım sıfıra inince"], a:0,
-      w:["Doğru: v<sub>o</sub> negatif olmaya çalıştığı anda D<sub>m</sub> doğru kutuplanır ve akımı devralır.","α'da tristör iletir, D<sub>m</sub> değil.","Akım sıfıra inince D<sub>m</sub> de kesime gider."]},
-     {q:"D<sub>m</sub>'li tristör + RL devresinde V<sub>o,ort</sub>?", o:["V<sub>m</sub>(1 + cosα)/(2π)","V<sub>m</sub>(cosα − cosβ)/(2π)","0"], a:0,
-      w:["Doğru (s.31): π'den sonra v<sub>o</sub> = 0, integral α'dan π'ye. R yükle aynı.","Bu D<sub>m</sub>'siz hâl.","D<sub>m</sub> ortalamayı sıfırlamaz, artırır."]},
-     {q:"D<sub>m</sub> iletirken kaynak akımı i<sub>s</sub>?", o:["0","Yük akımına eşit","−i<sub>o</sub>"], a:0,
-      w:["Doğru (s.28): akım R-L ile D<sub>m</sub> arasında döner, kaynaktan çekilmez.","Yük akımı D<sub>m</sub>'den geçiyor, kaynaktan değil.","Tristör kesimde; kaynaktan akım yok."]},
-     {q:"Doğru mu, yanlış mı? “D<sub>m</sub>, bobinin enerjisini kaynağa geri göndermeden R'de harcatır.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru (s.22).","Aslında doğru: akım R üzerinden üstel olarak söner."]}
-    ],
-    exam:{t:`Notun örneği (s.38): 230 V, 50 Hz, R = 10 Ω, L = 31.8 mH, tristör α = 90°, D<sub>m</sub> var. Tristör aralığında i(θ), i(π) ve V<sub>o,ort</sub>?`,
-      s:`V<sub>m</sub> = 325.3 V, ωL = 10 Ω, Z = 14.14 Ω, φ = 45°, ωτ = 1 rad, V<sub>m</sub>/Z = 23 A. i(90°) = 0 ⇒ A = −23·sin45° = −16.26 A. i(θ) = 23 sin(θ − 45°) − 16.26 e<sup>−(θ−90°)</sup>. i(π) = 16.26(1 − e<sup>−π/2</sup>) ≈ <b>12.9 A</b>. π'den sonra D<sub>m</sub>: i = 12.9 e<sup>−(θ−π)</sup>, yaklaşık 5τ'da söner. V<sub>o,ort</sub> = 325.3(1 + cos90°)/(2π) ≈ <b>51.8 V</b>.`}},
-  { id:"4.2", title:"Geri EMK'li yük (R-E): iletim θ<sub>1</sub>'de başlar", min:25,
-    why:"Akü şarjı ve DC motor bu modelle çözülüyor. Yeni olan tek şey: diyot v<sub>s</sub> &gt; E olunca iletir, kesimde yük gerilimi 0 değil E.",
-    video:{id:"G2kJbcBIwXI",s:1320,e:2040,src:"Nuray Sağlam Bedir, Ders 10",watch:["Diyot ancak v<sub>s</sub> &gt; E iken iletiyor. Kesişim θ<sub>1</sub> = asin(E/V<sub>m</sub>).","Kesimde yük gerilimi 0 değil, E."]},
-    note:`${pdfp(24,25)}: diyotlu R-E ve ortalama integrali. ${pdfp(32)}: tristörlü R-E, θ<sub>on</sub> = max(α, θ<sub>1</sub>).`,
-    quiz:[
-     {q:"V<sub>m</sub> = 311 V, E = 100 V. Diyot hangi açıda iletmeye başlar?", o:["18.7°","0°","71.3°"], a:0,
-      w:["Doğru: asin(100/311) ≈ 18.7°. Kesim 180° − 18.7° = 161.3°'de.","0°'de v<sub>s</sub> = 0 &lt; E, diyot ters kutuplu.","71.3° = acos(E/V<sub>m</sub>). Sinüsle kesişimde asin kullanılır."]},
-     {q:"Diyot kesimdeyken yük gerilimi v<sub>o</sub>?", o:["E","0","v<sub>s</sub>"], a:0,
-      w:["Doğru: akım yok, R'de düşüm yok, yükün uçlarında E görünür.","0 saf R yükte olur. Burada yükün içinde E var.","v<sub>s</sub> iletimdeyken görülür."]},
-     {q:"Tristör + R-E, α &lt; θ<sub>1</sub> ise iletim ne zaman başlar?", o:["θ<sub>1</sub>'de (kapı darbesi hâlâ sürüyorsa)","α'da","Hiçbir zaman"], a:0,
-      w:["Doğru (s.32): θ<sub>on</sub> = max(α, θ<sub>1</sub>). Darbe kısaysa hiç iletmeyebilir.","α'da v<sub>s</sub> &lt; E, tristör ters kutuplu.","Darbe uzunsa θ<sub>1</sub>'de iletir."]},
-     {q:"R-E yükte V<sub>o,ort</sub> ile I<sub>o,ort</sub> arasındaki bağ?", o:["V<sub>o</sub> = E + R·I<sub>o</sub>","V<sub>o</sub> = R·I<sub>o</sub>","V<sub>o</sub> = E"], a:0,
-      w:["Doğru: her an v<sub>o</sub> = E + R·i; ortalaması alınır. Hesabı kontrol etmenin en kısa yolu.","E'yi unutma.","E yalnız akımın sıfır olduğu aralıktaki değer."]}
-    ],
-    exam:{t:`Özgür Üstün 2020 Vize-1 S1: 220 V, 50 Hz, tristör α = 60°, R = 10 Ω, E = 100 V <b>ters bağlı</b> (akımı destekliyor). v<sub>o</sub> ve i<sub>o</sub>'yu çiz, ortalamalarını bul.`,
-      s:`Ters bağlı E ⇒ iletimde i = (v<sub>s</sub> + E)/R. 60°'de v<sub>s</sub> + E &gt; 0, tristör iletir. Akım v<sub>s</sub> = −E olunca biter: β = 180° + 18.7° = <b>198.7°</b> (π'yi geçiyor, L olmadan!). Kesimde v<sub>o</sub> = <b>−100 V</b>. I<sub>o,ort</sub> = (1/2πR)∫<sub>60°</sub><sup>198.7°</sup>(V<sub>m</sub>sinθ + 100)dθ ≈ <b>11.0 A</b>. V<sub>o,ort</sub> = −100 + 10·11.0 ≈ <b>10.2 V</b>.`}},
-  { id:"4.3", title:"R-L-E yük: üç parçalı akım", min:30,
-    why:"Vizenin en uzun sorusu bu tipte geliyor. Akım = kaynaktan gelen sinüs + E'nin −E/R'si + sönen üstel; gerisi i(θ<sub>on</sub>) = 0 ve i(β) = 0.",
-    note:`${pdfp(26,27)}: diyotlu R-L-E, süperpozisyon ve V<sub>o,ort</sub>. ${pdfp(33)}: aralık aralık KVL. ${pdfp(60)}: A alanı ve β. Adım adım çözüm: ${CZ1}. Video yok.`,
-    quiz:[
-     {q:"R-L-E yükte iletim aralığındaki akım hangisi?", o:["(V<sub>m</sub>/Z)sin(θ − φ) − E/R + A·e<sup>−(θ−θ<sub>on</sub>)/ωτ</sup>","(V<sub>m</sub>sinθ − E)/R","(V<sub>m</sub>/Z)sin(θ − φ)"], a:0,
-      w:["Doğru (s.26): zorlanmış + E'nin kalıcı etkisi −E/R + geçici terim.","Bu L yokken (R-E) doğru.","E ve geçici terim eksik."]},
-     {q:"Diyotlu R-L-E'de iletim nerede başlar?", o:["θ<sub>1</sub> = asin(E/V<sub>m</sub>)","0°","φ"], a:0,
-      w:["Doğru: diyot v<sub>s</sub> E'yi geçince açılır.","0°'de v<sub>s</sub> &lt; E.","φ akımın kaynağa göre gecikmesi, iletim başlangıcı değil."]},
-     {q:"s.60'taki A alanı (v<sub>s</sub> &gt; E aralığı) neyle ilgilidir?", o:["L'de depolanan enerjiyle; β bu alana, R'ye ve L'ye bağlı","Tetikleme açısıyla","Kaynağın frekansıyla"], a:0,
-      w:["Doğru: v<sub>s</sub> &gt; E iken L dolar, θ<sub>2</sub>'den sonra bu enerjiyi geri vererek akımı β'ya taşır.","α iletimin başlangıcıdır, A alanını değil.","Frekans ωL'yi etkiler ama alanın anlamı bu değil."]},
-     {q:"Doğru mu, yanlış mı? “R-L-E yükte akım kesintiliyse, akım sıfırken v<sub>o</sub> = E'dir.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru: anahtar kesimde, yük uçlarında yalnız E kalır.","Aslında doğru: i = 0 iken R ve L'de gerilim yok, geriye E kalır."]}
-    ],
-    exam:{t:`Kendin çöz (${CZ1}): 220 V, 50 Hz, tristör, R = 2 Ω, L = 20 mH, E = 100 V, α = 45°, D<sub>m</sub> yok. θ<sub>1</sub>, Z, φ, A, β, V<sub>o,ort</sub>, I<sub>o,ort</sub> ve E'ye giden güç?`,
-      s:`θ<sub>1</sub> = asin(100/311.1) = <b>18.7°</b> &lt; α ⇒ iletim 45°'de başlar. ωL = 6.28 Ω, Z = <b>6.59 Ω</b>, φ = <b>72.3°</b>, ωτ = π rad. i(θ) = 47.2 sin(θ − 72.3°) − 50 + A·e<sup>−(θ−45°)/π</sup>; i(45°) = 0 ⇒ A ≈ <b>71.7 A</b>. i(β) = 0 ⇒ β ≈ <b>222.8°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cos45° − cosβ) + E(2π + 45° − β)] ≈ <b>122 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R ≈ <b>11 A</b>. P<sub>E</sub> = E·I<sub>o</sub> ≈ <b>1100 W</b>.`}},
-  { id:"4.4", title:"Grafiği sen çiz: E ve D<sub>m</sub>", min:15, draw:{sw:"D", load:"RE", a:0, X:1, e:0.4},
-    why:"E'li yüklerde dalga şeklinin üç parçası var: iletim, kuyruk (L varsa) ve E'de bekleme. Sürgüyle bunları ayırt etmeyi öğreniyorsun.",
-    note:`Önce R-E'de E/V<sub>m</sub>'yi 0'dan 0.8'e kaydır: iletim daralır. Sonra R-L-E seç. Tristörde α &lt; θ<sub>1</sub> seçince simülatör kısa kapı darbesi kabul ediyor ve tristör hiç iletmiyor (s.66'daki not).`,
-    quiz:[
-     {q:"Diyot, R-E (E = 0.4V<sub>m</sub>). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"R"},{sw:"D",load:"RLE",X:1,e:0.4}], show:"vo", o:["A","B","C"], a:0,
-      w:["Doğru: iletim θ<sub>1</sub>–θ<sub>2</sub>, kesimde v<sub>o</sub> = E.","Bu saf R: kesimde 0 ve iletim 0°'de başlıyor.","Bu R-L-E: akım θ<sub>2</sub>'den sonra da sürüyor, v<sub>o</sub> E'nin altına iniyor."]},
-     {q:"Diyot, R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RLE",X:1,e:0.4},{sw:"D",load:"RL",X:1}], show:"i", o:["A","B","C"], a:1,
-      w:["Bu R-E: akım (v<sub>s</sub> − E)/R, keskin başlayıp keskin bitiyor.","Doğru: yumuşak yükselip θ<sub>2</sub>'yi geçerek β'da sönüyor.","Bu E'siz RL: iletim 0°'de başlıyor."]},
-     {q:"R-E, E/V<sub>m</sub> = 0.4 iken diyot bir periyotta kaç derece iletir?", o:["≈ 133°","180°","≈ 47°"], a:0,
-      w:["Doğru: θ<sub>1</sub> = asin0.4 = 23.6°, iletim 180° − 2·23.6° ≈ 133°.","180° saf R'de.","47° iletim değil, θ<sub>1</sub>'in iki katı."]}
-    ]}
-  ],
-  summary:["Serbest geçiş diyodu v<sub>s</sub> &lt; 0 olunca akımı devralır: v<sub>o</sub> = 0, kaynak akımı 0, V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/(2π).",
-           "R-E: iletim v<sub>s</sub> &gt; E iken; θ<sub>1</sub> = asin(E/V<sub>m</sub>), tristörde θ<sub>on</sub> = max(α, θ<sub>1</sub>). Kesimde v<sub>o</sub> = E. Her zaman V<sub>o</sub> = E + R·I<sub>o</sub>.",
-           "R-L-E: i = (V<sub>m</sub>/Z)sin(θ − φ) − E/R + A·e<sup>−(θ−θ<sub>on</sub>)/ωτ</sup>. A, i(θ<sub>on</sub>) = 0'dan; β, i(β) = 0'dan."],
-  mistake:"Kesim aralığında v<sub>o</sub>'yu 0 almak. Yükte E varsa akım sıfırken v<sub>o</sub> = E'dir ve ortalama integraline bu parça da girer.",
-  stuck:"E'yi yükün içinde duran bir akü gibi düşün. Kaynak ancak aküden daha yüksek gerilime çıkınca akım itebilir; bu yüzden iletim θ<sub>1</sub>'de başlar, θ<sub>2</sub>'de biter. Akım yokken yükün uçlarına voltmetre bağlasan aküyü, yani E'yi okursun. Bobin eklenince akım yine ataletle θ<sub>2</sub>'yi geçer ve β'da durur. Serbest geçiş diyodu ise bobine kaynağa uğramadan dönebileceği kısa bir yol verir: kaynak negatife dönünce akım bu yoldan döner, yük kaynağın negatif kısmını hiç görmez, ortalama da bu yüzden büyür."
+  summary:["Tristör + R: iletim α → π, V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/(2π). R-E: iletim max(α, θ<sub>1</sub>) → π − θ<sub>1</sub>, kesimde v<sub>o</sub> = E.",
+           "Tristör + RL: A, i(α) = 0'dan; β, i(β) = 0'dan; V<sub>o</sub> = V<sub>m</sub>(cosα − cosβ)/(2π). D<sub>m</sub> eklenince V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/(2π).",
+           "Tristör + R-L-E: diyotlu formül aynen, başlangıç θ<sub>on</sub> = max(α, θ<sub>1</sub>)."],
+  mistake:"Tristörde akım ifadesini 0'dan başlatmak. İletim α'da (E varsa max(α, θ<sub>1</sub>)'de) başlar; A bu açıdaki i = 0 şartından bulunur.",
+  stuck:"Tristör, kapısını senin açtığın bir diyottur. Diyotlu devrelerde öğrendiğin her şey aynen geçerli; tek fark iletimin başlangıcı: 0 (ya da θ<sub>1</sub>) yerine α. Bitişi yine yük belirler: R'de π, RL'de β, R-E'de π − θ<sub>1</sub>, D<sub>m</sub> varsa π'de akım D<sub>m</sub>'ye geçer. Yani her soruda önce “ne zaman başlıyor, ne zaman bitiyor” sorusunu cevapla, gerisi integral."
 },
 { id:"b5", title:"Tam dalga: orta uçlu trafo", pages:"s.34–37, 41–43",
   steps:[
@@ -511,7 +552,7 @@ const NEWCH = [
     exam:{t:`Kendin çöz: 220 V, 50 Hz diyot köprü, R = 10 Ω. V<sub>o,ort</sub>, V<sub>o,etk</sub>, I<sub>o,ort</sub> ve diyot ortalama akımı?`,
       s:`V<sub>o,ort</sub> = 2·311.1/π = <b>198.1 V</b>, V<sub>o,etk</sub> = <b>220 V</b>, I<sub>o,ort</sub> = <b>19.8 A</b>, I<sub>D,ort</sub> = <b>9.9 A</b> (her çift yarım periyot iletir).`}},
   { id:"6.2", title:"Diyot köprü: R-E ve R-L-E yük", min:20,
-    why:"Bölüm 4'teki E mantığı aynen geçerli, tek fark periyodun π olması. LC filtre sayfası da burada.",
+    why:"Bölüm 3'teki diyotlu R-E mantığı aynen geçerli, tek fark periyodun π olması. LC filtre sayfası da burada.",
     note:`${pdfp(46)}: R-E. ${pdfp(47)}: R-L-E, iletim θ<sub>1</sub>→β. ${pdfp(48)}: süreksiz akım ve LC filtre. Video yok.`,
     quiz:[
      {q:"Köprü, R-E: ortalama hesabında periyot kaç alınır?", o:["π","2π","π/2"], a:0,
@@ -892,7 +933,7 @@ CH.push(...HCH);
 const chNo = ci => CH[ci].hoca ? ci + 1 + FUTURE.length : ci + 1;
 const PG = {"1.1":[1],"1.2":[1],"1.3":[2,3],"1.4":[4,5],"1.5":[6],"1.6":[6],"2.1":[9],"2.2":[9],"2.3":[10,11,12,13],"2.5":[9],
   "3.1":[19,20],"3.2":[21,23],"3.3":[29,50],"3.4":[30,51],"3.5":[30,51],
-  "4.1":[22,31,38,39],"4.2":[24,25,32],"4.3":[26,27,33,60],"4.4":[24,26,28],
+  "4.1":[22],"4.2":[24,25],"4.3":[26,27,28,60],"4.4":[24,26,28],"t.re":[32],"t.rld":[31,38,39],"t.rle":[33],
   "5.1":[34,35],"5.2":[36,37,43],"5.3":[41,42],"5.4":[41,43],
   "6.1":[44,45],"6.2":[46,47,48],"6.3":[62,64,65],"6.4":[52,54,66,67],"6.5":[64,66],
   "7.1":[40,61,63],"7.2":[14,16,17,53],"7.3":[55,56,57,58],"7.4":[49]};
@@ -1137,7 +1178,7 @@ const EX = {
   t:`Bir fazlı yarım dalga kontrolsüz (diyotlu) doğrultucu, 220 V, 50 Hz AA şebekeden 40 Ω'luk direnç yükünü beslemektedir. Çıkış gerilimi dalga şeklini yumuşatmak için yüke paralel bir filtre kondansatörü bağlanmıştır. Devrenin ideal olduğunu ve dalgalılık geriliminin yaklaşık olarak üçgen dalga şeklinde olduğunu kabul ederek:<br>a. Yük gerilimi dalga şeklinde 50 V tepeden tepeye dalgalılık elde etmek için gereken C kapasite değerini bulunuz.<br>b. Yük gerilimi ve yük akımının ortalama değerlerini hesaplayınız.<br>c. Yük geriliminin biçim faktörünü (FF) ve dalgalılık faktörünü (RF) hesaplayınız.<br>d. Kondansatördeki enerji değişimini bulunuz.`,
   s:`(Hocanın çözümü) a) Diyot kesimdeyken v<sub>o</sub> = V<sub>m</sub>e<sup>−t/RC</sup>. e<sup>−x</sup> ≈ 1 − x ve boşalma süresi t<sub>2</sub> ≈ T = 1/f ⇒ ΔV<sub>o</sub> ≈ V<sub>m</sub>/(fRC). C = 311.1/(50·40·50) = <b>3111 μF</b>.<br>b) V<sub>o</sub> = V<sub>m</sub> − ΔV<sub>o</sub>/2 = 311.1 − 25 = <b>286.1 V</b>, I<sub>o</sub> = 286.1/40 = <b>7.15 A</b>.<br>c) Üçgen dalgalılığın etkin değeri V<sub>ac</sub> = (ΔV<sub>o</sub>/2)/√3 = 25/√3 = 14.43 V. RF = 14.43/286.1 = <b>0.050 (%5)</b>, FF = √(RF² + 1) = <b>1.0013</b> (çıkış neredeyse düz).<br>d) Çözüm dosyasında E = ½CΔV<sub>o</sub>² = <b>3.89 J</b>. Not: tepe (311.1 V) ile dip (261.1 V) arasındaki enerji farkı ½C(V<sub>max</sub>² − V<sub>min</sub>²) olarak alınırsa ≈ 44.5 J çıkar.`}
 ],
-"4.1":[
+"t.rld":[
  {src:"Alıştırma: Doğrultucular, Soru 4 (Dr. Özgür Üstün)",
   t:`Bir fazlı yarım dalga kontrollü doğrultucu, 220 V, 50 Hz kaynaktan 10 mH'lik saf endüktif yükü beslemektedir. Tristörün ateşleme açısı 90°'dir.<br>a. Yük akımı ifadesini çıkarınız.<br>b. Yük gerilimi ve yük akımı dalga şekillerini çiziniz.<br>c. Yük gerilimi ve yük akımının ortalama değerini hesaplayınız.<br>d. Yük uçları arasına bir serbest geçiş diyodu bağlanırsa (a), (b) ve (c)'yi tekrarlayınız.<br>e. Her iki devre tipinin (serbest geçiş diyotlu ve diyotsuz) çalışması hakkında yorum yapınız.`,
   s:`a) V<sub>m</sub>sinωt = L di/dt ⇒ i = −(V<sub>m</sub>/ωL)cosωt + A. ωt = 90°'de i = 0 ⇒ A = 0: <b>i = (V<sub>m</sub>/ωL)sin(ωt − 90°)</b>, iletim 90°–270°. V<sub>m</sub>/ωL = 311/3.14 ≈ 99 A.<br>c) V<sub>o</sub> = (1/2π)∫<sub>π/2</sub><sup>3π/2</sup>V<sub>m</sub>sinωt dωt = <b>0</b> (bobin geriliminin ortalaması sıfır). I<sub>o</sub> = I<sub>max</sub>/π ≈ <b>31.5 A</b>.<br>d) Diyotla: α &lt; ωt &lt; π'de i = −(V<sub>m</sub>/ωL)cosωt; π'den sonra diyot iletir, v<sub>o</sub> = 0, akım I<sub>π</sub>'de sabit kalır (R yok, sönmez). V<sub>o</sub> = V<sub>m</sub>(1 + cos90°)/(2π) = V<sub>m</sub>/2π ≈ <b>49.5 V</b>. Ortalama akımın belirli bir değeri yok: her periyotta tristör iletiminde akım artar, diyotta sabit kalır.<br>e) Diyotsuz: akım π/2 gecikir, π'den sonra π/2 daha sürer; ortalama gerilim ve çıkış gücü sıfır. Diyotlu: ortalama gerilim var, enerji bobinde sürekli artan akımla birikir (örnek: R = 0 süperiletken enerji depolama).`},
@@ -1148,10 +1189,12 @@ const EX = {
   t:`Bir fazlı yarım dalga kontrollü doğrultucu bir RL yükünü beslemektedir. Kaynak gerilimi 220 V, frekans 50 Hz.<br>a) Yük gerilimi ve akımı dalga şeklini çiziniz.<br>b) Yük gerilimi ve akımının ortalama değerini belirleyiniz.<br>c) Yük gerilimi ve akımının RMS değerini belirleyiniz.<br><span class="mut">Şekildeki devre: v = √2·220 sinωt kaynak, seri tristör T, yüke paralel serbest geçiş diyodu D<sub>w</sub>, yük R = 1 Ω ve L = 0.03184 H, α = π/2.</span>`,
   s:`X<sub>L</sub> = 10 Ω, Z = 10.05 Ω, φ = 84.3° (1.471 rad), τ = 0.0318 s.<br>1) Tristör iletimde: i = 30.95 sin(ωt − 1.471) + K e<sup>−t/0.0318</sup>; ωt = π/2'de i = 0 ⇒ K = −3.6 A. ωt = π'de I<sub>π</sub> = 30.79 − 2.62 = <b>28.16 A</b>.<br>2) Tristör kesimde (D<sub>w</sub> iletir): 0 = L di/dt + Ri ⇒ i = 28.16 e<sup>−t′/τ</sup>.<br>V<sub>ort</sub> = (V<sub>m</sub>/2π)(−cosπ + cos(π/2)) = <b>49.5 V</b>, V<sub>RMS</sub> = <b>110 V</b>. I<sub>RMS</sub>: tristör ve diyot parçalarının kare integralleri toplanır, √{(1/2π)[∫<sub>π/2</sub><sup>π</sup>i<sub>T</sub>² + ∫<sub>π</sub><sup>β</sup>i<sub>D</sub>²]} (dosyada sayısal sonuç yok). Sürekli rejimde I<sub>ort</sub> = V<sub>ort</sub>/R = 49.5 A (dosyadaki ifadeler ilk periyot içindir).`}
 ],
-"4.2":[
+"t.re":[
  {src:"2020 Güz Ara Sınav 1, Soru 1 (Dr. Özgür Üstün)",
   t:`Bir fazlı yarım dalga kontrollü doğrultucu, şekilde gösterildiği gibi bir RE yükünü beslemektedir (E ters bağlıdır). Tristörün gecikme açısı 60°'dir. Devrenin ideal olduğunu kabul ederek: yük gerilimi (v<sub>o</sub>) ve yük akımı (i<sub>o</sub>) dalga şekillerini çiziniz ve ortalama değerlerini hesaplayınız. Devrenin çalışmasını yorumlayınız.${FIG_RE}`,
-  s:`(Hocanın çözümü) Tristör α = 60°'de iletir. γ'dan sonra v<sub>s</sub> + E negatif olur (tristörün anot-katot gerilimi), tristör söner: V<sub>m</sub>sinγ′ = −100 ⇒ γ′ = 18.75°, γ = 180° + 18.75° = <b>198.75°</b> (3.469 rad).<br>α'dan önce ve γ'dan sonra v<sub>o</sub> = −E = −100 V. α–γ arası v<sub>o</sub> = v<sub>s</sub>. i<sub>o</sub> = (v<sub>o</sub> + E)/R, tepesi (V<sub>m</sub> + E)/R.<br>V<sub>o</sub> = (1/2π)[∫<sub>0</sub><sup>α</sup>(−E) + ∫<sub>α</sub><sup>γ</sup>V<sub>m</sub>sinωt + ∫<sub>γ</sub><sup>2π</sup>(−E)] = <b>10.19 V</b>. I<sub>o</sub> = (V<sub>o</sub> + E)/R = <b>11.02 A</b>.<br>Yorum: devre doğrultucu çalışıyor, ama E V<sub>o</sub>'yu sınırlıyor, I<sub>o</sub>'yu artırıyor. Daha büyük α'larda evirici olarak çalıştırılabilir.`},
+  s:`(Hocanın çözümü) Tristör α = 60°'de iletir. γ'dan sonra v<sub>s</sub> + E negatif olur (tristörün anot-katot gerilimi), tristör söner: V<sub>m</sub>sinγ′ = −100 ⇒ γ′ = 18.75°, γ = 180° + 18.75° = <b>198.75°</b> (3.469 rad).<br>α'dan önce ve γ'dan sonra v<sub>o</sub> = −E = −100 V. α–γ arası v<sub>o</sub> = v<sub>s</sub>. i<sub>o</sub> = (v<sub>o</sub> + E)/R, tepesi (V<sub>m</sub> + E)/R.<br>V<sub>o</sub> = (1/2π)[∫<sub>0</sub><sup>α</sup>(−E) + ∫<sub>α</sub><sup>γ</sup>V<sub>m</sub>sinωt + ∫<sub>γ</sub><sup>2π</sup>(−E)] = <b>10.19 V</b>. I<sub>o</sub> = (V<sub>o</sub> + E)/R = <b>11.02 A</b>.<br>Yorum: devre doğrultucu çalışıyor, ama E V<sub>o</sub>'yu sınırlıyor, I<sub>o</sub>'yu artırıyor. Daha büyük α'larda evirici olarak çalıştırılabilir.`}
+],
+"4.2":[
  {src:"Alıştırma: Doğrultucular, Soru 2 (Dr. Özgür Üstün)",
   t:`Aşağıda verilen bir fazlı kontrolsüz yarım dalga doğrultucu, 10 Ω'luk direnç ve 155.6 V'luk aküden oluşan bir yükü beslemektedir. Kaynak gerilimi 220 V, 50 Hz'dir.<br>a. Diyodun iletim aralığını belirleyiniz ve iletim aralığına göre yük gerilimi ve akımı dalga şeklini çiziniz.<br>b. Ortalama yük gerilimini, ortalama yük akımını ve aküye (E) aktarılan ortalama gücü hesaplayınız.<br>c. Yarım dalga kontrolsüz topoloji yerine tam kontrollü tam dalga köprü doğrultucu kullanılacaktır. (b) şıkkında hesapladığınız ortalama yük gerilimini elde etmek için tristörlerin gecikme açısını hesaplayınız.<br><span class="mut">Şekildeki devre: v<sub>s</sub> kaynağı, seri diyot D, seri R ve akü E (+ ucu diyot tarafında).</span>`,
   s:`a) √2·220 sinγ = E ⇒ γ = 30° = π/6. Diyot π/6 – 5π/6 arası iletir. İletimde v<sub>o</sub> = v<sub>s</sub>, dışında v<sub>o</sub> = E. i<sub>o</sub> = (v<sub>s</sub> − E)/R, tepesi (V<sub>m</sub> − E)/R.<br>b) V<sub>o</sub> = (1/2π)[∫<sub>π/6</sub><sup>5π/6</sup>V<sub>m</sub>sinωt + ∫<sub>0</sub><sup>π/6</sup>E + ∫<sub>5π/6</sub><sup>2π</sup>E] = <b>189.5 V</b>, I<sub>o</sub> = (V<sub>o</sub> − E)/R = <b>3.39 A</b>, P<sub>akü</sub> = E·I<sub>o</sub> = 155.6·3.39 ≈ <b>527 W</b> (dosyada 5277.95 W yazılmış; çarpım 527 W eder).<br>c) Köprüde <b>α = π/2</b>: tristörler 90°'de tetiklenince v<sub>o</sub> = |v<sub>s</sub>| 90°–150° arası, gerisinde v<sub>o</sub> = E. Ortalama yine 189.5 V çıkar.`},

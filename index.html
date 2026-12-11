@@ -1035,7 +1035,7 @@ function header(){
     const days = Math.ceil((new Date(S.exam + "T00:00") - new Date(today() + "T00:00")) / 864e5);
     const left = tot - dc;
     if (days > 0){
-      const per = Math.ceil(left / days), dt = doneToday();
+      const dt = doneToday(), per = Math.ceil((left + dt) / days); /* günün başındaki kalana göre: gün içinde sabit */
       plan = `Vizeye <b>${days} gün</b> · bugün önerilen <b>${per} adım</b> (~${per*20} dk) · bugün ${dt} yaptın ${dt >= per ? "✓" : ""} <button class="link" onclick="go({name:'settings'})">değiştir</button>`;
     } else plan = `Vize tarihi geçmiş görünüyor. <button class="link" onclick="go({name:'settings'})">değiştir</button>`;
   }

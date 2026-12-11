@@ -68,6 +68,15 @@ input[type=date]{font:inherit;padding:8px;border-radius:8px;border:1px solid var
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
 .thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e62117;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tkchip{font-size:15px;padding:8px 12px;border-radius:20px}.tkchip.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+.tkdeck{margin:10px 0}.tkdeck .tkchip{flex:1 1 200px}
+.tkf{font-size:18px;font-weight:600;margin:12px 0 6px;cursor:pointer}
+.tkb{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;font-size:16px}
+.tkbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tkbtns button{padding:16px;font-size:17px;font-weight:600}
+.tkok{background:var(--okbg);border-color:var(--ok)}.tkno{background:var(--badbg);border-color:var(--bad)}
+.tkc .opts button{padding:14px 12px;font-size:16px}.tkc .opts button:disabled{cursor:default;opacity:1;color:var(--fg)}
+.opts.tkfig{grid-template-columns:1fr 1fr}.tkw{width:100%;display:block;margin-top:4px}
+@media(max-width:420px){.opts.tkfig{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1067,7 +1076,7 @@ function home(){
     card = `<div class="card now"><div class="lbl">ŞİMDİLİK BU KADAR</div><h2>Hazır bölümlerin hepsi bitti 🎉</h2>
       <p>${FUTURE.length ? "Kalan bölümler henüz hazırlanmadı. Claude'a “kalan bölümleri de yap” demen yeterli." : "Vize kapsamındaki bütün adımları bitirdin. Haritadan istediğin adımı “Tekrar” ile açıp soruları yeniden çözebilirsin. DA-DA ve eviriciler vize dışı; merak edersen haritadan açabilirsin."}</p></div>`;
   }
-  return header() + card + `<div class="row"><button onclick="go({name:'map'})">Tüm yolu göster</button></div>`;
+  return header() + card + `<div class="row"><button onclick="go({name:'map'})">Tüm yolu göster</button><button onclick="go({name:'tekrar'})">🔁 Tekrar: kartlar ve şıklı sorular</button></div>`;
 }
 
 const mmss = t => Math.floor(t/60) + ":" + String(t%60).padStart(2,"0");
@@ -1339,8 +1348,435 @@ function settings(){
    <button onclick="if(confirm('Tüm ilerleme silinsin mi?')){if(LS)LS.removeItem(KEY);location.reload()}">Sıfırla</button></div>`;
 }
 
+/* ---------- TEKRAR: bilgi kartları + şıklı sorular (Leitner) ---------- */
+/* Ayrı ilerleme anahtarı: ge_yol_tekrar_v1 (S.done'a dokunmaz). */
+const TKT = [ /* konu: [kod, ad, deste] ; deste: now = şu ana kadar, ileri = henüz çalışılmadı */
+  ["rms","RMS ve tepe","now"], ["int","İntegral hileleri","now"], ["dr","Diyot + R","now"], ["drl","Diyot + RL","now"],
+  ["dm","Serbest geçiş diyodu","now"], ["re","R-E yük","now"], ["rle","R-L-E yük","now"], ["scr","Tristör ve anahtarlar","now"],
+  ["ou","Orta uçlu","ileri"], ["kp","Köprü","ileri"], ["pf","FF, RF, THD","ileri"], ["3f","Üç faz","ileri"], ["aa","AA kıyıcı","ileri"]
+];
+const TKD = {now:"Şu ana kadar (Bölüm 1–4)", ileri:"İleri konular (henüz çalışılmadı)"};
+
+/* küçük dalga şekli: f(θ) [Vm = 1], 0..2π; kesikli gri v_s, kalın v_o */
+const TW = (f, E) => {
+  const W = 240, H = 96, y0 = 50, A = 38, x = t => 8 + t / (2*Math.PI) * (W - 16), y = v => y0 - v * A;
+  let p = "", q = "";
+  for (let d = 0; d <= 360; d += 2){ const t = d * Math.PI / 180; p += (d ? "L" : "M") + x(t).toFixed(1) + " " + y(f(t)).toFixed(1); q += (d ? "L" : "M") + x(t).toFixed(1) + " " + y(Math.sin(t)).toFixed(1); }
+  return `<svg viewBox="0 0 ${W} ${H}" class="tkw" fill="none" font-size="11" font-family="sans-serif">
+   <path d="M8 ${y0}H${W-4}" stroke="var(--mut)" stroke-width="1"/>
+   <path d="${q}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="3 3"/>
+   ${E ? `<path d="M8 ${y(E)}H${W-8}" stroke="var(--warn)" stroke-width="1" stroke-dasharray="1 3"/><text x="${W-14}" y="${y(E)-3}" fill="var(--warn)">E</text>` : ""}
+   <path d="${p}" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>
+   <text x="${x(Math.PI)-4}" y="${H-4}" fill="var(--mut)">π</text><text x="${x(2*Math.PI)-12}" y="${H-4}" fill="var(--mut)">2π</text></svg>`;
+};
+const R_ = Math.PI / 180, sn = Math.sin, E_ = 0.45, A1 = Math.asin(E_);
+const TF = {
+  R:   t => Math.max(sn(t), 0),
+  RL:  t => t <= 215*R_ ? sn(t) : 0,
+  RE:  t => sn(t) > E_ ? sn(t) : E_,
+  RLE: t => (t >= A1 && t <= 205*R_) ? sn(t) : E_,
+  SR:  t => (t >= 60*R_ && t <= Math.PI) ? sn(t) : 0,
+  SRL: t => (t >= 60*R_ && t <= 235*R_) ? sn(t) : 0
+};
+const FG = {R:TW(TF.R), RL:TW(TF.RL), RE:TW(TF.RE, E_), RLE:TW(TF.RLE, E_), SR:TW(TF.SR), SRL:TW(TF.SRL)};
+
+/* K: bilgi kartı (ön, arka). Q: şıklı soru, DOĞRU ŞIK İLK SIRADA yazılır, ekranda karıştırılır. [şık, açıklama] */
+const TKC = [];
+const K = (k, f, b, hd) => TKC.push({k, f, b, hd});
+const Q = (k, q, o, hd, fig) => TKC.push({k, q, o, hd, fig});
+
+/* ===== RMS ve tepe ===== */
+K("rms", "Prizdeki “220 V” etkin mi, tepe mi? V<sub>m</sub> kaç?",
+  "Etkin. V<sub>m</sub> = 220√2 ≈ <b>311 V</b>.<br><b>Neden:</b> Soruda verilen AA gerilim, aksi yazmıyorsa etkin değerdir; formüllerdeki V<sub>m</sub> ise tepe değer.");
+Q("rms", "120 V (etkin) kaynaklı yarım dalga doğrultucuda V<sub>m</sub> = ?", [
+  ["≈ 169.7 V", "Doğru: V<sub>m</sub> = 120·√2. Formüller tepe değer ister."],
+  ["120 V", "120 etkin değer. Formüldeki V<sub>m</sub> tepe değerdir, önce √2 ile çarp."],
+  ["≈ 207.8 V", "Bu 120·√3. √3 faz ↔ hat dönüşümüdür, burada yeri yok."],
+  ["≈ 84.9 V", "Bu 120/√2: ters yönde çevirdin. Tepe, etkinden büyük olmalı."]]);
+K("rms", "√2 ile √3 neyi neye bağlar?",
+  "<b>√2</b>: aynı sinüsün tepesi ↔ etkin değeri (V<sub>m</sub> = √2·V).<br><b>√3</b>: üç fazda faz gerilimi ↔ hat gerilimi (V<sub>H</sub> = √3·V<sub>F</sub>).<br><b>Neden:</b> √2 sinüsün şeklinden, √3 iki fazın arasındaki 120° farktan gelir. Farklı sorulara cevap verirler.");
+Q("rms", "Hat gerilimi 380 V olan üç fazlı şebekede bir faz geriliminin tepe değeri?", [
+  ["≈ 311 V", "Doğru: V<sub>F</sub> = 380/√3 = 220 V, tepesi 220·√2 ≈ 311 V."],
+  ["≈ 537 V", "Bu hat geriliminin tepesi (380√2). Soru faz gerilimini istiyor."],
+  ["220 V", "Bu fazın etkin değeri. Tepe istendi, √2 ile çarp."],
+  ["≈ 658 V", "380·√3: √3 ile böleceğine çarptın. Faz, hattan küçüktür."]]);
+K("rms", "Sinüsün etkin değeri neden V<sub>m</sub>/√2?",
+  "V<sub>etk</sub>² = V<sub>m</sub>² × (sin²'nin ortalaması) = V<sub>m</sub>²/2.<br><b>Neden:</b> sin² = (1 − cos2θ)/2 ve cos2θ'nın bir periyotluk ortalaması sıfır; geriye 1/2 kalır.");
+K("rms", "Soruda “etkin” görünce kendine hangi soruyu sormalısın?",
+  "<b>Kimin etkin değeri?</b> Kaynağın mı (verilen, ör. 120 V), çıkışın mı (dalga şekline göre hesaplanır: yarım dalga V<sub>m</sub>/2, tam dalga V<sub>m</sub>/√2)?<br><b>Neden:</b> Diyot dalganın bir kısmını kestiği için çıkışın etkin değeri kaynağınkinden küçüktür.", 1);
+K("rms", "Güç neden V<sub>o</sub>·I<sub>o</sub> değil de I<sub>o,etk</sub>²·R?",
+  "Direnç her anki i²R'yi ısıya çevirir; bunun ortalaması i²'nin ortalaması, yani etkin değerin karesidir. V<sub>o</sub>·I<sub>o</sub> sadece DC bileşenin gücüdür (P<sub>DC</sub>).<br><b>Neden:</b> Dalgalı akımda ortalamanın karesi, karenin ortalamasından küçüktür.");
+K("rms", "Ortalama güç, görünür güç ve güç faktörünün genel tanımı?",
+  "P = ortalama(v·i), S = V<sub>etk</sub>·I<sub>etk</sub>, PF = P/S.<br><b>Neden:</b> Akım sinüs değilse cosφ yetmez; PF'nin tanımı her zaman P/S'dir.");
+
+/* ===== İntegral hileleri ===== */
+K("int", "∫sin²θ dθ nasıl alınır?",
+  "sin²θ = (1 − cos2θ)/2 yaz, terim terim al: <b>θ/2 − sin2θ/4</b>.<br><b>Neden:</b> sin²'nin doğrudan integrali yok ama cos2θ'nınki kolay.");
+Q("int", "Yarım dalga doğrultucunun ortalaması için doğru yazım hangisi?", [
+  ["(1/2π) ∫₀<sup>π</sup> V<sub>m</sub> sinωt d(ωt)", "Doğru: sınırlar da değişken de açı; periyot 2π. Sonuç V<sub>m</sub>/π."],
+  ["(1/2π) ∫₀<sup>π</sup> V<sub>m</sub> sinωt dt", "Hata defterindeki hata: sınırlar açı (0–π) ama değişken zaman. Sınırlar açıysa d(ωt) yaz."],
+  ["(1/π) ∫₀<sup>π</sup> V<sub>m</sub> sinωt d(ωt)", "Periyot 2π: diyot kapalıyken (π–2π) de zaman geçiyor, o sıfır kısım da ortalamaya girer."],
+  ["(1/T) ∫₀<sup>π</sup> V<sub>m</sub> sinωt dt", "1/T ile zaman sınırları (0–T/2) gider. Açı sınırlarıyla karışmış."]], 1);
+K("int", "Ortalama değerin genel kalıbı nedir?",
+  "V<sub>o</sub> = (1/periyot) ∫<sub>bir periyot</sub> v<sub>o</sub> d(ωt). Yarım dalgada periyot 2π, tam dalgada π.<br><b>Neden:</b> Ortalama = alan / taban; taban, dalganın kendini tekrar ettiği aralık.");
+K("int", "Zamanla yazmak istersen ortalama integrali nasıl olur?",
+  "V<sub>o</sub> = (1/T) ∫₀<sup>T/2</sup> V<sub>m</sub> sinωt dt. Sınırlar zaman, önde 1/T.<br><b>Neden:</b> Değişken, sınırlar ve önündeki periyot aynı birimde olmalı; birini açı birini zaman yazınca sonuç ω kadar kayar.", 1);
+K("int", "Tetikleme açısı α nereden ölçülür? Kaynak neden sin ile yazılır?",
+  "Tek fazlıda kaynak geriliminin sıfırdan pozitife geçtiği andan (ωt = 0). Bu yüzden v<sub>s</sub> = V<sub>m</sub> sinωt yazılır, cos değil.<br><b>Neden:</b> Diyot doğal olarak bu anda iletmeye başlar; α “doğal iletimden ne kadar geç” demektir.");
+Q("int", "∫<sub>α</sub><sup>π</sup> sinθ dθ = ?", [
+  ["1 + cosα", "Doğru: [−cosθ] = −cosπ + cosα = 1 + cosα."],
+  ["1 − cosα", "İşaret hatası: alt sınırdan gelen −(−cosα) artıdır."],
+  ["cosα − 1", "−cosπ = +1'dir, −1 değil."],
+  ["−cosα", "Üst sınırı (π) unuttun: −cosπ = 1 eklenmeli."]]);
+Q("int", "∫₀<sup>π</sup> sin²θ dθ = ?", [
+  ["π/2", "Doğru: [θ/2 − sin2θ/4]₀<sup>π</sup> = π/2."],
+  ["π", "sin² ≤ 1; (1 − cos2θ)/2'deki 1/2'yi unuttun."],
+  ["2", "Bu ∫₀<sup>π</sup> sinθ dθ. Kare almayı unuttun."],
+  ["1", "sin2θ terimi 0'da ve π'de sıfır; geriye π/2 kalır."]]);
+
+/* ===== Diyot + R ===== */
+K("dr", "Diyot + R yük: V<sub>o</sub> ve V<sub>o,etk</sub>?",
+  "V<sub>o</sub> = V<sub>m</sub>/π ≈ 0.318V<sub>m</sub>, V<sub>o,etk</sub> = V<sub>m</sub>/2.<br><b>Neden:</b> Çıkış sadece pozitif yarım sinüs. Alan 2V<sub>m</sub>, 2π'ye bölünür; etkinde sin²'nin ortalaması da yarıya iner (1/4) → kökü 1/2.");
+Q("dr", "120 V etkin kaynak, R = 5 Ω, yarım dalga diyot doğrultucu. Yük gücü?", [
+  ["≈ 1440 W", "Doğru: V<sub>m</sub> = 169.7, V<sub>o,etk</sub> = 84.9 V, I<sub>o,etk</sub> = 17 A, P = 17²·5 ≈ 1440 W. Diyotsuzun yarısı."],
+  ["2880 W", "Hata defterindeki hata: 120²/5, kaynağın etkin değeri. Yük negatif yarıyı görmüyor."],
+  ["≈ 583 W", "Bu V<sub>o</sub>²/R (ortalama 54 V ile). Güç ortalamayla değil etkinle hesaplanır."],
+  ["720 W", "Yarım dalga gücün yarısını verir: 2880/2 = 1440. İki kere yarıya böldün."]], 1);
+K("dr", "Diyot + R yükte güç faktörü neden 1 değil?",
+  "PF = P/(V<sub>s,etk</sub>·I<sub>s,etk</sub>) = 1440/(120·17) ≈ <b>0.707</b>.<br><b>Neden:</b> Faz kayması yok ama akım sinüs değil (yarım dalga). Doğrultucuda PF'yi bozan şey akımın şekli.", 1);
+Q("dr", "Saf R yüklü yarım dalga diyot doğrultucuda güç faktörü?", [
+  ["≈ 0.707", "Doğru: P = V<sub>m</sub>²/(4R), S = (V<sub>m</sub>/√2)(V<sub>m</sub>/2R) ⇒ PF = 1/√2."],
+  ["1, çünkü bobin yok", "Hata defterindeki hata: cosφ = 1 ama akım bozuk. PF = P/S, cosφ değil."],
+  ["0.5", "Kaynak akımının etkinini V<sub>m</sub>/(√2R) aldın; diyot yarısını kestiği için I<sub>s,etk</sub> = V<sub>m</sub>/(2R)."],
+  ["0.318", "Bu V<sub>o</sub>/V<sub>m</sub> oranı (1/π), güç faktörü değil."]], 1);
+K("dr", "Diyot + R yük: diyodun ters tepe gerilimi (PIV)?",
+  "<b>V<sub>m</sub></b>.<br><b>Neden:</b> Negatif yarıda akım yok, R'de gerilim düşmez; kaynağın tamamı diyodun üstüne gelir.");
+Q("dr", "Diyot + R yükte dirençteki akımın ortalaması?", [
+  ["V<sub>m</sub>/(πR)", "Doğru: I<sub>o</sub> = V<sub>o</sub>/R, V<sub>o</sub> = V<sub>m</sub>/π."],
+  ["V<sub>m</sub>/(2R)", "Bu akımın etkin değeri (V<sub>o,etk</sub>/R)."],
+  ["V<sub>m</sub>/(√2R)", "Diyotsuz devrenin etkin akımı. Diyot yarısını kesiyor."],
+  ["0", "Tam sinüsün ortalaması sıfırdır; diyot negatif yarıyı kestiği için artık değil."]]);
+Q("dr", "Hangi grafik diyot + R yükün v<sub>o</sub>'su? (kesikli: v<sub>s</sub>)", [
+  [FG.R, "Doğru: pozitif yarıda v<sub>o</sub> = v<sub>s</sub>, negatif yarıda diyot kapalı, v<sub>o</sub> = 0."],
+  [FG.RL, "Bu RL yük: bobin akımı π'den sonra da sürer, negatif kuyruk oluşur."],
+  [FG.SR, "Bu tristör + R, α = 60°: α'ya kadar kapı darbesi bekleniyor."],
+  [FG.RE, "Bu R-E: diyot iletmezken çıkışta E görünür."]], 0, 1);
+
+/* ===== Diyot + RL ===== */
+K("drl", "Diyot + RL yük: akım ifadesi?",
+  "i = (V<sub>m</sub>/Z)sin(ωt − φ) + A·e<sup>−ωt/ωτ</sup>, 0 ≤ ωt ≤ β.<br>Z = √(R² + (ωL)²), φ = arctan(ωL/R), τ = L/R.<br><b>Neden:</b> Kalıcı (zorlanmış) çözüm + doğal (üstel) çözüm. Üstel terim i(0) = 0'ı sağlamak için eklenir.");
+K("drl", "Diyot + RL: A nasıl bulunur?",
+  "i(0) = 0 ⇒ (V<sub>m</sub>/Z)sin(−φ) + A = 0 ⇒ <b>A = (V<sub>m</sub>/Z)sinφ</b>.<br><b>Neden:</b> Bobin akımı ani değişemez; iletim başında akım sıfırdı.");
+K("drl", "β nasıl bulunur?",
+  "i(β) = 0: <b>sin(β − φ) + sinφ·e<sup>−β/ωτ</sup> = 0</b>. Kapalı çözümü yok, açı deneyerek bulunur. β, π + φ'nin biraz üstünde: oradan başla, işaret eksiye dönene kadar artır.<br><b>Neden:</b> π + φ'de sinüs terimi sıfır ama üstel terim hâlâ pozitif; akım biraz daha sürer.");
+Q("drl", "R = ωL = 10 Ω ise φ ve ωτ kaçtır?", [
+  ["φ = 45°, ωτ = 1", "Doğru: tanφ = ωL/R = 1. ωτ = ωL/R = tanφ = 1 (radyan cinsinden açı)."],
+  ["φ = 45°, ωτ = 0.785", "0.785, φ'nin radyan karşılığı (π/4). ωτ = ωL/R = 1."],
+  ["φ = 90°, ωτ = 1", "φ = 90° saf bobin olurdu. Burada R = ωL ⇒ 45°."],
+  ["φ = 45°, ωτ = 10", "ωτ = ωL/R oranıdır, ωL'nin kendisi değil."]]);
+Q("drl", "Diyot + RL yükte π ile β arasında çıkış gerilimi?", [
+  ["Negatif, v<sub>o</sub> = v<sub>s</sub>", "Doğru: akım sıfırlanmadığı için diyot hâlâ iletiyor; çıkış kaynağa bağlı ve kaynak negatif."],
+  ["0", "Bu serbest geçiş diyotlu devre. D<sub>m</sub> yoksa çıkış kaynağı izler."],
+  ["E", "E sadece geri EMK'li yükte var; burada yok."],
+  ["V<sub>m</sub>'de sabit", "Bobin gerilimi tutmaz, akımı sürdürür."]]);
+K("drl", "Diyot + RL: V<sub>o</sub> = ?",
+  "<b>V<sub>o</sub> = (V<sub>m</sub>/2π)(1 − cosβ)</b>.<br><b>Neden:</b> v<sub>o</sub>, 0'dan β'ya kadar v<sub>s</sub>'yi izler. β &gt; π olduğu için negatif kuyruk ortalamayı V<sub>m</sub>/π'nin altına çeker.");
+Q("drl", "Diyot + RL yükte ortalama akım I<sub>o</sub> = ?", [
+  ["V<sub>o</sub>/R", "Doğru: kararlı çalışmada bobinin ortalama gerilimi sıfır; ortalamada bobin yokmuş gibi."],
+  ["V<sub>o</sub>/Z", "Z fazör (AA) büyüklüğü. Ortalama (DC) bileşen bobini görmez."],
+  ["V<sub>o</sub>/(ωL)", "Bobinin DC direnci sıfır; ortalamayı belirleyen R."],
+  ["V<sub>m</sub>/(πR)", "Bu R yükün sonucu. RL'de V<sub>o</sub> negatif kuyruk yüzünden daha küçük."]]);
+K("drl", "Diyot π'de (gerilim sıfırlanınca) neden kapanmaz?",
+  "Diyot <b>akım sıfıra inince</b> kapanır, gerilim ters dönünce değil. π'de bobin akımı hâlâ akıyor; bobin enerjisini verip akım sıfırlanınca (β) kapanır.<br><b>Neden:</b> Akan bir akımı diyot kendiliğinden kesemez.");
+Q("drl", "Hangi grafik diyot + RL yükün v<sub>o</sub>'su? (kesikli: v<sub>s</sub>)", [
+  [FG.RL, "Doğru: π'den β'ya kadar negatif kuyruk, sonra 0."],
+  [FG.R, "Bu R yük (ya da D<sub>m</sub>'li RL). Bobin varsa ve D<sub>m</sub> yoksa kuyruk olur."],
+  [FG.RE, "Bu R-E: kesimde çıkışta E var."],
+  [FG.SRL, "Bu tristör + RL: iletim 0'da değil α'da başlıyor."]], 0, 1);
+K("drl", "L büyüdükçe β ve V<sub>o</sub> nasıl değişir?",
+  "β büyür (2π'ye yaklaşır), negatif kuyruk uzar, <b>V<sub>o</sub> küçülür</b>.<br><b>Neden:</b> Bobin akımı daha uzun taşır; çıkış kaynağı negatifte daha uzun izler.");
+
+/* ===== Serbest geçiş diyodu ===== */
+K("dm", "Serbest geçiş diyodu (D<sub>m</sub>) ne zaman iletir, ne yapar?",
+  "v<sub>s</sub> negatife geçtiği anda (π) iletir. Yük akımı D<sub>m</sub> üzerinden döner, v<sub>o</sub> = 0'a kenetlenir; ana diyot ters kutuplanır, kaynaktan akım çekilmez.<br><b>Neden:</b> Bobin akımı yol arar; D<sub>m</sub> kaynaktan geçen yoldan daha kolay.");
+Q("dm", "RL + D<sub>m</sub> (serbest geçiş diyodu) devresinde V<sub>o</sub> = ?", [
+  ["V<sub>m</sub>/π", "Doğru: çıkış negatife inemez, şekli R yükle aynı. Sonuç L'den bağımsız."],
+  ["(V<sub>m</sub>/2π)(1 − cosβ)", "Bu D<sub>m</sub>'siz RL. D<sub>m</sub> negatif kuyruğu sıfırlar."],
+  ["2V<sub>m</sub>/π", "Bu tam dalga. Burada negatif yarı 0, yükselmiyor."],
+  ["V<sub>m</sub>R/(πZ)", "Ortalama gerilim bobinden etkilenmez; çıkış dalgası aynı kaldığı için V<sub>m</sub>/π."]]);
+Q("dm", "RL + D<sub>m</sub> devresinde π–2π aralığında kaynaktan çekilen akım?", [
+  ["0", "Doğru: yük akımı D<sub>m</sub> üzerinden döner, ana diyot ters kutuplu."],
+  ["Yük akımına eşit", "O akım D<sub>m</sub>'den geçiyor, kaynaktan değil."],
+  ["Negatif", "Ana diyot ters akım geçirmez."],
+  ["V<sub>m</sub>/R", "Kaynak bu aralıkta devreden ayrılmış durumda."]]);
+K("dm", "D<sub>m</sub>'li devrede akım sürekliyse hangi koşul kullanılır?",
+  "Kararlı durumda <b>i(2π) = i(0)</b>. İki aralık (0–π kaynaktan, π–2π D<sub>m</sub>'den) ayrı yazılır, uç değerleri birleştirilir.<br><b>Neden:</b> Büyük L'de akım hiç sıfırlanmaz; i(0) = 0 artık doğru değil ama her periyot aynı yerden başlar.");
+Q("dm", "Hangi grafik RL + D<sub>m</sub> devresinin v<sub>o</sub>'su? (kesikli: v<sub>s</sub>)", [
+  [FG.R, "Doğru: D<sub>m</sub> negatif kısmı keser; v<sub>o</sub> R yükteki gibi görünür (akım farklı olsa da)."],
+  [FG.RL, "Bu D<sub>m</sub>'siz RL. D<sub>m</sub> varken çıkış negatife inemez."],
+  [FG.SRL, "Bu tristör + RL."],
+  [FG.RLE, "Bu R-L-E: kesimde çıkış E."]], 0, 1);
+K("dm", "D<sub>m</sub>'li RL'de π–2π aralığında akım nasıl değişir?",
+  "i = i(π)·e<sup>−(ωt−π)/ωτ</sup>: üstel olarak söner (kaynak yok, sadece R-L).<br><b>Neden:</b> v<sub>o</sub> = 0 iken R-L kendi enerjisini R'de harcar.");
+
+/* ===== R-E ===== */
+K("re", "Diyot + R-E: iletim nerede başlar, nerede biter?",
+  "<b>α₁ = arcsin(E/V<sub>m</sub>)</b>'de başlar, <b>π − α₁</b>'de biter.<br><b>Neden:</b> Diyot ancak anot katottan yüksekse iletir; katotta E bekliyor, v<sub>s</sub> E'yi geçmeli.");
+Q("re", "V<sub>m</sub> = 100 V, E = 50 V (R-E yük): α₁ = ?", [
+  ["30°", "Doğru: arcsin(50/100) = 30°."],
+  ["60°", "arccos aldın. İletim v<sub>s</sub> = E olunca başlar: sin."],
+  ["150°", "Bu bitiş açısı: π − α₁."],
+  ["0°", "0'da v<sub>s</sub> = 0 &lt; E; diyot ters kutuplu."]]);
+K("re", "R-E: diyot kesimdeyken v<sub>o</sub> ve v<sub>D</sub>?",
+  "v<sub>o</sub> = <b>E</b>, v<sub>D</sub> = <b>v<sub>s</sub> − E</b>.<br><b>Neden:</b> Akım yok, R'de gerilim düşmez; çıkışta sadece batarya kalır.");
+Q("re", "Diyot + R-E yükte ortalama akım I<sub>o</sub> = ?", [
+  ["(V<sub>o</sub> − E)/R", "Doğru: R'nin gerilimi v<sub>o</sub> − E; ortalaması V<sub>o</sub> − E."],
+  ["V<sub>o</sub>/R", "V<sub>o</sub>'nun içinde E de var; R sadece farkı görür."],
+  ["E/R", "E akımı sürmez, tersine akıma karşı koyar."],
+  ["(V<sub>o</sub> + E)/R", "İşaret yanlış: E, kaynakla karşı yönde."]]);
+Q("re", "Hangi grafik diyot + R-E yükün v<sub>o</sub>'su? (kesikli: v<sub>s</sub>)", [
+  [FG.RE, "Doğru: v<sub>s</sub> &gt; E iken v<sub>o</sub> = v<sub>s</sub>, diğer zamanlar v<sub>o</sub> = E."],
+  [FG.R, "Bu R yük. E varken kesimde çıkış 0 değil E."],
+  [FG.RLE, "Bu R-L-E: bobin iletimi π − α₁'in ötesine taşır."],
+  [FG.SR, "Bu tristör + R."]], 0, 1);
+K("re", "R-E (ve R-L-E) yükte diyodun PIV'i?",
+  "<b>V<sub>m</sub> + E</b>.<br><b>Neden:</b> Kesimde v<sub>D</sub> = v<sub>s</sub> − E; v<sub>s</sub> = −V<sub>m</sub> anında en negatif değere iner.");
+Q("re", "R-E yükte V<sub>o</sub> (çıkışın ortalaması) neden E'den büyüktür?", [
+  ["Çıkış hiçbir an E'nin altına inmez", "Doğru: iletimde v<sub>s</sub> &gt; E, kesimde tam E. Ortalaması ancak E'den büyük olabilir."],
+  ["Çünkü I<sub>o</sub> negatiftir", "Diyot ters akım geçirmez; I<sub>o</sub> ≥ 0."],
+  ["Çünkü V<sub>o</sub> = V<sub>m</sub>/π", "Bu R yük. E varken kesimde çıkış E'de durur."],
+  ["Büyük değildir, eşittir", "İletim aralığında v<sub>s</sub> E'nin üstünde, ortalamayı yukarı çeker."]]);
+
+/* ===== R-L-E ===== */
+K("rle", "R-L-E akımı hangi üç parçadan oluşur?",
+  "i = (V<sub>m</sub>/Z)sin(ωt − φ) <b>− E/R</b> + A·e<sup>−(ωt−α₁)/ωτ</sup>.<br>Kaynağın kalıcı çözümü + E'nin DC çözümü (K = −E/R) + üstel geçiş.<br><b>Neden:</b> Doğrusal devre, süperpozisyon: her kaynağın etkisi ayrı bulunur, üstel terim başlangıç koşulu için eklenir.");
+Q("rle", "R-L-E akımındaki üstel terim nasıl yazılır?", [
+  ["A·e<sup>−(ωt−α₁)/ωτ</sup>", "Doğru: iletim α₁'de başlar, üstel terim oradan sayılır."],
+  ["I₀·e<sup>−t/τ</sup>", "Hata defterindeki hata: 0'dan başlattın. İletim α₁'de başlıyor."],
+  ["A·e<sup>−(ωt−φ)/ωτ</sup>", "φ akımın başladığı yer değil, yükün faz açısı."],
+  ["A·e<sup>+(ωt−α₁)/ωτ</sup>", "Pozitif üs büyüyen bir akım verir; doğal çözüm söner."]], 1);
+K("rle", "R-L-E'de A = ?",
+  "i(α₁) = 0'dan: <b>A = E/R − (V<sub>m</sub>/Z)sin(α₁ − φ)</b>.<br><b>Neden:</b> İletim α₁'de sıfır akımla başlar; üstel terim orada 1 olduğu için A doğrudan çıkar.", 1);
+Q("rle", "R-L-E yükte akımın söndüğü β için doğru olan?", [
+  ["β &gt; π − α₁", "Doğru: v<sub>s</sub>, E'nin altına inse de bobin akımı bir süre sürdürür."],
+  ["β = π − α₁", "Bu R-E yük. Bobin iletimi uzatır."],
+  ["β = π", "β, akımın sıfırlandığı an; v<sub>s</sub>'nin sıfır geçişiyle ilgisi yok."],
+  ["β &lt; α₁", "Akım α₁'de başlıyor; ondan önce bitemez."]]);
+Q("rle", "R-L-E yükte β &lt; ωt &lt; 2π + α₁ aralığında v<sub>o</sub> = ?", [
+  ["E", "Doğru: akım yok, R ve L'de gerilim yok; çıkışta batarya kalır."],
+  ["0", "Bu D<sub>m</sub>'li ya da E'siz durum."],
+  ["v<sub>s</sub>", "Diyot kesimde; çıkış kaynağa bağlı değil."],
+  ["−E", "Batarya yönü değişmez."]]);
+Q("rle", "Hangi grafik diyot + R-L-E yükün v<sub>o</sub>'su? (kesikli: v<sub>s</sub>)", [
+  [FG.RLE, "Doğru: α₁'de iletim başlar, bobin yüzünden π − α₁'i geçip β'ya kadar v<sub>s</sub>'yi izler (E'nin altına iner), sonra E."],
+  [FG.RE, "Bu R-E: iletim tam π − α₁'de biter, çıkış E'nin altına inmez."],
+  [FG.RL, "Bu E'siz RL: kesimde çıkış 0."],
+  [FG.R, "Bu R yük."]], 0, 1);
+K("rle", "R-L-E: V<sub>o</sub> ve I<sub>o</sub>?",
+  "V<sub>o</sub> = (1/2π)[V<sub>m</sub>(cosα₁ − cosβ) + E(2π − β + α₁)], <b>I<sub>o</sub> = (V<sub>o</sub> − E)/R</b>.<br><b>Neden:</b> İletimde v<sub>o</sub> = v<sub>s</sub>, kesimde v<sub>o</sub> = E; bobinin ortalama gerilimi 0 olduğu için akımı R belirler.");
+K("rle", "R-L-E akımını kurarken en sık hata hangisi?",
+  "Üstel terimi 0'dan başlatmak (I₀e<sup>−t/τ</sup>). Doğrusu α₁'den saymak: A·e<sup>−(ωt−α₁)/ωτ</sup>, A'yı i(α₁) = 0'dan bulmak.<br><b>Neden:</b> α₁'den önce akım yok; doğal çözüm iletimle birlikte başlar.", 1);
+
+/* ===== Tristör ve anahtarlar ===== */
+K("scr", "Tristör (SCR) ne zaman iletime geçer?",
+  "İki şart birlikte: <b>V<sub>AK</sub> &gt; 0</b> ve <b>kapıya darbe</b> (α anında).<br><b>Neden:</b> Tristör, izin bekleyen bir diyottur; darbe gelmezse pozitif gerilimde bile kapalı kalır.");
+Q("scr", "Tristör iletime geçtikten sonra kapı darbesi kesilirse?", [
+  ["İletmeye devam eder (kilitlenir)", "Doğru: akım tutma akımının üstündeyse kapının artık etkisi yok."],
+  ["Hemen kapanır", "Kapı sadece açar; kapatamaz (o iş GTO'nun)."],
+  ["Akım yarıya düşer", "Kapı akımı yük akımını belirlemez."],
+  ["Ters yönde iletir", "SCR tek yönlüdür."]]);
+K("scr", "Tristör ne zaman kapanır?",
+  "Akım <b>tutma akımının (I<sub>H</sub>) altına</b> düşünce. R yükte π'de, RL yükte β'da.<br><b>Neden:</b> Kapıdan kapatılamaz; akımı dış devre sıfırlar (doğal komütasyon).");
+Q("scr", "Tristör + R yük (yarım dalga): V<sub>o</sub> = ?", [
+  ["(V<sub>m</sub>/2π)(1 + cosα)", "Doğru: (1/2π)∫<sub>α</sub><sup>π</sup>V<sub>m</sub>sinθ dθ."],
+  ["(V<sub>m</sub>/2π)(1 − cosα)", "İşaret hatası: −cosπ = +1, alt sınırdan +cosα gelir."],
+  ["(V<sub>m</sub>/π)(1 + cosα)", "Bu tam dalga (periyot π). Yarım dalgada 2π'ye böl."],
+  ["(2V<sub>m</sub>/π)cosα", "Bu sürekli akımlı tam dalga köprüye ait."]]);
+Q("scr", "V<sub>m</sub> = 311 V, α = 90°, tristör + R yük: V<sub>o</sub> ≈ ?", [
+  ["49.5 V", "Doğru: (311/2π)(1 + cos90°) = 49.5 V."],
+  ["99 V", "Bu α = 0 değeri (V<sub>m</sub>/π, diyot gibi)."],
+  ["0 V", "α = 90°'de dalganın yarısı hâlâ geçiyor; 0 için α = 180° gerekir."],
+  ["155.5 V", "Bu V<sub>m</sub>/2: yarım dalganın etkin değeri, α = 0 için."]]);
+Q("scr", "Tristör + R yükte α = 0 alırsan V<sub>o</sub> neye döner?", [
+  ["V<sub>m</sub>/π (diyotlu devre)", "Doğru: (V<sub>m</sub>/2π)(1 + 1) = V<sub>m</sub>/π. α = 0'da tristör diyot gibi davranır."],
+  ["0", "α = 0 hiç gecikme yok demek; tam yarım dalga geçer."],
+  ["2V<sub>m</sub>/π", "Bu tam dalga."],
+  ["V<sub>m</sub>/2", "Bu etkin değer."]]);
+K("scr", "Tristör + RL: akım ifadesi ve V<sub>o</sub>?",
+  "i = (V<sub>m</sub>/Z)[sin(ωt − φ) − sin(α − φ)e<sup>−(ωt−α)/ωτ</sup>], α ≤ ωt ≤ β.<br>V<sub>o</sub> = (V<sub>m</sub>/2π)(cosα − cosβ).<br><b>Neden:</b> İletim α'da sıfır akımla başlar; üstel terim oradan sayılır (R-L-E'deki α₁ gibi).");
+Q("scr", "Hangi grafik tristör + R yükün v<sub>o</sub>'su (α = 60°)? (kesikli: v<sub>s</sub>)", [
+  [FG.SR, "Doğru: α'da açılır, π'de akım sıfırlanıp kapanır."],
+  [FG.SRL, "Bu tristör + RL: bobin iletimi β'ya taşır."],
+  [FG.R, "Bu diyot (α = 0)."],
+  [FG.RE, "Bu diyot + R-E."]], 0, 1);
+K("scr", "Tristörde α ile ne kontrol edilir?",
+  "Çıkışın ortalaması: α = 0'da diyot gibi V<sub>m</sub>/π, α = π'de 0.<br><b>Neden:</b> Dalganın ne kadarının yüke geçeceğini kapı darbesinin zamanıyla sen seçiyorsun.");
+K("scr", "GTO, TRIAC, MOSFET, IGBT: tek cümlede?",
+  "<b>GTO</b>: kapıdan kapatılabilen tristör. <b>TRIAC</b>: iki yönlü iletir (ters paralel iki tristör gibi). <b>MOSFET</b>: gerilimle sürülür, çok hızlı, düşük-orta güç. <b>IGBT</b>: MOSFET kapısı + BJT iletimi, orta-yüksek güç.<br><b>Neden:</b> Her anahtar için iki soru sor: nasıl açılır, nasıl kapanır?");
+
+/* ===== İLERİ: Orta uçlu ===== */
+K("ou", "Orta uçlu trafo, R yük: V<sub>o</sub> ve PIV?",
+  "V<sub>o</sub> = 2V<sub>2m</sub>/π (V<sub>2m</sub> yarım sargının tepesi), her diyot 180° iletir, <b>PIV = 2V<sub>2m</sub></b>.<br><b>Neden:</b> İletmeyen diyot iki yarım sargının toplam gerilimini görür.");
+Q("ou", "50 Hz şebekede tam dalga doğrultucu çıkışının dalgalanma frekansı?", [
+  ["100 Hz", "Doğru: her yarım periyotta bir tepe; 2f."],
+  ["50 Hz", "Bu yarım dalga."],
+  ["150 Hz", "Bu üç fazlı yarım dalga (3 darbe)."],
+  ["300 Hz", "Bu üç fazlı köprü (6 darbe)."]]);
+K("ou", "Kontrollü tam dalga (orta uçlu ya da köprü), R yük: V<sub>o</sub>?",
+  "<b>V<sub>o</sub> = (V<sub>m</sub>/π)(1 + cosα)</b>.<br><b>Neden:</b> Yarım dalganın iki katı; ortalama integrali π'ye bölünür.");
+Q("ou", "Kontrollü tam dalgada akım ne zaman süreklidir?", [
+  ["β ≥ π + α", "Doğru: akım, sıradaki tristör ateşlenene kadar sönmüyor."],
+  ["β &lt; π", "Bu süreksiz akım için bile kısa."],
+  ["Her zaman", "R yükte ya da küçük L'de akım sönebilir."],
+  ["β = α", "β akımın sönme açısı; α'ya eşit olamaz."]]);
+
+/* ===== İLERİ: Köprü ===== */
+K("kp", "Diyot köprü: V<sub>o</sub>, V<sub>etk</sub>, PIV?",
+  "V<sub>o</sub> = 2V<sub>m</sub>/π, V<sub>etk</sub> = V<sub>m</sub>/√2, <b>PIV = V<sub>m</sub></b>; her an 2 diyot iletir.<br><b>Neden:</b> Köprüde iletmeyen diyot tek sargının gerilimini görür (orta uçluda iki katı).");
+Q("kp", "Tam kontrollü köprü, sürekli akım (büyük L): V<sub>o</sub> = ?", [
+  ["(2V<sub>m</sub>/π)cosα", "Doğru: sürekli akımda çıkış α'dan π + α'ya v<sub>s</sub>'yi izler."],
+  ["(V<sub>m</sub>/π)(1 + cosα)", "Bu R yük (akım π'de sönüyor)."],
+  ["(V<sub>m</sub>/π)(cosα − cosβ)", "Bu süreksiz akım."],
+  ["2V<sub>m</sub>/π", "Bu diyot köprü (α = 0)."]]);
+K("kp", "Kontrollü köprüde α &gt; 90° ne demek?",
+  "V<sub>o</sub> negatif olur: <b>evirici çalışma</b>. DC tarafta güç veren bir kaynak (E) gerekir.<br><b>Neden:</b> Akım yönü değişmez ama gerilim ters döner; güç DC'den AA'ya akar.");
+K("kp", "Kontrollü köprü, süreksiz akım (RL): V<sub>o</sub>?",
+  "<b>V<sub>o</sub> = (V<sub>m</sub>/π)(cosα − cosβ)</b>, β &lt; π + α.<br><b>Neden:</b> Çıkış α'dan β'ya v<sub>s</sub>'yi izler, sonra sıfır; periyot π.");
+K("kp", "Köprüde E'li yük: iletim ne zaman başlar?",
+  "θ<sub>on</sub> = max(α, θ<sub>1</sub>), θ<sub>1</sub> = arcsin(E/V<sub>m</sub>). Kesimde v<sub>o</sub> = E.<br><b>Neden:</b> Darbe gelse bile v<sub>s</sub> E'yi geçmeden tristör ileri kutuplanmaz.");
+
+/* ===== İLERİ: FF, RF, THD ===== */
+K("pf", "FF ve RF nedir? Yarım/tam dalga değerleri?",
+  "FF = V<sub>etk</sub>/V<sub>o</sub>, RF = √(FF² − 1). Yarım dalga: <b>1.57 / 1.21</b>; tam dalga: <b>1.11 / 0.48</b>.<br><b>Neden:</b> FF = 1 saf DC demek; dalgalılık arttıkça FF büyür.");
+Q("pf", "±I kare dalga akımda THD?", [
+  ["%48.3", "Doğru: I<sub>1</sub> = 0.9I, I<sub>etk</sub> = I ⇒ THD = √(1/0.81 − 1) = 0.483."],
+  ["%0", "Kare dalga sinüs değil; tek harmonikler var."],
+  ["%121", "Bu yarım dalganın RF'si."],
+  ["%90", "0.9, temel bileşenin I'ya oranı."]]);
+K("pf", "Harmonikli akımda güç faktörü?",
+  "<b>PF = (I<sub>1</sub>/I<sub>etk</sub>)·cosφ<sub>1</sub></b> (bozulma × kayma).<br><b>Neden:</b> Gerilim saf sinüsse aktif gücü yalnız akımın temel bileşeni taşır.");
+
+/* ===== İLERİ: Üç faz ===== */
+K("3f", "Üç fazlı yarım dalga (diyot): V<sub>o</sub> ve iletim?",
+  "V<sub>o</sub> = 3√3V<sub>m</sub>/(2π) ≈ <b>0.827V<sub>m</sub></b> (V<sub>m</sub> faz tepesi), her diyot 120°, 3 darbe.<br><b>Neden:</b> Her an en yüksek faz gerilimine bağlı diyot iletir.");
+Q("3f", "Üç fazlı kontrollü doğrultucuda α nereden ölçülür?", [
+  ["Doğal iletim anından (faz sıfır geçişinden 30° sonra)", "Doğru: diyotlu devrenin kendiliğinden geçtiği an α = 0 kabul edilir."],
+  ["Faz geriliminin sıfır geçişinden", "Tek fazlıdaki alışkanlık. Üç fazda iki fazın kesiştiği an referans."],
+  ["Hat geriliminin tepesinden", "Tepe, referans değil."],
+  ["Her zaman 60°'den", "60° değil, doğal iletim anı (yarım dalgada faz sıfırından 30° sonra)."]]);
+K("3f", "Üç fazlı köprü: V<sub>o</sub>, darbe sayısı?",
+  "V<sub>o</sub> = 3√2V<sub>H</sub>/π ≈ <b>1.35V<sub>H</sub></b> (V<sub>H</sub> hat etkin), 6 darbe, her an 2 diyot (biri üst biri alt). Kontrollü, sürekli akım: 1.35V<sub>H</sub>cosα.<br><b>Neden:</b> Çıkış her an en büyük hat gerilimini izler.");
+Q("3f", "400 V (hat, etkin) şebekede üç fazlı diyot köprü V<sub>o</sub> ≈ ?", [
+  ["540 V", "Doğru: 1.35·400."],
+  ["270 V", "Bu üç fazlı yarım dalga: 0.675V<sub>H</sub>. Köprüde 1.35V<sub>H</sub>."],
+  ["360 V", "Bu tek fazlı tam dalganın 0.9V<sub>etk</sub>'si."],
+  ["935 V", "√3 ile bir kez fazla çarptın."]]);
+
+/* ===== İLERİ: AA kıyıcı ===== */
+K("aa", "AA kıyıcı nedir, çıkış ortalaması kaç?",
+  "Ters paralel iki tristör (ya da TRIAC). Çıkış ortalaması <b>0</b>.<br><b>Neden:</b> Amaç doğrultmak değil, AA'nın etkin değerini ayarlamak; iki yarım simetrik.");
+K("aa", "AA kıyıcı, R yük: V<sub>o,etk</sub>?",
+  "<b>V<sub>o,etk</sub> = V<sub>s</sub>√[1 − α/π + sin2α/(2π)]</b> (V<sub>s</sub> etkin).<br><b>Neden:</b> Her yarım periyotta α'dan π'ye sin²'nin integrali alınır.");
+Q("aa", "AA kıyıcı, R yük, α = 90°: V<sub>o,etk</sub> = ?", [
+  ["V<sub>s</sub>/√2", "Doğru: 1 − 1/2 + 0 = 1/2 ⇒ V<sub>s</sub>√(1/2)."],
+  ["V<sub>s</sub>/2", "Kök almayı unuttun: güç yarıya iner, gerilim değil."],
+  ["0", "α = 90°'de her yarının yarısı geçer."],
+  ["V<sub>s</sub>", "Bu α = 0."]]);
+Q("aa", "AA kıyıcı, R-L yükte α &lt; φ olursa?", [
+  ["Kontrol kaybolur, akım tam sinüs", "Doğru: akım φ'den önce sönmediği için α'nın etkisi kalmaz."],
+  ["Çıkış sıfır olur", "Tersine, tam gerilim geçer."],
+  ["Akım süreksiz kalır", "α &lt; φ'de akım sürekli olur."],
+  ["Çıkış en küçük olur", "En küçük çıkış α = π'de."]]);
+K("aa", "AA kıyıcı R yükte güç faktörü?",
+  "<b>PF = V<sub>o,etk</sub>/V<sub>s</sub></b>. Tristör etkin akımı I/√2.<br><b>Neden:</b> P = V<sub>o,etk</sub>²/R, S = V<sub>s</sub>·V<sub>o,etk</sub>/R; oranı V<sub>o,etk</sub>/V<sub>s</sub>.");
+
+/* kimlik: konu + sıra (konu içinde) */
+{ const n = {}; TKC.forEach(c => { n[c.k] = (n[c.k] || 0) + 1; c.id = c.k + n[c.k]; c.d = TKT.find(t => t[0] === c.k)[2]; }); }
+
+/* ---- durum ---- */
+const TKKEY = "ge_yol_tekrar_v1", TKMAX = 5, TKGOAL = 40;
+let T = (LS && JSON.parse(LS.getItem(TKKEY) || "null")) || {box:{}, miss:{}, day:{}, deck:"now", topic:"", hard:0};
+const tkSave = () => { if (LS) LS.setItem(TKKEY, JSON.stringify(T)); };
+const tkTopic = k => TKT.find(t => t[0] === k);
+const tkHard = c => (T.miss[c.id] || 0) > 0 && (T.box[c.id] || 0) < 3;
+const tkPool = () => TKC.filter(c => c.d === T.deck && (!T.topic || (T.topic === "hd" ? c.hd : c.k === T.topic)) && (!T.hard || tkHard(c)));
+const tkToday = () => T.day[today()] || (T.day[today()] = {n:0, ok:0});
+let TS = null; /* oturum: {q:[kart], i, ok, no, cur:{flip, pick, ord}} */
+
+function tkHome(){
+  const deck = TKC.filter(c => c.d === T.deck), td = T.day[today()] || {n:0, ok:0};
+  const chip = (on, label, js) => `<button class="tkchip${on ? " on" : ""}" onclick="${js}">${label}</button>`;
+  const cnt = arr => { const m = arr.filter(c => (T.box[c.id] || 0) >= 4).length; return `${m}/${arr.length}`; };
+  const topics = TKT.filter(t => t[2] === T.deck).map(t => { const a = deck.filter(c => c.k === t[0]);
+    return chip(T.topic === t[0], `${t[1]} <span class="mut">${cnt(a)}</span>`, `T.topic='${t[0]}';tkSave();render()`); }).join("");
+  const hd = deck.filter(c => c.hd), hard = deck.filter(tkHard), pool = tkPool();
+  const boxes = [0,1,2,3,4,5].map(b => deck.filter(c => (T.box[c.id] || 0) === b).length);
+  const days = S.exam ? Math.ceil((new Date(S.exam + "T00:00") - new Date(today() + "T00:00")) / 864e5) : 0;
+  return `<button class="link" onclick="go({name:'home'})">← Geri</button>
+   <h2>🔁 Tekrar: kartlar ve şıklı sorular</h2>
+   <div class="card">
+     <div class="row" style="justify-content:space-between"><b>Bugün: ${td.n} / ${TKGOAL} kart</b><span class="mut">✓ ${td.ok} bildin${days > 0 ? ` · vizeye ${days} gün` : ""}</span></div>
+     <div class="bar"><i style="width:${Math.min(100, 100*td.n/TKGOAL)}%"></i></div>
+     <div class="mut" style="font-size:14px;margin-top:6px">Kutular: yeni ${boxes[0]} · 1: ${boxes[1]} · 2: ${boxes[2]} · 3: ${boxes[3]} · 4: ${boxes[4]} · ustalaştın: ${boxes[5]}. “Bildim” kartı bir kutu ileri, “Bilemedim” 1. kutuya geri atar; bilemediklerin aynı turda tekrar gelir.</div>
+   </div>
+   <div class="row tkdeck">${Object.keys(TKD).map(d => chip(T.deck === d, TKD[d], `T.deck='${d}';T.topic='';T.hard=0;tkSave();render()`)).join("")}</div>
+   ${T.deck === "ileri" ? `<div class="mist" style="font-size:14px">Bu destedeki konuları (orta uçlu, köprü, üç faz, AA kıyıcı) henüz birlikte çalışmadık. Önce yoldaki adımlarını bitir, sonra buraya dön.</div>` : ""}
+   <h3>Konu</h3>
+   <div class="row">${chip(!T.topic, `Hepsi <span class="mut">${cnt(deck)}</span>`, `T.topic='';tkSave();render()`)}${topics}
+     ${hd.length ? chip(T.topic === "hd", `📕 Hata defterim <span class="mut">${cnt(hd)}</span>`, `T.topic='hd';tkSave();render()`) : ""}</div>
+   <div class="row" style="margin-top:8px">${chip(T.hard, `🔥 Sadece zorlananlar (${hard.length})`, `T.hard=T.hard?0:1;tkSave();render()`)}</div>
+   <div class="mut" style="font-size:13px;margin-top:4px">Sayılar: ustalaştığın (4. kutu ve üstü) / toplam.</div>
+   <div style="margin-top:14px">${pool.length
+     ? `<button class="big" onclick="tkStart(15)">Başla: ${Math.min(15, pool.length)} kart</button>
+        ${pool.length > 15 ? `<button style="width:100%;margin-top:8px" onclick="tkStart(999)">Hepsini sor (${pool.length})</button>` : ""}`
+     : `<div class="card mut">${T.hard ? "Zorlandığın kart kalmadı 🎉 “Sadece zorlananlar”ı kapat." : "Bu seçimde kart yok."}</div>`}</div>`;
+}
+
+function tkStart(n){
+  const pool = tkPool().map(c => ({c, r: (T.box[c.id] || 0) + Math.random() * 0.9}));
+  pool.sort((a, b) => a.r - b.r);
+  TS = {q: pool.slice(0, n).map(x => x.c), ok:0, no:0, seen:0, cur:null};
+  go({name:"tk"});
+}
+function tkCur(){
+  if (!TS.cur){ const c = TS.q[0]; TS.cur = {flip:0, pick:null, ord: c.o ? c.o.map((_, i) => i).sort(() => Math.random() - 0.5) : null}; }
+  return TS.cur;
+}
+function tkView(){
+  if (!TS) return tkHome();
+  const back = `<button class="link" onclick="TS=null;go({name:'tekrar'})">← Tekrar ana sayfası</button>`;
+  if (!TS.q.length) return back + `<div class="card now"><div class="lbl">TUR BİTTİ</div><h2>${TS.ok} bildin, ${TS.no} kez tekrar gerekti</h2>
+    <p class="mut">Bugün toplam ${tkToday().n} kart. ${tkToday().n >= TKGOAL ? "Günlük hedef tamam ✓" : `Günlük hedefe ${TKGOAL - tkToday().n} kart kaldı.`}</p>
+    <button class="big" onclick="tkStart(15)">Yeni tur</button><button style="width:100%;margin-top:8px" onclick="TS=null;go({name:'tekrar'})">Konu seç</button></div>`;
+  const c = TS.q[0], st = tkCur(), b = T.box[c.id] || 0, tp = tkTopic(c.k);
+  const head = `${back}<div class="mut" style="margin:6px 0">Kalan ${TS.q.length} · ✓ ${TS.ok} · ✗ ${TS.no}</div>
+    <div class="card tkc"><div class="row" style="justify-content:space-between"><span class="pill">${tp[1]}</span><span class="mut" style="font-size:13px">${c.hd ? "📕 hata defteri · " : ""}${b ? `kutu ${b}` : "yeni"}</span></div>`;
+  if (!c.o){
+    return head + `<div class="tkf" onclick="tkFlip()">${c.f}</div>
+      ${st.flip ? `<div class="tkb">${c.b}</div></div>
+        <div class="tkbtns"><button class="tkno" onclick="tkAns(0)">✗ Bilemedim</button><button class="tkok" onclick="tkAns(1)">✓ Bildim</button></div>`
+      : `<div class="mut" style="font-size:13px;margin-top:8px">Önce cevabı aklından söyle, sonra çevir.</div></div><button class="big" onclick="tkFlip()">Çevir</button>`}`;
+  }
+  const opts = st.ord.map((oi, k) => { let cls = "";
+    if (st.pick != null){ if (oi === 0) cls = "ok"; else if (oi === st.pick) cls = "no"; }
+    return `<button class="${cls}${c.fig ? " tkimg" : ""}" ${st.pick != null ? "disabled" : ""} onclick="tkPick(${oi})"><b>${"ABCD"[k]})</b> ${c.o[oi][0]}</button>`; }).join("");
+  const fb = st.pick == null ? "" : (st.pick === 0
+    ? `<div class="fb ok">✓ ${c.o[0][1]}</div>`
+    : `<div class="fb no">✗ ${c.o[st.pick][1]}</div><div class="fb ok">✓ ${c.o[0][1]}</div>`);
+  return head + `<div class="tkf">${c.q}</div><div class="opts${c.fig ? " tkfig" : ""}">${opts}</div>${fb}</div>
+    ${st.pick != null ? `<button class="big" onclick="tkAns(${st.pick === 0 ? 1 : 0})">Devam →</button>` : ""}`;
+}
+function tkFlip(){ if (TS && TS.cur && !TS.cur.flip){ TS.cur.flip = 1; render(); } }
+function tkPick(oi){ if (TS.cur.pick != null) return; TS.cur.pick = oi; render(); }
+function tkAns(ok){
+  const c = TS.q.shift(), d = tkToday(); d.n++;
+  if (ok){ d.ok++; TS.ok++; T.box[c.id] = Math.min(TKMAX, (T.box[c.id] || 0) + 1); }
+  else { TS.no++; T.box[c.id] = 1; T.miss[c.id] = (T.miss[c.id] || 0) + 1; TS.q.splice(Math.min(3, TS.q.length), 0, c); }
+  TS.cur = null; tkSave(); render(); window.scrollTo(0, 0);
+}
+
 function render(){
-  app.innerHTML = view.name === "step" ? stepView(view.id) : view.name === "map" ? mapView() : view.name === "settings" ? settings() : home();
+  app.innerHTML = view.name === "tekrar" ? tkHome() : view.name === "tk" ? tkView() : view.name === "step" ? stepView(view.id) : view.name === "map" ? mapView() : view.name === "settings" ? settings() : home();
   if (view.name === "step") drawMinis();
   if (WEB) app.querySelectorAll('a[href^="ELK331"],a[href^="Ornek_"],a[href^="Hoca_"],a[href^="GE_Cozum"]').forEach(x => { x.removeAttribute("href"); x.removeAttribute("target"); x.title = "PDF bilgisayarındaki Guc_Elektronigi klasöründe"; x.style.textDecoration = "none"; x.style.fontWeight = "600"; });
 }

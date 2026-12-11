@@ -233,13 +233,7 @@ const CH = [
   stuck:"Diyodu tek yönlü bir vana gibi düşün: su (akım) yalnız anottan katoda akar, basınç (gerilim) ters dönünce vana kapanır. Tristör aynı vana, ama kilitli: ileri yönde basınç olsa bile kapı darbesi gelmeden açılmaz. Bir kez açılınca kilit devreden çıkar ve akım kendiliğinden sıfıra inene kadar açık kalır. Doğrultucuda α ile “ne zaman başlayacağını” sen seçersin, ama “ne zaman biteceğini” yük ve kaynak belirler: R yükte π, RL yükte β. MOSFET ve IGBT ise musluk gibidir: kapı gerilimi oldukça açık, çekince kapanır."
 }
 ];
-const FUTURE = [
- {title:"Yarım dalga: R ve RL yük, α ve β", pages:"s.19–23, 29–31", est:6},
- {title:"Yarım dalga: R-E, R-L-E ve serbest geçiş diyodu", pages:"s.22–28, 32–33", est:6},
- {title:"Tam dalga: orta uçlu trafo", pages:"s.34–43", est:5},
- {title:"Köprü: kontrolsüz ve kontrollü", pages:"s.44–55, 62–67", est:6},
- {title:"Performans ölçütleri ve THD", pages:"s.14–18, 56–58, 61, 63", est:4}
-];
+const FUTURE = [];
 
 /* ---------- GRAFİK ADIMLARI VE DEFTER SAYFALARI ---------- */
 const RULE = ["<b>Kaynağı çiz:</b> v<sub>s</sub> = V<sub>m</sub>sin ωt, ince kesik çizgi.",
@@ -247,6 +241,7 @@ const RULE = ["<b>Kaynağı çiz:</b> v<sub>s</sub> = V<sub>m</sub>sin ωt, ince
   "<b>İletimde:</b> v<sub>o</sub> = v<sub>s</sub>. Akım yükün denkleminden çıkar.",
   "<b>Kesime giriş:</b> akım sıfıra inince. R yükte π'de, RL yükte β'da. Serbest geçiş diyodu varsa v<sub>s</sub> &lt; 0 olunca akımı D<sub>m</sub> devralır ve v<sub>o</sub> = 0 olur.",
   "<b>Kesimde:</b> akım yok, v<sub>o</sub> = E (E yoksa 0)."];
+const BRULE = "<b>Tam dalga (köprü / orta uçlu):</b> ikinci çift (T<sub>3</sub>-T<sub>4</sub> ya da T<sub>2</sub>) π + α'da tetiklenir. Akım hâlâ sürüyorsa (sürekli akım) yükü o devralır ve v<sub>o</sub> = |v<sub>s</sub>| tümseğine atlar. Ortalamada periyot π.";
 const DRAW1 = { id:"1.6", title:"Grafiği sen çiz: yarım dalga R ve RL", min:15, draw:{sw:"D", load:"R", a:0, X:1, e:0.3},
   why:"Bölüm 3'ten itibaren her soru “v<sub>o</sub> ve i<sub>o</sub>'yu çiz” diye başlıyor. Burada sürgüyle oynayıp çizim kuralını ezberden değil, görerek öğreniyorsun.",
   note:`Simülatörde önce <b>R</b>, sonra <b>RL</b> seç ve ωL/R'yi 0'dan 3'e kaydır. β'nın nasıl büyüdüğünü izle. Bölüm 1'deki RL geçici rejimin doğrultucudaki hâli bu.`,
@@ -269,6 +264,377 @@ const DRAW2 = { id:"2.5", title:"Grafiği sen çiz: tristör ve α", min:15, dra
   ]};
 CH[0].steps.push(DRAW1);
 CH[1].steps.splice(3, 0, DRAW2);
+/* ---------- DEFTER BÖLÜM 3–7: DOĞRULTUCULAR ---------- */
+const CZ1 = `<a href="GE_Cozum_Yolu_1_RLE.html" target="_blank">Çözüm yolu 1</a>`, CZ2 = `<a href="GE_Cozum_Yolu_2_Kopru.html" target="_blank">Çözüm yolu 2</a>`;
+const pdfp = (a, b) => `<a href="${PDF}#page=${a}" target="_blank">s.${a}${b ? "–" + b : ""}</a>`;
+const NEWCH = [
+{ id:"b3", title:"Yarım dalga: R ve RL yük, α ve β", pages:"s.19–23, 29–31, 50–51",
+  steps:[
+  { id:"3.1", title:"Diyot + R yük: çıkış, ortalama, etkin", min:20,
+    why:"Bütün doğrultucuların en basiti. Burada kurduğun “önce iletim aralığını çiz, sonra integral al” alışkanlığı sonraki her soruda aynı.",
+    video:{id:"NJ0NlLCAdCM",s:240,e:480,src:"Başoğlu, 6. ders",watch:["Diyot hangi yarıda iletiyor? Negatif yarıda v<sub>o</sub> kaç?","Ortalamada alan 0–π'den alınıyor ama 2π'ye bölünüyor."]},
+    note:`${pdfp(19)}: dalga şekli, V<sub>o,ort</sub> = V<sub>m</sub>/π. ${pdfp(20)}: kondansatör filtresi (kısaca bak).`,
+    quiz:[
+     {q:"Diyotlu yarım dalga, R yük. π &lt; ωt &lt; 2π aralığında v<sub>o</sub> kaçtır?", o:["0","v<sub>s</sub>","−V<sub>m</sub>"], a:0,
+      w:["Doğru: diyot ters kutuplu, akım yok, R'de gerilim düşmüyor.","v<sub>s</sub> bu aralıkta negatif. Diyot kesimde olduğu için yüke geçmez.","−V<sub>m</sub> diyodun üzerinde görülen en büyük ters gerilim, yükte değil."]},
+     {q:"V<sub>m</sub> = 311 V, R = 10 Ω. I<sub>o,ort</sub> kaçtır?", o:["9.9 A","19.8 A","15.6 A"], a:0,
+      w:["Doğru: V<sub>m</sub>/(πR) = 311/(π·10) ≈ 9.9 A.","19.8 A tam dalgada çıkar: 2V<sub>m</sub>/(πR).","15.6 A etkin akım: V<sub>m</sub>/(2R)."]},
+     {q:"Diyodun gördüğü en büyük ters gerilim (PIV)?", o:["V<sub>m</sub>","2V<sub>m</sub>","V<sub>m</sub>/2"], a:0,
+      w:["Doğru: 270°'de v<sub>D</sub> = v<sub>s</sub> = −V<sub>m</sub>.","2V<sub>m</sub> orta uçlu tam dalgada çıkar (Bölüm 5).","Kesimde kaynağın tamamı diyodun üzerindedir, yarısı değil."]},
+     {q:"Doğru mu, yanlış mı? “Yüke paralel kondansatör eklenirse v<sub>o</sub> iki tepe arasında sıfıra inmez, R üzerinden yavaşça boşalır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru (s.20): diyot tepeden sonra kesime gider, C yükü besler.","Aslında doğru: s.20'deki şekil bunu gösteriyor."]}
+    ],
+    exam:{t:`Kendin çöz: 220 V, 50 Hz, diyot ve R = 10 Ω. V<sub>o,ort</sub>, I<sub>o,ort</sub>, I<sub>o,etk</sub> ve R'de harcanan güç?`,
+      s:`V<sub>m</sub> = 311.1 V. V<sub>o,ort</sub> = V<sub>m</sub>/π = <b>99.0 V</b>, I<sub>o,ort</sub> = <b>9.9 A</b>. I<sub>etk</sub> = V<sub>m</sub>/(2R) = <b>15.56 A</b>. P = I<sub>etk</sub>²R = <b>2420 W</b>. Dikkat: P, V<sub>o,ort</sub>·I<sub>o,ort</sub> (= 980 W) değildir. Güç etkin değerle hesaplanır.`}},
+  { id:"3.2", title:"Diyot + RL yük: β'yı bulmak", min:25,
+    why:"Sınavın klasik sorusu: “akım ne zaman söner?” Bölüm 1'deki RL geçici rejimi buraya taşıyorsun, tek yeni şey β.",
+    video:{id:"NJ0NlLCAdCM",s:480,e:960,src:"Başoğlu, 6. ders",watch:["Akım π'de bitmiyor. v<sub>o</sub> π–β arasında neden negatif?","β kapalı formülle bulunmuyor: i(β) = 0'ı açı deneyerek çözüyor."]},
+    note:`${pdfp(21)}: β &gt; π ve V<sub>o,ort</sub>. ${pdfp(23)}: akımın iki parçası ve kesilme koşulu.`,
+    quiz:[
+     {q:"Diyotlu RL yükte diyot ne zaman kesime girer?", o:["ωt = π'de","Akım sıfıra inince, ωt = β'da","v<sub>s</sub> tepe değerden düşmeye başlayınca"], a:1,
+      w:["π'de kaynak sıfır ama bobin akımı hâlâ sürüyor. Diyot iletmeye devam eder.","Doğru: i(β) = 0. Genelde β &gt; π.","Tepe noktasının iletimle ilgisi yok."]},
+     {q:"Akım ifadesindeki A katsayısı hangi koşuldan bulunur?", o:["i(0) = 0","i(β) = 0","i(π) = 0"], a:0,
+      w:["Doğru: diyot 0'da sıfır akımla iletmeye başlar. Buradan A = (V<sub>m</sub>/Z)sinφ.","Bu koşul β'yı bulmak için. Önce A'yı bilmen gerekiyor.","π'de akım sıfır değil, RL yükün özü bu."]},
+     {q:"V<sub>o,ort</sub> hangisi?", o:["V<sub>m</sub>/π","V<sub>m</sub>(1 − cosβ)/(2π)","V<sub>m</sub>(1 + cosβ)/(2π)"], a:1,
+      w:["Bu R yükün sonucu. RL'de π–β arası negatif alan da var.","Doğru (s.21): (1/2π)∫₀<sup>β</sup>V<sub>m</sub>sinθ dθ.","İşaret yanlış: ∫sinθ dθ = −cosθ."]},
+     {q:"L büyüdükçe β nasıl değişir?", o:["Büyür","Küçülür","Değişmez"], a:0,
+      w:["Doğru: ωτ büyür, akım daha geç söner, ortalama gerilim düşer.","Ters: bobin büyüdükçe akımı daha uzun sürdürür.","β doğrudan ωL/R'ye bağlı."]}
+    ],
+    exam:{t:`Kendin çöz: V<sub>m</sub> = 325 V, R = 10 Ω, ωL = 10 Ω, diyot (Bölüm 1'deki devre). A, β ve V<sub>o,ort</sub>?`,
+      s:`Z = 14.14 Ω, φ = 45°, ωτ = 1 rad. A = 23·sin45° = <b>16.25 A</b>, i(θ) = 23 sin(θ − 45°) + 16.25 e<sup>−θ</sup>. i(β) = 0'ı dene: 220°'de i ≈ +2.4 A, 230°'de i ≈ −1.7 A ⇒ β ≈ <b>226°</b>. V<sub>o,ort</sub> = 325(1 − cos226°)/(2π) ≈ <b>87.8 V</b>. R yükte 103.5 V olurdu; farkı π–β arasındaki negatif alan yiyor.`}},
+  { id:"3.3", title:"Tristör + R yük: α ile ayar", min:20,
+    why:"Kontrollü doğrultucunun bütün fikri: ortalamayı α ile ayarlamak. Formül tek, ama integralin alt sınırının neden α olduğunu görmek önemli.",
+    video:{id:"T2ibiAfrnFQ",s:1680,e:2400,src:"Nuray Sağlam Bedir, Ders 11",watch:["İletim α'da başlıyor, π'de bitiyor. Neden π'de?","Ortalama integralinin alt sınırı artık α."]},
+    note:`${pdfp(29)}: V<sub>o,ort</sub> = V<sub>m</sub>(1 + cosα)/(2π). ${pdfp(50)}: sayısal örnek (220 V, R = 15 Ω, α = 30°).`,
+    quiz:[
+     {q:"Tristör + R yük, yarım dalga. V<sub>o,ort</sub>?", o:["V<sub>m</sub>(1 + cosα)/(2π)","V<sub>m</sub>(1 + cosα)/π","(2V<sub>m</sub>/π)cosα"], a:0,
+      w:["Doğru: (1/2π)∫<sub>α</sub><sup>π</sup>V<sub>m</sub>sinθ dθ.","Bu tam dalga (köprü) R yükün formülü. Yarım dalgada 2π'ye bölünür.","cosα'lı formül sürekli akımlı tam dalgada çıkar."]},
+     {q:"α = 90°'de ortalama, α = 0'daki değerin kaçta kaçıdır?", o:["Yarısı","Sıfır","Dörtte biri"], a:0,
+      w:["Doğru: (1 + cos90°)/(1 + cos0°) = 1/2.","Sıfır α = 180°'de olur.","(1 + 0)/2 = 1/2, dörtte bir değil."]},
+     {q:"α = 60°, ωt = 45°'de tristörün uçlarındaki gerilim v<sub>T</sub>?", o:["0","v<sub>s</sub> (ileri yönde tutuyor)","−v<sub>s</sub>"], a:1,
+      w:["0 iletimdeyken olur. Tristör henüz tetiklenmedi.","Doğru: akım yok, R'de düşüm yok. Kaynağın tamamı tristörün üzerinde.","İşaret ters: v<sub>s</sub> pozitifken tristör ileri yönde gerilim taşır."]}
+    ],
+    exam:{t:`Notun örneği (s.50): 220 V, 50 Hz, R = 15 Ω, α = 30°. V<sub>o,ort</sub>, I<sub>o,ort</sub> ve V<sub>o,etk</sub>?`,
+      s:`V<sub>m</sub> = 311.1 V. V<sub>o,ort</sub> = 311.1(1 + cos30°)/(2π) = <b>92.4 V</b>, I<sub>o,ort</sub> = <b>6.16 A</b>. V<sub>o,etk</sub> = V<sub>m</sub>√[(π − α)/(4π) + sin2α/(8π)] ≈ <b>153.3 V</b>. Notta 153.58 yazıyor, doğrudan integral 153.3 veriyor.`}},
+  { id:"3.4", title:"Tristör + RL yük: α'dan β'ya", min:25,
+    why:"3.2 ile aynı yöntem, tek fark başlangıç anı: akım 0'da değil α'da sıfırdan başlıyor. A katsayısı buna göre değişiyor.",
+    video:{id:"NJ0NlLCAdCM",s:1920,e:2040,src:"Başoğlu, 6. ders",watch:["İletim α'da başlıyor, akım β'da sönüyor.","Çok kısa bir parça; asıl çalışma aşağıdaki s.51 örneği."]},
+    note:`${pdfp(30)}: V<sub>o,ort</sub> = V<sub>m</sub>(cosα − cosβ)/(2π). ${pdfp(51)}: sayısal örnek, β ≈ 192°.`,
+    quiz:[
+     {q:"Tristör + RL. Akım ifadesindeki A hangi koşuldan bulunur?", o:["i(α) = 0","i(0) = 0","i(π) = 0"], a:0,
+      w:["Doğru: iletim α'da sıfır akımla başlar, A = −(V<sub>m</sub>/Z)sin(α − φ).","Tristörde iletim 0'da değil α'da başlar.","π'de akım hâlâ sürüyor."]},
+     {q:"V<sub>o,ort</sub>?", o:["V<sub>m</sub>(cosα − cosβ)/(2π)","V<sub>m</sub>(1 + cosα)/(2π)","V<sub>m</sub>(cosα + cosβ)/(2π)"], a:0,
+      w:["Doğru (s.30): iletim α'dan β'ya.","Bu R yükün (ya da serbest geçiş diyotlunun) sonucu. Burada π–β arası negatif kısım var.","İşaret: ∫<sub>α</sub><sup>β</sup>sinθ dθ = cosα − cosβ."]},
+     {q:"s.51 örneğinde φ = 11.8°, α = 30°. A'nın işareti?", o:["Negatif","Pozitif","Sıfır"], a:0,
+      w:["Doğru: α &gt; φ ⇒ sin(α − φ) &gt; 0 ⇒ A &lt; 0. Notta ≈ −6.3 A.","Pozitif olması için α &lt; φ gerekirdi.","Sıfır ancak α = φ'de olur."]},
+     {q:"Doğru mu, yanlış mı? “α = φ seçilirse üstel terim hiç oluşmaz.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: A = 0, akım hemen kararlı hâlde başlar ve β = π + φ olur.","Aslında doğru: A = −(V<sub>m</sub>/Z)sin(α − φ) = 0."]}
+    ],
+    exam:{t:`Notun örneği (s.51): 220 V, 50 Hz, R = 15 Ω, L = 10 mH, α = 30°. Z, φ, A, β ve V<sub>o,ort</sub>?`,
+      s:`ωL = 3.14 Ω, Z = <b>15.33 Ω</b>, φ = <b>11.8°</b>, ωτ = 0.209 rad, V<sub>m</sub>/Z = 20.3 A. A = −20.3·sin(30° − 11.8°) ≈ <b>−6.33 A</b>. i(θ) = 20.3 sin(θ − 11.8°) − 6.33 e<sup>−(θ−30°)/0.209</sup>. i(β) = 0 ⇒ β ≈ <b>191.8°</b> (üstel terim çabuk söndüğü için β ≈ π + φ). V<sub>o,ort</sub> = (311.1/2π)(cos30° − cos191.8°) ≈ <b>91.3 V</b>.`}},
+  { id:"3.5", title:"Grafiği sen çiz: α ve β birlikte", min:15, draw:{sw:"T", load:"RL", a:30, X:0.2, e:0.3},
+    why:"Bu bölümün iki örneğini (s.50 ve s.51) simülatörde kurup L'yi büyütünce β'nın nasıl kaydığını görüyorsun.",
+    note:`Simülatör s.51'deki devreyle açılıyor: tristör, R-L, α = 30°, ωL/R = 0.2 (β ≈ 192°). ωL/R'yi 3'e çıkar: β büyür, v<sub>o</sub>'nun negatif kısmı uzar, ortalama düşer.`,
+    quiz:[
+     {q:"Tristör, R-L (ωL/R = 0.2), α = 30°. i<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",X:0.2,a:30},{sw:"T",load:"RL",X:3,a:30},{sw:"T",load:"R",a:30}], show:"i", o:["A","B","C"], a:0,
+      w:["Doğru: L küçük, akım π'yi biraz geçip söner (β ≈ 192°).","Bu ωL/R = 3: akım çok daha geç söner. s.51'deki L küçük.","Bu saf R: akım π'de biter."]},
+     {q:"α = 60°. Hangisinde V<sub>o,ort</sub> en küçüktür?", img:[{sw:"T",load:"R",a:60},{sw:"T",load:"RL",X:2,a:60},{sw:"T",load:"RLD",X:2,a:60}], show:"vo", o:["A","B","C"], a:1,
+      w:["Saf R'de negatif kısım yok.","Doğru: π–β arasındaki negatif alan ortalamadan düşülür.","Serbest geçiş diyodu negatif kısmı keser; ortalama R yükle aynı olur."]},
+     {q:"Simülatörde α = 30°'de ωL/R'yi 0.2'den 3'e çıkar. V<sub>o,ort</sub> ne olur?", o:["Azalır","Artar","Değişmez"], a:0,
+      w:["Doğru: β büyür, π–β arasındaki negatif alan büyür; V<sub>m</sub>(cosα − cosβ)/(2π) küçülür.","Ters: L büyüdükçe negatif kısım uzar.","Kaydırıp okumaya bak: V<sub>o,ort</sub> düşüyor."]}
+    ]}
+  ],
+  summary:["Diyot + R: V<sub>o</sub> = V<sub>m</sub>/π, V<sub>etk</sub> = V<sub>m</sub>/2. Tristör + R: iletim α→π, V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/(2π).",
+           "RL yükte akım π'de bitmez: i = (V<sub>m</sub>/Z)sin(θ − φ) + A·e<sup>−(θ−α)/ωτ</sup>. A, i(α) = 0'dan; β, i(β) = 0'dan (deneme ile).",
+           "RL'de V<sub>o</sub> = V<sub>m</sub>(cosα − cosβ)/(2π). L büyüdükçe β büyür, ortalama düşer."],
+  mistake:"RL yükte iletimi π'de bitirmek. Önce β'yı bul; ortalama integralinin üst sınırı β, bölünen yine 2π.",
+  stuck:"Yarım dalga doğrultucuyu bir kapı gibi düşün: kaynak her periyotta bir kez “ileri” iter, diyot (ya da tristör) o itişin bir kısmını yüke geçirir. R yükte akım gerilimle birlikte doğar ve birlikte ölür, bu yüzden iletim tam π'de biter. Bobin eklenince akımın bir ataleti olur: kaynak gerilimi sıfıra inse bile akım hemen duramaz, bobin depoladığı enerjiyle onu bir süre daha iter. Bu sürede anahtar hâlâ iletimde olduğu için yük negatif kaynak gerilimini görür, ortalama düşer. Akım ancak bobinin enerjisi bitince, β'da durur. Tristörde tek fark, kapıyı α'ya kadar kilitli tutman: akım sıfırdan α'da başlar, katsayıyı da bu yüzden i(α) = 0'dan bulursun."
+},
+{ id:"b4", title:"Yarım dalga: R-E, R-L-E ve serbest geçiş diyodu", pages:"s.22, 24–28, 31–33, 38–39, 60",
+  steps:[
+  { id:"4.1", title:"Serbest geçiş diyodu (D<sub>m</sub>)", min:20,
+    why:"Yüke ters paralel tek bir diyot, RL yükteki negatif kısmı yok eder. Sınavda “D<sub>m</sub> eklenirse ne değişir?” diye sık geliyor.",
+    note:`${pdfp(22)}: diyotlu RL + D<sub>m</sub>. ${pdfp(31)}: tristörlü RL + D<sub>m</sub>. ${pdfp(38,39)}: sayısal örnek ve 5τ sönümü. Bu adım için ayrı bir video bulamadım; sayfalar şekilli.`,
+    quiz:[
+     {q:"Serbest geçiş diyodu ne zaman iletime girer?", o:["v<sub>s</sub> negatife dönünce (π'de)","α'da","Akım sıfıra inince"], a:0,
+      w:["Doğru: v<sub>o</sub> negatif olmaya çalıştığı anda D<sub>m</sub> doğru kutuplanır ve akımı devralır.","α'da tristör iletir, D<sub>m</sub> değil.","Akım sıfıra inince D<sub>m</sub> de kesime gider."]},
+     {q:"D<sub>m</sub>'li tristör + RL devresinde V<sub>o,ort</sub>?", o:["V<sub>m</sub>(1 + cosα)/(2π)","V<sub>m</sub>(cosα − cosβ)/(2π)","0"], a:0,
+      w:["Doğru (s.31): π'den sonra v<sub>o</sub> = 0, integral α'dan π'ye. R yükle aynı.","Bu D<sub>m</sub>'siz hâl.","D<sub>m</sub> ortalamayı sıfırlamaz, artırır."]},
+     {q:"D<sub>m</sub> iletirken kaynak akımı i<sub>s</sub>?", o:["0","Yük akımına eşit","−i<sub>o</sub>"], a:0,
+      w:["Doğru (s.28): akım R-L ile D<sub>m</sub> arasında döner, kaynaktan çekilmez.","Yük akımı D<sub>m</sub>'den geçiyor, kaynaktan değil.","Tristör kesimde; kaynaktan akım yok."]},
+     {q:"Doğru mu, yanlış mı? “D<sub>m</sub>, bobinin enerjisini kaynağa geri göndermeden R'de harcatır.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru (s.22).","Aslında doğru: akım R üzerinden üstel olarak söner."]}
+    ],
+    exam:{t:`Notun örneği (s.38): 230 V, 50 Hz, R = 10 Ω, L = 31.8 mH, tristör α = 90°, D<sub>m</sub> var. Tristör aralığında i(θ), i(π) ve V<sub>o,ort</sub>?`,
+      s:`V<sub>m</sub> = 325.3 V, ωL = 10 Ω, Z = 14.14 Ω, φ = 45°, ωτ = 1 rad, V<sub>m</sub>/Z = 23 A. i(90°) = 0 ⇒ A = −23·sin45° = −16.26 A. i(θ) = 23 sin(θ − 45°) − 16.26 e<sup>−(θ−90°)</sup>. i(π) = 16.26(1 − e<sup>−π/2</sup>) ≈ <b>12.9 A</b>. π'den sonra D<sub>m</sub>: i = 12.9 e<sup>−(θ−π)</sup>, yaklaşık 5τ'da söner. V<sub>o,ort</sub> = 325.3(1 + cos90°)/(2π) ≈ <b>51.8 V</b>.`}},
+  { id:"4.2", title:"Geri EMK'li yük (R-E): iletim θ<sub>1</sub>'de başlar", min:25,
+    why:"Akü şarjı ve DC motor bu modelle çözülüyor. Yeni olan tek şey: diyot v<sub>s</sub> &gt; E olunca iletir, kesimde yük gerilimi 0 değil E.",
+    video:{id:"G2kJbcBIwXI",s:1320,e:2040,src:"Nuray Sağlam Bedir, Ders 10",watch:["Diyot ancak v<sub>s</sub> &gt; E iken iletiyor. Kesişim θ<sub>1</sub> = asin(E/V<sub>m</sub>).","Kesimde yük gerilimi 0 değil, E."]},
+    note:`${pdfp(24,25)}: diyotlu R-E ve ortalama integrali. ${pdfp(32)}: tristörlü R-E, θ<sub>on</sub> = max(α, θ<sub>1</sub>).`,
+    quiz:[
+     {q:"V<sub>m</sub> = 311 V, E = 100 V. Diyot hangi açıda iletmeye başlar?", o:["18.7°","0°","71.3°"], a:0,
+      w:["Doğru: asin(100/311) ≈ 18.7°. Kesim 180° − 18.7° = 161.3°'de.","0°'de v<sub>s</sub> = 0 &lt; E, diyot ters kutuplu.","71.3° = acos(E/V<sub>m</sub>). Sinüsle kesişimde asin kullanılır."]},
+     {q:"Diyot kesimdeyken yük gerilimi v<sub>o</sub>?", o:["E","0","v<sub>s</sub>"], a:0,
+      w:["Doğru: akım yok, R'de düşüm yok, yükün uçlarında E görünür.","0 saf R yükte olur. Burada yükün içinde E var.","v<sub>s</sub> iletimdeyken görülür."]},
+     {q:"Tristör + R-E, α &lt; θ<sub>1</sub> ise iletim ne zaman başlar?", o:["θ<sub>1</sub>'de (kapı darbesi hâlâ sürüyorsa)","α'da","Hiçbir zaman"], a:0,
+      w:["Doğru (s.32): θ<sub>on</sub> = max(α, θ<sub>1</sub>). Darbe kısaysa hiç iletmeyebilir.","α'da v<sub>s</sub> &lt; E, tristör ters kutuplu.","Darbe uzunsa θ<sub>1</sub>'de iletir."]},
+     {q:"R-E yükte V<sub>o,ort</sub> ile I<sub>o,ort</sub> arasındaki bağ?", o:["V<sub>o</sub> = E + R·I<sub>o</sub>","V<sub>o</sub> = R·I<sub>o</sub>","V<sub>o</sub> = E"], a:0,
+      w:["Doğru: her an v<sub>o</sub> = E + R·i; ortalaması alınır. Hesabı kontrol etmenin en kısa yolu.","E'yi unutma.","E yalnız akımın sıfır olduğu aralıktaki değer."]}
+    ],
+    exam:{t:`Özgür Üstün 2020 Vize-1 S1: 220 V, 50 Hz, tristör α = 60°, R = 10 Ω, E = 100 V <b>ters bağlı</b> (akımı destekliyor). v<sub>o</sub> ve i<sub>o</sub>'yu çiz, ortalamalarını bul.`,
+      s:`Ters bağlı E ⇒ iletimde i = (v<sub>s</sub> + E)/R. 60°'de v<sub>s</sub> + E &gt; 0, tristör iletir. Akım v<sub>s</sub> = −E olunca biter: β = 180° + 18.7° = <b>198.7°</b> (π'yi geçiyor, L olmadan!). Kesimde v<sub>o</sub> = <b>−100 V</b>. I<sub>o,ort</sub> = (1/2πR)∫<sub>60°</sub><sup>198.7°</sup>(V<sub>m</sub>sinθ + 100)dθ ≈ <b>11.0 A</b>. V<sub>o,ort</sub> = −100 + 10·11.0 ≈ <b>10.2 V</b>.`}},
+  { id:"4.3", title:"R-L-E yük: üç parçalı akım", min:30,
+    why:"Vizenin en uzun sorusu bu tipte geliyor. Akım = kaynaktan gelen sinüs + E'nin −E/R'si + sönen üstel; gerisi i(θ<sub>on</sub>) = 0 ve i(β) = 0.",
+    note:`${pdfp(26,27)}: diyotlu R-L-E, süperpozisyon ve V<sub>o,ort</sub>. ${pdfp(33)}: aralık aralık KVL. ${pdfp(60)}: A alanı ve β. Adım adım çözüm: ${CZ1}. Video yok.`,
+    quiz:[
+     {q:"R-L-E yükte iletim aralığındaki akım hangisi?", o:["(V<sub>m</sub>/Z)sin(θ − φ) − E/R + A·e<sup>−(θ−θ<sub>on</sub>)/ωτ</sup>","(V<sub>m</sub>sinθ − E)/R","(V<sub>m</sub>/Z)sin(θ − φ)"], a:0,
+      w:["Doğru (s.26): zorlanmış + E'nin kalıcı etkisi −E/R + geçici terim.","Bu L yokken (R-E) doğru.","E ve geçici terim eksik."]},
+     {q:"Diyotlu R-L-E'de iletim nerede başlar?", o:["θ<sub>1</sub> = asin(E/V<sub>m</sub>)","0°","φ"], a:0,
+      w:["Doğru: diyot v<sub>s</sub> E'yi geçince açılır.","0°'de v<sub>s</sub> &lt; E.","φ akımın kaynağa göre gecikmesi, iletim başlangıcı değil."]},
+     {q:"s.60'taki A alanı (v<sub>s</sub> &gt; E aralığı) neyle ilgilidir?", o:["L'de depolanan enerjiyle; β bu alana, R'ye ve L'ye bağlı","Tetikleme açısıyla","Kaynağın frekansıyla"], a:0,
+      w:["Doğru: v<sub>s</sub> &gt; E iken L dolar, θ<sub>2</sub>'den sonra bu enerjiyi geri vererek akımı β'ya taşır.","α iletimin başlangıcıdır, A alanını değil.","Frekans ωL'yi etkiler ama alanın anlamı bu değil."]},
+     {q:"Doğru mu, yanlış mı? “R-L-E yükte akım kesintiliyse, akım sıfırken v<sub>o</sub> = E'dir.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: anahtar kesimde, yük uçlarında yalnız E kalır.","Aslında doğru: i = 0 iken R ve L'de gerilim yok, geriye E kalır."]}
+    ],
+    exam:{t:`Kendin çöz (${CZ1}): 220 V, 50 Hz, tristör, R = 2 Ω, L = 20 mH, E = 100 V, α = 45°, D<sub>m</sub> yok. θ<sub>1</sub>, Z, φ, A, β, V<sub>o,ort</sub>, I<sub>o,ort</sub> ve E'ye giden güç?`,
+      s:`θ<sub>1</sub> = asin(100/311.1) = <b>18.7°</b> &lt; α ⇒ iletim 45°'de başlar. ωL = 6.28 Ω, Z = <b>6.59 Ω</b>, φ = <b>72.3°</b>, ωτ = π rad. i(θ) = 47.2 sin(θ − 72.3°) − 50 + A·e<sup>−(θ−45°)/π</sup>; i(45°) = 0 ⇒ A ≈ <b>71.7 A</b>. i(β) = 0 ⇒ β ≈ <b>222.8°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cos45° − cosβ) + E(2π + 45° − β)] ≈ <b>122 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R ≈ <b>11 A</b>. P<sub>E</sub> = E·I<sub>o</sub> ≈ <b>1100 W</b>.`}},
+  { id:"4.4", title:"Grafiği sen çiz: E ve D<sub>m</sub>", min:15, draw:{sw:"D", load:"RE", a:0, X:1, e:0.4},
+    why:"E'li yüklerde dalga şeklinin üç parçası var: iletim, kuyruk (L varsa) ve E'de bekleme. Sürgüyle bunları ayırt etmeyi öğreniyorsun.",
+    note:`Önce R-E'de E/V<sub>m</sub>'yi 0'dan 0.8'e kaydır: iletim daralır. Sonra R-L-E seç. Tristörde α &lt; θ<sub>1</sub> seçince simülatör kısa kapı darbesi kabul ediyor ve tristör hiç iletmiyor (s.66'daki not).`,
+    quiz:[
+     {q:"Diyot, R-E (E = 0.4V<sub>m</sub>). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"R"},{sw:"D",load:"RLE",X:1,e:0.4}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: iletim θ<sub>1</sub>–θ<sub>2</sub>, kesimde v<sub>o</sub> = E.","Bu saf R: kesimde 0 ve iletim 0°'de başlıyor.","Bu R-L-E: akım θ<sub>2</sub>'den sonra da sürüyor, v<sub>o</sub> E'nin altına iniyor."]},
+     {q:"Diyot, R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RLE",X:1,e:0.4},{sw:"D",load:"RL",X:1}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu R-E: akım (v<sub>s</sub> − E)/R, keskin başlayıp keskin bitiyor.","Doğru: yumuşak yükselip θ<sub>2</sub>'yi geçerek β'da sönüyor.","Bu E'siz RL: iletim 0°'de başlıyor."]},
+     {q:"R-E, E/V<sub>m</sub> = 0.4 iken diyot bir periyotta kaç derece iletir?", o:["≈ 133°","180°","≈ 47°"], a:0,
+      w:["Doğru: θ<sub>1</sub> = asin0.4 = 23.6°, iletim 180° − 2·23.6° ≈ 133°.","180° saf R'de.","47° iletim değil, θ<sub>1</sub>'in iki katı."]}
+    ]}
+  ],
+  summary:["Serbest geçiş diyodu v<sub>s</sub> &lt; 0 olunca akımı devralır: v<sub>o</sub> = 0, kaynak akımı 0, V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/(2π).",
+           "R-E: iletim v<sub>s</sub> &gt; E iken; θ<sub>1</sub> = asin(E/V<sub>m</sub>), tristörde θ<sub>on</sub> = max(α, θ<sub>1</sub>). Kesimde v<sub>o</sub> = E. Her zaman V<sub>o</sub> = E + R·I<sub>o</sub>.",
+           "R-L-E: i = (V<sub>m</sub>/Z)sin(θ − φ) − E/R + A·e<sup>−(θ−θ<sub>on</sub>)/ωτ</sup>. A, i(θ<sub>on</sub>) = 0'dan; β, i(β) = 0'dan."],
+  mistake:"Kesim aralığında v<sub>o</sub>'yu 0 almak. Yükte E varsa akım sıfırken v<sub>o</sub> = E'dir ve ortalama integraline bu parça da girer.",
+  stuck:"E'yi yükün içinde duran bir akü gibi düşün. Kaynak ancak aküden daha yüksek gerilime çıkınca akım itebilir; bu yüzden iletim θ<sub>1</sub>'de başlar, θ<sub>2</sub>'de biter. Akım yokken yükün uçlarına voltmetre bağlasan aküyü, yani E'yi okursun. Bobin eklenince akım yine ataletle θ<sub>2</sub>'yi geçer ve β'da durur. Serbest geçiş diyodu ise bobine kaynağa uğramadan dönebileceği kısa bir yol verir: kaynak negatife dönünce akım bu yoldan döner, yük kaynağın negatif kısmını hiç görmez, ortalama da bu yüzden büyür."
+},
+{ id:"b5", title:"Tam dalga: orta uçlu trafo", pages:"s.34–37, 41–43",
+  steps:[
+  { id:"5.1", title:"Orta uçlu trafo, R yük ve PIV", min:25,
+    why:"İki diyot, iki yarım sargı: her yarı periyotta biri iletir, yük akımı hep aynı yönde. Yarım dalganın iki katı ortalama, bedeli 2V<sub>m</sub>'lik PIV.",
+    video:{id:"G2kJbcBIwXI",s:2160,e:2760,src:"Nuray Sağlam Bedir, Ders 10",watch:["D<sub>1</sub> pozitif, D<sub>2</sub> negatif yarıda. Yük akımının yönü değişiyor mu?","Kesimdeki diyodun uçlarında kaç volt var?"]},
+    note:`${pdfp(34,35)}: devre, dalga şekilleri, V<sub>o,ort</sub> = 2V<sub>2m</sub>/π, PIV = 2V<sub>2m</sub>.`,
+    quiz:[
+     {q:"Orta uçlu, R yük. V<sub>o,ort</sub>? (V<sub>2m</sub>: yarım sargının tepe gerilimi)", o:["2V<sub>2m</sub>/π","V<sub>2m</sub>/π","V<sub>2m</sub>/√2"], a:0,
+      w:["Doğru: periyotta iki tümsek, (1/π)∫₀<sup>π</sup>V<sub>2m</sub>sinθ dθ.","Bu yarım dalga.","Bu etkin değer."]},
+     {q:"Kesimdeki diyodun gördüğü en büyük ters gerilim?", o:["2V<sub>2m</sub>","V<sub>2m</sub>","V<sub>2m</sub>/2"], a:0,
+      w:["Doğru: iki yarım sargının gerilimi seri olarak ters diyodun üzerine biner.","V<sub>2m</sub> köprüdeki diyotlarda.","Yarım sargı bile tek başına V<sub>2m</sub> verir."]},
+     {q:"50 Hz'de çıkış dalgalanmasının frekansı?", o:["100 Hz","50 Hz","150 Hz"], a:0,
+      w:["Doğru: periyotta iki tümsek, 2f.","50 Hz yarım dalgada.","150 Hz üç fazlı yarım dalgada."]},
+     {q:"Her diyodun ortalama akımı?", o:["I<sub>o,ort</sub>/2","I<sub>o,ort</sub>","2I<sub>o,ort</sub>"], a:0,
+      w:["Doğru: her diyot yarım periyot taşır.","Yük akımının tamamını iki diyot paylaşıyor.","Diyot yükten fazlasını taşıyamaz."]}
+    ],
+    exam:{t:`Kendin çöz: her yarım sargı 230 V (etkin), R = 10 Ω (notun s.56'daki kabulü). V<sub>o,ort</sub>, I<sub>o,ort</sub>, diyot ortalama akımı ve PIV?`,
+      s:`V<sub>2m</sub> = 325.3 V. V<sub>o,ort</sub> = 2·325.3/π = <b>207.1 V</b>, I<sub>o,ort</sub> = <b>20.7 A</b>, I<sub>D,ort</sub> = <b>10.35 A</b>. PIV = 2V<sub>2m</sub> = <b>650.5 V</b>. Köprüde aynı çıkış için diyot yalnız V<sub>m</sub> görür.`}},
+  { id:"5.2", title:"RL, R-E ve R-L-E yük; sürekli ve süreksiz akım", min:25,
+    why:"Tam dalgada akım iki tümsek arasında sıfıra inmeyebilir. Sınavın ilk sorusu hep bu: akım sürekli mi, süreksiz mi?",
+    note:`${pdfp(36)}: R-L yük, trafo akımları. ${pdfp(37)}: R-E (akü şarjı). ${pdfp(43)}: R-L-E, sürekli ve süreksiz akım. Video yok.`,
+    quiz:[
+     {q:"Orta uçlu, büyük L'li R-L yük. Bir diyodun akımı nasıl görünür?", o:["Yarım periyot boyunca ≈ I<sub>d</sub>, diğer yarıda 0","Yarım sinüs","Sürekli I<sub>d</sub>"], a:0,
+      w:["Doğru (s.36): yük akımı düz, diyotlar onu sırayla taşıyor.","Yarım sinüs R yükte olur.","İki diyot paylaşıyor; ikisi birden sürekli iletmez."]},
+     {q:"R-E yükte orta uçlu doğrultucu, her yarım periyotta iletim aralığı?", o:["θ<sub>1</sub> ile π − θ<sub>1</sub> arası","0 ile π arası","α ile π arası"], a:0,
+      w:["Doğru (s.37): |v<sub>s</sub>| &gt; E iken.","Bu saf R.","Diyotlu devrede α yok."]},
+     {q:"Diyotlu R-L-E'de akım hiç sıfıra inmiyorsa V<sub>o,ort</sub>?", o:["2V<sub>m</sub>/π (E'den bağımsız)","E","2V<sub>m</sub>/π − E"], a:0,
+      w:["Doğru (s.43): v<sub>o</sub> her an |v<sub>s</sub>|. E yalnız akımı belirler: I<sub>o</sub> = (V<sub>o</sub> − E)/R.","E sadece kesimde görünür; sürekli akımda kesim yok.","Bu R'nin ortalama gerilimi: R·I<sub>o</sub>."]},
+     {q:"Doğru mu, yanlış mı? “Akım süreksizse diyotların ikisi de kesimdeyken v<sub>o</sub> = E'dir.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru (s.43).","Aslında doğru: i = 0 iken yükte yalnız E kalır."]}
+    ],
+    exam:{t:`Kendin çöz: orta uçlu diyotlu, V<sub>m</sub> = 311 V (yarım sargı), R = 2 Ω, E = 150 V, L çok büyük (akım sürekli ve düz). V<sub>o,ort</sub>, I<sub>o</sub> ve E'ye giden güç?`,
+      s:`Akım sürekli ⇒ V<sub>o,ort</sub> = 2·311/π = <b>198.0 V</b>. I<sub>o</sub> = (198.0 − 150)/2 = <b>24.0 A</b>. P<sub>E</sub> = 150·24 = <b>3600 W</b>, R'de kayıp 24²·2 = 1152 W.`}},
+  { id:"5.3", title:"Kontrollü orta uçlu (T<sub>1</sub>, T<sub>2</sub>) ve örnek", min:30,
+    why:"Diyotların yerine tristör: T<sub>1</sub> α'da, T<sub>2</sub> π + α'da tetiklenir. Notun s.41 örneği tam sınav tipinde: A, β, sürekli mi?",
+    video:{id:"xpZib6zYe_Y",s:0,e:960,src:"Nuray Sağlam Bedir, Ders 12",watch:["T<sub>1</sub> α'da, T<sub>2</sub> π + α'da tetikleniyor.","R yükte ortalama: V<sub>m</sub>(1 + cosα)/π."],alt:`Kısa örnek: <a href="https://youtu.be/3-bSLoiFUoM" target="_blank">Başoğlu, tam dalga kontrollü örnek</a> (7 dk).`},
+    note:`${pdfp(41)}: orta uçlu T<sub>1</sub>–T<sub>2</sub>, R-L-E örneği (β ≈ 196.5°). ${pdfp(42)}: geçici yanıtın parçaları.`,
+    quiz:[
+     {q:"Kontrollü orta uçlu, R yük. V<sub>o,ort</sub>?", o:["V<sub>m</sub>(1 + cosα)/π","V<sub>m</sub>(1 + cosα)/(2π)","(2V<sub>m</sub>/π)cosα"], a:0,
+      w:["Doğru: periyot π, integral α'dan π'ye.","Bu yarım dalga.","Bu sürekli akımlı RL'nin formülü."]},
+     {q:"Kontrollü, R-L-E, akım süreksiz. β ile π + α arasında v<sub>o</sub>?", o:["E","0","v<sub>s</sub>"], a:0,
+      w:["Doğru (s.41): T<sub>2</sub> ateşlenene kadar yük uçlarında E.","0 serbest geçiş diyodu olsaydı.","Akım yok, anahtarlar kesimde; kaynak yüke bağlı değil."]},
+     {q:"Akımın sürekli olma koşulu?", o:["β ≥ π + α","β ≤ π","α ≥ φ"], a:0,
+      w:["Doğru: akım sönmeden diğer tristör tetiklenir.","Bu akımın π'den önce söndüğü durum.","α ve φ ilişkisi A'nın işaretini belirler, sürekliliği değil."]},
+     {q:"s.41'de ortalama integrali neden π'ye bölünüyor?", o:["Çıkış her yarım periyotta tekrar ediyor (periyot π)","Trafo oranı 2 olduğu için","Yükte E olduğu için"], a:0,
+      w:["Doğru: tam dalgada çıkışın periyodu π.","Trafo oranı gerilimi ölçekler, periyodu değiştirmez.","E'nin periyotla ilgisi yok."]}
+    ],
+    exam:{t:`Notun örneği (s.41): V<sub>m</sub>/Z = 23 A, R = 10 Ω, ωL = 10 Ω, E = 100 V, α = 90°, orta uçlu T<sub>1</sub>–T<sub>2</sub>. A, β, akım sürekli mi, V<sub>o,ort</sub>?`,
+      s:`Z = 14.14 Ω, φ = 45°, ωτ = 1 rad, E/R = 10 A. i(θ) = 23 sin(θ − 45°) − 10 + A·e<sup>−(θ−90°)</sup>. i(90°) = 0 ⇒ 16.26 − 10 + A = 0 ⇒ A = <b>−6.26 A</b>. i(180°) &gt; 0, i(200°) &lt; 0 ⇒ β ≈ <b>196.5°</b> &lt; π + α = 270° ⇒ <b>süreksiz</b>. V<sub>m</sub> = 325.3 V ile V<sub>o,ort</sub> = (1/π)[V<sub>m</sub>(cos90° − cosβ) + E(270° − β)] ≈ <b>140 V</b>. Kontrol: I<sub>o,ort</sub> ≈ 4.0 A, E + R·I<sub>o</sub> = 140 V ✓.`}},
+  { id:"5.4", title:"Grafiği sen çiz: tam dalga", min:15, draw:{sw:"T", load:"RLE", a:90, X:1, e:0.3, br:1},
+    why:"Orta uçlu trafo ile köprünün yük tarafı aynı dalgayı verir. Simülatörde “Tam dalga” seçince iki tümsek ve süreksiz/sürekli akım ayrımı gözünün önünde.",
+    note:`Simülatör s.41'e yakın açılıyor: tam dalga, tristör, R-L-E, α = 90°, ωL/R = 1, E/V<sub>m</sub> = 0.3. Önce yükü R-L yapıp ωL/R'yi 5'e çıkar: akım sürekli olur ve v<sub>o</sub> π'den sonra negatife iner.`,
+    quiz:[
+     {q:"Tam dalga diyot, R yük. v<sub>o</sub> hangisi?", img:[{sw:"D",load:"R",br:1},{sw:"D",load:"R"},{sw:"T",load:"R",a:60,br:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: v<sub>o</sub> = |v<sub>s</sub>|, periyotta iki tümsek.","Bu yarım dalga: π–2π arası boş.","Bu tristörlü (α = 60°): tümsekler α'da başlıyor."]},
+     {q:"Tam dalga tristör, R-L-E, α = 90°, ωL/R = 1, E = 0.3V<sub>m</sub> (s.41). i<sub>o</sub> hangisi?", img:[{sw:"T",load:"RLE",X:1,a:90,e:0.3,br:1},{sw:"T",load:"RL",X:5,a:90,br:1},{sw:"T",load:"RLE",X:1,a:90,e:0.3}], show:"i", o:["A","B","C"], a:0,
+      w:["Doğru: her yarım periyotta bir tümsek, β ≈ 196°'de sönüyor (süreksiz).","Bu büyük L'li R-L: akım hiç sıfıra inmiyor.","Bu yarım dalga: periyotta tek tümsek."]},
+     {q:"Tam dalga tristör, R-L (ωL/R = 5), α = 45°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",X:5,a:45,br:1},{sw:"T",load:"R",a:45,br:1},{sw:"T",load:"RL",X:5,a:45}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: akım sürekli, π–π + α arası v<sub>o</sub> negatif, sonra diğer çift devralıyor.","Bu saf R: negatif kısım yok.","Bu yarım dalga."]}
+    ]}
+  ],
+  summary:["Orta uçlu: V<sub>o</sub> = 2V<sub>2m</sub>/π (V<sub>2m</sub> yarım sargının tepesi), her diyot 180°, PIV = 2V<sub>2m</sub>, dalgalanma 2f.",
+           "Kontrollü, R yük: V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/π. Ortalama integralleri π'ye bölünür.",
+           "β &lt; π + α ise akım süreksiz, arada v<sub>o</sub> = E. Sürekli akımda E çıkışta görünmez, sadece I<sub>o</sub> = (V<sub>o</sub> − E)/R'ye girer."],
+  mistake:"Orta uçluda V<sub>m</sub>'yi tüm sekonderin tepesi sanmak. Formüllerdeki V<sub>2m</sub> yarım sargınınki; PIV ise bunun iki katı.",
+  stuck:"Orta uçlu trafoyu sırt sırta iki yarım dalga doğrultucu gibi düşün. Sekonderin üst yarısı pozitif yarıda, alt yarısı negatif yarıda yükü besler; ikisi de akımı yükten aynı yönde geçirir. Bu yüzden çıkış iki tümsekli ve ortalaması yarım dalganın iki katı. Kesimdeki diyot ise iki yarım sargının toplamına, yani 2V<sub>2m</sub>'ye dayanmak zorunda. Tristör koyunca her tümseği α kadar geç başlatırsın. Bobin büyükse akım bir tümsekten diğerine sönmeden geçer (sürekli akım); küçükse arada söner ve yük o arada yalnız E'yi görür."
+},
+{ id:"b6", title:"Köprü: kontrolsüz ve kontrollü", pages:"s.44–48, 52, 54, 62, 64–67",
+  steps:[
+  { id:"6.1", title:"Diyot köprü: R ve RL yük", min:25,
+    why:"Trafosuz tam dalga. Her yarım periyotta çapraz bir diyot çifti iletir; yük tarafı orta uçluyla aynı, kaynak akımı ise iki yönlü.",
+    video:{id:"NJ0NlLCAdCM",s:2040,e:2280,src:"Başoğlu, 6. ders",watch:["Pozitif yarıda hangi iki diyot, negatifte hangi iki diyot?","L büyüyünce yük akımı düzleşiyor; kaynak akımı ne oluyor?"],alt:`Daha uzun anlatım: <a href="https://youtu.be/G2kJbcBIwXI?t=2760" target="_blank">Nuray Sağlam Bedir, Ders 10, 46:00'dan</a> (köprü ve diyot gerilimleri).`},
+    note:`${pdfp(44)}: R yük. ${pdfp(45)}: R-L yük, kaynak akımının harmonikleri.`,
+    quiz:[
+     {q:"Köprüde pozitif yarıda kaç diyot iletir?", o:["2 (çapraz çift)","1","4"], a:0,
+      w:["Doğru: akım bir üst diyottan girer, yükten geçer, karşı alt diyottan döner.","Tek diyotla devre kapanmaz.","Dördü birden iletirse kaynak kısa devre olur."]},
+     {q:"Köprü, R yük: V<sub>o,etk</sub>?", o:["V<sub>m</sub>/√2","V<sub>m</sub>/2","2V<sub>m</sub>/π"], a:0,
+      w:["Doğru: |v<sub>s</sub>|'nin karesi v<sub>s</sub>²'ye eşit; etkin değer kaynağınkiyle aynı.","Bu yarım dalga.","Bu ortalama."]},
+     {q:"Köprüde bir diyodun PIV'i?", o:["V<sub>m</sub>","2V<sub>m</sub>","V<sub>m</sub>/2"], a:0,
+      w:["Doğru: kesimdeki çift, kaynağın tepe gerilimini paylaşmadan tek tek görür.","2V<sub>m</sub> orta uçluda.","Her diyot kaynağın tamamına dayanır."]},
+     {q:"Büyük L'li diyot köprüde kaynak akımı nasıl görünür?", o:["±I<sub>d</sub> kare dalga","Sinüs","Sabit I<sub>d</sub>"], a:0,
+      w:["Doğru (s.45): yük akımı düz, köprü onun işaretini her yarım periyotta çeviriyor.","Sinüs R yükte olur.","Kaynak AC, akımı da yön değiştirir."]}
+    ],
+    exam:{t:`Kendin çöz: 220 V, 50 Hz diyot köprü, R = 10 Ω. V<sub>o,ort</sub>, V<sub>o,etk</sub>, I<sub>o,ort</sub> ve diyot ortalama akımı?`,
+      s:`V<sub>o,ort</sub> = 2·311.1/π = <b>198.1 V</b>, V<sub>o,etk</sub> = <b>220 V</b>, I<sub>o,ort</sub> = <b>19.8 A</b>, I<sub>D,ort</sub> = <b>9.9 A</b> (her çift yarım periyot iletir).`}},
+  { id:"6.2", title:"Diyot köprü: R-E ve R-L-E yük", min:20,
+    why:"Bölüm 4'teki E mantığı aynen geçerli, tek fark periyodun π olması. LC filtre sayfası da burada.",
+    note:`${pdfp(46)}: R-E. ${pdfp(47)}: R-L-E, iletim θ<sub>1</sub>→β. ${pdfp(48)}: süreksiz akım ve LC filtre. Video yok.`,
+    quiz:[
+     {q:"Köprü, R-E: ortalama hesabında periyot kaç alınır?", o:["π","2π","π/2"], a:0,
+      w:["Doğru: çıkış her yarım periyotta tekrar ediyor.","2π yarım dalgada.","π/2 diye bir periyot yok."]},
+     {q:"Köprü R-L-E, L büyük ve akım sürekli. v<sub>o</sub>'da E görünür mü?", o:["Hayır, v<sub>o</sub> = |v<sub>s</sub>|","Evet, kesim aralığında","Sadece θ<sub>1</sub>'den önce"], a:0,
+      w:["Doğru (s.47): akım hiç sıfıra inmediği için kesim yok.","Sürekli akımda kesim aralığı yok.","Sürekli akımda θ<sub>1</sub> kavramı kaybolur."]},
+     {q:"E ≥ V<sub>m</sub> ise ne olur?", o:["Diyotlar hiç iletmez","Akım sürekli olur","v<sub>o</sub> = 0"], a:0,
+      w:["Doğru (s.46): kaynak tepe değeri bile eşiği aşamıyor.","Akım hiç başlamaz.","Yükte E görünür, 0 değil."]},
+     {q:"Doğru mu, yanlış mı? “Seri L harmonik akımlarını zorlaştırır, paralel C harmonikleri kendi üzerinden döndürür.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru (s.48): nωL büyür, 1/(nωC) küçülür.","Aslında doğru: s.48'deki LC filtrenin mantığı bu."]}
+    ],
+    exam:{t:`Kendin çöz: 220 V diyot köprü, R = 10 Ω, E = 100 V (L yok). θ<sub>1</sub>, θ<sub>2</sub>, I<sub>o,ort</sub> ve V<sub>o,ort</sub>?`,
+      s:`θ<sub>1</sub> = asin(100/311.1) = <b>18.7°</b>, θ<sub>2</sub> = <b>161.3°</b>. I<sub>o,ort</sub> = (1/πR)[V<sub>m</sub>(cosθ<sub>1</sub> − cosθ<sub>2</sub>) − E(θ<sub>2</sub> − θ<sub>1</sub>)] ≈ <b>10.84 A</b>. V<sub>o,ort</sub> = E + R·I<sub>o</sub> ≈ <b>208.4 V</b>.`}},
+  { id:"6.3", title:"Tam kontrollü köprü: R ve RL yük", min:30,
+    why:"Dört tristör, iki çift: T<sub>1</sub>-T<sub>2</sub> α'da, T<sub>3</sub>-T<sub>4</sub> π + α'da. Büyük L'de formül (2V<sub>m</sub>/π)cosα olur ve α &gt; 90°'de ortalama negatif.",
+    video:{id:"NJ0NlLCAdCM",s:2400,e:2640,src:"Başoğlu, 6. ders",watch:["Çiftler hangi açılarda tetikleniyor?","Büyük L'de v<sub>o</sub> neden π'den sonra negatif kalıyor?"],warn:"Bu aralığın son dakikası yarı kontrollü köprüye geçiyor olabilir; dakikalar kontrol edilmedi.",alt:`Alternatif: <a href="https://youtu.be/BWlc3lTKI0k" target="_blank">İlker Korkmaz, kontrollü köprü</a>.`},
+    note:`${pdfp(62)}: R yük, ortalama ve etkin. ${pdfp(64,65)}: R-L, süreksiz ve sürekli akım.`,
+    quiz:[
+     {q:"Kontrollü köprü, R yük: V<sub>o,ort</sub>?", o:["V<sub>m</sub>(1 + cosα)/π","(2V<sub>m</sub>/π)cosα","V<sub>m</sub>(1 + cosα)/(2π)"], a:0,
+      w:["Doğru (s.62).","Bu sürekli akımlı RL.","Bu yarım dalga."]},
+     {q:"Sürekli akımda V<sub>o,ort</sub>?", o:["(2V<sub>m</sub>/π)cosα","V<sub>m</sub>(1 + cosα)/π","(V<sub>m</sub>/π)(cosα − cosβ)"], a:0,
+      w:["Doğru (s.65): iletim α'dan π + α'ya kesintisiz.","Bu R yük (akım π'de bitiyor).","Bu süreksiz akım."]},
+     {q:"Sürekli akımda α = 120° ise V<sub>o,ort</sub>?", o:["Negatif","0","Pozitif"], a:0,
+      w:["Doğru: cos120° = −0.5. Evirici çalışma; sürmesi için DC tarafta kaynak (E) gerekir.","0 α = 90°'de.","cosα &lt; 0."]},
+     {q:"Süreksiz akımda V<sub>o,ort</sub>?", o:["(V<sub>m</sub>/π)(cosα − cosβ)","(2V<sub>m</sub>/π)cosα","V<sub>m</sub>(1 + cosα)/π"], a:0,
+      w:["Doğru (s.64): iletim α'dan β'ya, periyot π.","Bu sürekli akım.","Bu R yük."]}
+    ],
+    exam:{t:`Özgür Üstün 2020 Vize-1 S2: 220 V, 50 Hz, tam kontrollü köprü, R = 10 Ω. Ortalama çıkış, mümkün en büyük ortalamanın %50'si olacak. α, RF, I<sub>o,ort</sub>, I<sub>o,etk</sub> ve CF?`,
+      s:`En büyük ortalama α = 0'da: 2V<sub>m</sub>/π = 198.1 V. (1 + cosα)/2 = 0.5 ⇒ α = <b>90°</b>. V<sub>o,ort</sub> = <b>99.0 V</b>. V<sub>o,etk</sub> = V<sub>m</sub>√[(π − α)/(2π) + sin2α/(4π)] = V<sub>m</sub>/2 = <b>155.6 V</b>. FF = 1.571, RF = √(FF² − 1) = <b>1.21</b>. I<sub>o,ort</sub> = <b>9.9 A</b>, I<sub>o,etk</sub> = <b>15.6 A</b>. CF = tepe/etkin = 31.1/15.6 = <b>2.0</b>.`}},
+  { id:"6.4", title:"Kontrollü köprü: R-E ve R-L-E, örnek", min:30,
+    why:"Notun s.52–54 örneği tam sınav tipinde: θ<sub>1</sub> ile α'yı karşılaştır, iletimin nerede başlayıp bittiğini bul, sonra integral.",
+    note:`${pdfp(52)} ve ${pdfp(54)}: R-E örneği (150 V, R = 30 Ω, E = 75 V, α = 45°). ${pdfp(66)}: R-E kuralları. ${pdfp(67)}: R-L-E, süreksiz ve sürekli. Video yok.`,
+    quiz:[
+     {q:"s.52: V<sub>m</sub> = 212.1 V, E = 75 V. θ<sub>1</sub>?", o:["20.7°","45°","159.3°"], a:0,
+      w:["Doğru: asin(75/212.1).","45° tetikleme açısı α.","159.3° = 180° − θ<sub>1</sub>, akımın bittiği yer."]},
+     {q:"α = 45° &gt; θ<sub>1</sub>, L yok. Akım nerede biter?", o:["θ<sub>2</sub> = 159.3°","180°","225°"], a:0,
+      w:["Doğru: v<sub>s</sub> E'nin altına inince akım sıfır.","180°'de v<sub>s</sub> = 0 &lt; E; akım çoktan bitti.","225° = π + α, diğer çiftin tetiklendiği an."]},
+     {q:"Kontrollü köprü, R-L-E, süreksiz akım. β ile π + α arasında v<sub>o</sub>?", o:["E","0","−v<sub>s</sub>"], a:0,
+      w:["Doğru (s.67).","Serbest geçiş diyodu yok.","Tristörler kesimde, kaynak bağlı değil."]},
+     {q:"Doğru mu, yanlış mı? “Sürekli akımda V<sub>o,ort</sub> = (2V<sub>m</sub>/π)cosα ve I<sub>o</sub> = (V<sub>o</sub> − E)/R.”", o:["Doğru","Yanlış"], a:0,
+      w:["Doğru: L'nin ortalama gerilimi sıfır.","Aslında doğru: ortalamada L düşer, kalan R·I<sub>o</sub> + E."]}
+    ],
+    exam:{t:`Notun örneği (s.52, s.54): 150 V, 50 Hz, tam kontrollü köprü, R = 30 Ω, E = 75 V, α = 45°. θ<sub>1</sub>, iletim aralığı, I<sub>o,ort</sub> ve V<sub>o,ort</sub>?`,
+      s:`V<sub>m</sub> = 212.1 V. θ<sub>1</sub> = asin(75/212.1) = <b>20.7°</b> &lt; α ⇒ iletim 45°'de başlar, θ<sub>2</sub> = <b>159.3°</b>'de biter. i(45°) = (150 − 75)/30 = 2.5 A. I<sub>o,ort</sub> = (1/π)∫<sub>45°</sub><sup>159.3°</sup>(V<sub>m</sub>sinθ − 75)/30 dθ ≈ <b>2.11 A</b>. V<sub>o,ort</sub> = E + R·I<sub>o</sub> ≈ <b>138.3 V</b>.`}},
+  { id:"6.5", title:"Grafiği sen çiz: köprüde sürekli ve süreksiz akım", min:15, draw:{sw:"T", load:"RL", a:60, X:0.8, e:0.4, br:1},
+    why:"Köprü sorusunun ilk kararı: akım sürekli mi? Sürgüyle L'yi büyütüp sınırı kendi gözünle görüyorsun.",
+    note:`Simülatör s.64'ün üst şekliyle açılıyor: tam dalga, tristör, R-L, α = 60°, ωL/R = 0.8 (süreksiz). ωL/R'yi 5'e çıkar: akım sürekli olur ve V<sub>o,ort</sub> (2/π)cos60° ≈ 0.318V<sub>m</sub>'ye iner. Sonra yükü R-E yap (s.66).`,
+    quiz:[
+     {q:"Kontrollü köprü, R-L (ωL/R = 0.8), α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",X:0.8,a:60,br:1},{sw:"T",load:"RL",X:5,a:60,br:1},{sw:"T",load:"R",a:60,br:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: π'den sonra kısa negatif kuyruk, β'da biter, sonra π + α'ya kadar 0.","Bu sürekli akım: negatif kısım π + α'ya kadar sürüyor.","Bu saf R: negatif kısım yok."]},
+     {q:"Aynı devre, ωL/R = 5. i<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",X:0.8,a:60,br:1},{sw:"T",load:"RL",X:5,a:60,br:1},{sw:"T",load:"R",a:60,br:1}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu süreksiz akım: tümsekler arasında sıfır.","Doğru: akım hiç sıfıra inmiyor, hafif dalgalı bir DC.","Bu saf R: akım gerilim biçiminde."]},
+     {q:"Kontrollü köprü, R-E (E = 0.4V<sub>m</sub>), α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RE",a:60,e:0.4,br:1},{sw:"T",load:"RE",a:60,e:0.4},{sw:"T",load:"R",a:60,br:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru (s.66): iletim α–θ<sub>2</sub>, kesimde v<sub>o</sub> = E, her yarım periyotta.","Bu yarım dalga: periyotta tek tümsek.","Bu saf R: kesimde 0."]}
+    ]}
+  ],
+  summary:["Diyot köprü: V<sub>o</sub> = 2V<sub>m</sub>/π, V<sub>etk</sub> = V<sub>m</sub>/√2, PIV = V<sub>m</sub>, her an 2 diyot. Büyük L'de kaynak akımı ±I<sub>d</sub> kare.",
+           "Kontrollü köprü: R yükte V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/π; süreksiz akımda (V<sub>m</sub>/π)(cosα − cosβ); sürekli akımda (2V<sub>m</sub>/π)cosα.",
+           "E'li yükte θ<sub>on</sub> = max(α, θ<sub>1</sub>); kesimde v<sub>o</sub> = E; kontrol için V<sub>o</sub> = E + R·I<sub>o</sub>. Periyot π."],
+  mistake:"Akımın sürekli olup olmadığına bakmadan (2V<sub>m</sub>/π)cosα kullanmak. Önce β &lt; π + α mı kontrol et; R yükte ve süreksiz akımda formül farklı.",
+  stuck:"Köprüyü bir makas gibi düşün: kaynağın negatif yarısını kesip atmak yerine ters çevirip yüke verir. Bu yüzden yük orta uçludaki çift tümseği görür, ama trafo gerekmez ve her diyot sadece V<sub>m</sub>'ye dayanır. Tristörlü köprüde her tümseği α kadar geç açarsın. Bobin büyükse akım π'de duramaz; çift, kaynak negatif olsa da iletmeye devam eder ve yük π'den π + α'ya kadar negatif gerilim görür. Ancak diğer çift tetiklenince akım ona geçer. Bu negatif parçalar yüzünden ortalama (2V<sub>m</sub>/π)cosα olur ve α 90°'yi geçince negatife döner."
+},
+{ id:"b7", title:"Performans ölçütleri ve THD", pages:"s.14, 16–18, 40, 49, 53, 55–58, 61, 63",
+  steps:[
+  { id:"7.1", title:"FF, RF, verim: dalga ne kadar DC?", min:20,
+    why:"Her doğrultucu sorusunun son şıkkı: FF, RF, η. Tanımları bir kere oturtunca hepsi iki sayıdan (ortalama ve etkin) çıkıyor.",
+    note:`${pdfp(40)}: FF ve RF. ${pdfp(61)}: P<sub>DC</sub>, η, PF. ${pdfp(63)}: ölçütlerin devamı, THD tanımı. Kısa video: <a href="https://youtu.be/IF5IyVQxR8o" target="_blank">AcEdumy #04, PF ve harmonik</a>.`,
+    quiz:[
+     {q:"Şekil faktörü FF?", o:["V<sub>etk</sub>/V<sub>ort</sub>","V<sub>tepe</sub>/V<sub>etk</sub>","V<sub>ort</sub>/V<sub>etk</sub>"], a:0,
+      w:["Doğru (s.40).","Bu tepe faktörü CF.","Ters çevrilmiş."]},
+     {q:"Dalgalılık faktörü RF?", o:["√(FF² − 1)","FF − 1","1/FF"], a:0,
+      w:["Doğru: V<sub>ac</sub>/V<sub>ort</sub> = √(V<sub>etk</sub>² − V<sub>ort</sub>²)/V<sub>ort</sub>.","Kareler farkı gerekir.","Bu ortalama/etkin oranı."]},
+     {q:"Tam dalga, R yük: FF ve RF?", o:["1.11 ve 0.48","1.57 ve 1.21","1 ve 0"], a:0,
+      w:["Doğru: (V<sub>m</sub>/√2)/(2V<sub>m</sub>/π) = 1.11.","Bu yarım dalga.","Bu saf DC."]},
+     {q:"Doğrultucu verimi η?", o:["P<sub>DC</sub>/P<sub>giriş</sub>, P<sub>DC</sub> = V<sub>o,ort</sub>I<sub>o,ort</sub>","V<sub>etk</sub>I<sub>etk</sub>/P<sub>giriş</sub>","P<sub>giriş</sub>/P<sub>DC</sub>"], a:0,
+      w:["Doğru (s.61).","V<sub>etk</sub>I<sub>etk</sub> görünür güç, faydalı DC güç değil.","Ters: verim 1'den küçük."]}
+    ],
+    exam:{t:`Kendin çöz: yarım dalga diyot, R yük. FF, RF ve η = P<sub>DC</sub>/P<sub>AC</sub>? (P<sub>AC</sub> = yükteki V<sub>etk</sub>I<sub>etk</sub>)`,
+      s:`V<sub>ort</sub> = V<sub>m</sub>/π, V<sub>etk</sub> = V<sub>m</sub>/2. FF = π/2 = <b>1.57</b>, RF = <b>1.21</b>. η = (V<sub>m</sub>/π)²/(V<sub>m</sub>/2)² = 4/π² = <b>%40.5</b>. Tam dalgada FF = 1.11, RF = 0.48, η = 8/π² = %81.`}},
+  { id:"7.2", title:"Fourier serisi ve simetri", min:20,
+    why:"THD'yi hesaplamak için önce dalgayı harmoniklere ayırmak gerekiyor. Simetriye bakınca katsayıların yarısı hesapsız sıfır çıkıyor.",
+    note:`${pdfp(14)}: Fourier serisi. ${pdfp(16,18)}: simetriler, sinüs ve üçgen dalga. ${pdfp(53)}: doğrultucu çıkışının harmonikleri. Video yok.`,
+    quiz:[
+     {q:"f(−t) = −f(t) (tek fonksiyon) ise hangi katsayılar sıfırdır?", o:["a<sub>0</sub> ve a<sub>n</sub>","b<sub>n</sub>","Hiçbiri"], a:0,
+      w:["Doğru (s.16): yalnız sinüs terimleri kalır.","b<sub>n</sub> çift fonksiyonda sıfır.","Simetri her zaman bazılarını sıfırlar."]},
+     {q:"Yarım dalga simetrisi f(t + T/2) = −f(t) ise?", o:["DC ve çift harmonikler sıfır","Tek harmonikler sıfır","Yalnız DC sıfır"], a:0,
+      w:["Doğru (s.16). Kare dalga ve kaynak akımları böyle.","Ters.","Çift harmonikler de gider."]},
+     {q:"Tam dalga doğrultulmuş sinüste hangi bileşenler var?", o:["DC + çift harmonikler (2, 4, 6…)","Yalnız tek harmonikler","Yalnız temel"], a:0,
+      w:["Doğru (s.53): periyot π olduğu için frekanslar 2f'nin katları.","Tek harmonikler kare dalgada.","Doğrultulmuş dalgada temel (f) yok."]},
+     {q:"50 Hz tam dalga doğrultucu çıkışında en büyük AC bileşenin frekansı?", o:["100 Hz","50 Hz","150 Hz"], a:0,
+      w:["Doğru: n = 2.","50 Hz bileşeni yok.","Tek harmonik yok."]}
+    ],
+    exam:{t:`Kendin çöz: tam dalga doğrultulmuş sinüs, V<sub>m</sub> = 311 V. s.53'teki formülle V<sub>2</sub> ve V<sub>4</sub> genlikleri?`,
+      s:`V<sub>n</sub> = (2V<sub>m</sub>/π)[1/(n − 1) − 1/(n + 1)], 2V<sub>m</sub>/π = 198.0 V. V<sub>2</sub> = 198.0·(2/3) = <b>132.0 V</b>, V<sub>4</sub> = 198.0·(2/15) = <b>26.4 V</b>. Genlik hızla düşüyor; dalgalanmanın asıl kısmı 100 Hz.`}},
+  { id:"7.3", title:"Kare dalga akım, THD ve güç faktörü", min:30,
+    why:"Büyük L'li doğrultucuda kaynak akımı kare dalga. Vizede “I<sub>s1</sub>, THD, PF bul” diye hep geliyor ve cevap hep aynı sayılara dayanıyor: 0.9 ve %48.3.",
+    video:{id:"9no5L7b_iYM",s:0,e:1320,src:"Sezer Said Umut, THD",watch:["THD: temel dışındaki harmoniklerin etkin değeri ÷ temelin etkin değeri.","Kare dalgada I<sub>1</sub> = 0.9I nereden çıkıyor?"],warn:"Video bütün olarak verildi; dakikalar kontrol edilmedi."},
+    note:`${pdfp(55)}: orta uçlu, sabit 10 A yük, ±10 A kare sekonder akımı. ${pdfp(56,57)}: ölçütler ve kare dalganın Fourier serisi. ${pdfp(58)}: THD ≈ %48.3.`,
+    quiz:[
+     {q:"±I kare dalganın temel bileşeninin etkin değeri?", o:["0.9I","I","0.707I"], a:0,
+      w:["Doğru: 4I/(π√2) ≈ 0.9I.","I kare dalganın toplam etkin değeri.","0.707 sinüs için tepe/etkin oranı."]},
+     {q:"Kare dalganın THD'si?", o:["%48.3","%0","%100"], a:0,
+      w:["Doğru (s.58): √(1 − 0.9²)/0.9.","%0 saf sinüs.","Harmonikler temelden küçük."]},
+     {q:"Harmonikli akımda PF?", o:["(I<sub>1</sub>/I<sub>etk</sub>)·cosφ<sub>1</sub>","cosφ<sub>1</sub>","I<sub>1</sub>/I<sub>etk</sub>"], a:0,
+      w:["Doğru: bozulma faktörü × kayma faktörü.","Bu yalnız kayma; bozulmayı unutuyor.","Bu yalnız bozulma; faz farkını unutuyor."]},
+     {q:"Büyük L'li diyot köprü: kaynak akımı kare, temeli gerilimle aynı fazda. PF?", o:["0.9","1","0.45"], a:0,
+      w:["Doğru: 0.9·cos0° = 0.9.","Akım sinüs değil, PF 1 olamaz.","0.45 kontrollü köprüde α = 60°'de."]}
+    ],
+    exam:{t:`Kendin çöz (${CZ2}): 220 V tam kontrollü köprü, α = 60°, R = 10 Ω + çok büyük L (akım düz). V<sub>o,ort</sub>, I<sub>d</sub>, I<sub>s1</sub>, THD ve PF?`,
+      s:`V<sub>o,ort</sub> = (2·311.1/π)cos60° = <b>99.0 V</b>, I<sub>d</sub> = <b>9.9 A</b>. Kaynak akımı ±9.9 A kare, α kadar kaymış. I<sub>s1</sub> = 0.9·9.9 = <b>8.91 A</b>, I<sub>s,etk</sub> = 9.9 A. THD = √(9.9² − 8.91²)/8.91 = <b>%48.3</b>. PF = 0.9·cos60° = <b>0.45</b>.`}},
+  { id:"7.4", title:"Harmonikli akımda güç (s.49 örneği)", min:20,
+    why:"Gerilim sinüs, akım bozuk: aktif gücü kim taşır? Sadece aynı frekanstaki bileşen. Notta tam çözümlü örnek var.",
+    note:`${pdfp(49)}: v = 100 cos377t, harmonikli akım, P ≈ 650 W. Video yok.`,
+    quiz:[
+     {q:"Gerilim saf sinüsse aktif güce hangi akım bileşeni katkı yapar?", o:["Yalnız temel bileşen","DC ve bütün harmonikler","Yalnız DC"], a:0,
+      w:["Doğru: farklı frekanslı v ve i'nin çarpımının ortalaması sıfır.","Gerilimde karşılıkları yok; ortalama güç vermezler.","Gerilimde DC yok."]},
+     {q:"s.49: i = 8 + 15cos(377t + 30°) + 6cos(754t + 45°) + 2cos(1131t + 60°). I<sub>etk</sub>?", o:["14.0 A","15.0 A","10.6 A"], a:0,
+      w:["Doğru: √[8² + (15² + 6² + 2²)/2].","15 A temelin tepe değeri.","10.6 A = 15/√2, yalnız temel."]},
+     {q:"s.49'da PF kaçtır?", o:["0.66","0.87","1"], a:0,
+      w:["Doğru: 650/(70.7·14.0) ≈ 0.66.","0.87 = cos30°, yalnız kayma faktörü.","Akım bozuk, PF 1 olamaz."]}
+    ],
+    exam:{t:`Notun örneği (s.49): v = 100 cos377t V, i = 8 + 15cos(377t + 30°) + 6cos(754t + 45°) + 2cos(1131t + 60°) A. P, I<sub>etk</sub>, S ve PF?`,
+      s:`P = (100/√2)(15/√2)cos30° ≈ <b>650 W</b>. I<sub>etk</sub> = √[8² + (15² + 6² + 2²)/2] = <b>14.0 A</b>. S = 70.7·14.0 = <b>991 VA</b>. PF = 650/991 ≈ <b>0.66</b>.`}}
+  ],
+  summary:["FF = V<sub>etk</sub>/V<sub>ort</sub>, RF = √(FF² − 1), η = P<sub>DC</sub>/P<sub>giriş</sub>. Yarım dalga: 1.57 / 1.21; tam dalga: 1.11 / 0.48.",
+           "Kare dalga ±I: I<sub>1</sub> = 0.9I, yalnız tek harmonikler (1/n), THD = %48.3.",
+           "PF = (I<sub>1</sub>/I<sub>etk</sub>)·cosφ<sub>1</sub>. Saf sinüs gerilimde aktif gücü yalnız temel bileşen taşır."],
+  mistake:"PF'yi cosφ sanmak. Akım bozuksa I<sub>1</sub>/I<sub>etk</sub> çarpanı da girer: kontrollü köprüde PF = 0.9·cosα.",
+  stuck:"Bir doğrultucunun çıkışı bir DC seviye ile onun üstünde sallanan bir AC parçanın toplamıdır. Ortalama DC kısmı, etkin değer ise ikisinin birlikte ısıtma gücünü verir; FF ve RF bu ikisinin oranını ölçer. Kaynak tarafında akım sinüs olmayınca onu farklı frekanslı sinüslerin toplamı (Fourier) olarak yazarsın. Kaynak gerilimi tek frekanslı olduğu için yalnız aynı frekanstaki akım (temel bileşen) iş yapar; diğerleri sadece akımın etkin değerini, yani kabloyu ısıtan kısmı büyütür. THD bu boşa dolaşan kısmın temele oranıdır, PF de bu yüzden cosφ'den küçük çıkar."
+}
+];
+CH.push(...NEWCH);
 /* ---------- HOCANIN NOTLARI (2025): H1–H74 ---------- */
 const HPDF = "Hoca_Notlari_2025_Temiz.pdf";
 const hn = (a, b) => `<a href="${HPDF}#page=${a}" target="_blank">H${a}${b ? "–H" + b : ""}</a>`;
@@ -380,7 +746,7 @@ const HCH = [
   mistake:"AA kıyıcıda ortalama gerilim hesaplamak. Çıkış simetrik, ortalama 0; istenen hep etkin değer.",
   stuck:"AA kıyıcıyı ışık dimmeri gibi düşün: her yarım periyodun başından bir parça kesip atıyorsun. Ne kadar geç tetiklersen (α büyük), o kadar az enerji geçer. Negatif yarıyı da ikinci tristör aynı şekilde keser, bu yüzden çıkış hâlâ AC'dir. Bobin varsa akım gerilim sıfırlandığında hemen durmaz, β'ya kadar sürer; tetiklemeyi φ'den önce yaparsan zaten iletim sürmektedir ve kesme etkisi kaybolur."
 },
-{ id:"h3", hoca:1, title:"DA-DA çeviriciler: buck ve boost", pages:"Hoca notu H26–H55",
+{ id:"h3", hoca:1, vd:1, title:"DA-DA çeviriciler: buck ve boost", pages:"Hoca notu H26–H55",
   steps:[
   { id:"11.1", title:"Lineer regülatör, PWM ve kıyıcı sınıfları", min:15, hp:[26,27,42],
     why:"Neden anahtarlamalı çevirici kullandığımızın cevabı: lineer regülatör farkı ısıya çevirir. PWM'de D = t<sub>on</sub>/T her formülün başında.",
@@ -452,7 +818,7 @@ const HCH = [
   mistake:"Kesintili akımda da V<sub>o</sub> = DV<sub>s</sub> kullanmak. Önce I<sub>min</sub> &gt; 0 mı kontrol et.",
   stuck:"Bobini bir volan gibi düşün: akımı birden değişmez. Anahtar kapalıyken bobin uçlarına bir gerilim düşer ve akım doğrusal artar, açıkken ters gerilim düşer ve akım azalır. Kararlı hâlde artış ve azalış eşit olmak zorunda; yoksa akım her periyot büyür. Bu eşitlik (volt-saniye dengesi) tek başına çıkış gerilimini verir. Buck'ta bobin kaynakla yük arasında 'süzgeç', boost'ta ise kaynağa seri bir 'pompa'dır: önce enerji depolar, sonra kaynağın üstüne ekleyerek verir."
 },
-{ id:"h4", hoca:1, title:"Eviriciler (DA → AA)", pages:"Hoca notu H56–H74",
+{ id:"h4", hoca:1, vd:1, title:"Eviriciler (DA → AA)", pages:"Hoca notu H56–H74",
   steps:[
   { id:"12.1", title:"Yarım köprü evirici ve R-L akımı", min:25, hp:[56,57],
     why:"Bütün eviricilerin temeli: iki anahtar sırayla açılıp yüke ±V<sub>s</sub>/2 verir. R-L yükte önce diyot, sonra anahtar iletir.",
@@ -515,31 +881,44 @@ const HCH = [
 CH.push(...HCH);
 
 const chNo = ci => CH[ci].hoca ? ci + 1 + FUTURE.length : ci + 1;
-const PG = {"1.1":[1],"1.2":[1],"1.3":[2,3],"1.4":[4,5],"1.5":[6],"1.6":[6],"2.1":[9],"2.2":[9],"2.3":[10,11,12,13],"2.5":[9]};
+const PG = {"1.1":[1],"1.2":[1],"1.3":[2,3],"1.4":[4,5],"1.5":[6],"1.6":[6],"2.1":[9],"2.2":[9],"2.3":[10,11,12,13],"2.5":[9],
+  "3.1":[19,20],"3.2":[21,23],"3.3":[29,50],"3.4":[30,51],"3.5":[30,51],
+  "4.1":[22,31,38,39],"4.2":[24,25,32],"4.3":[26,27,33,60],"4.4":[24,26,28],
+  "5.1":[34,35],"5.2":[36,37,43],"5.3":[41,42],"5.4":[41,43],
+  "6.1":[44,45],"6.2":[46,47,48],"6.3":[62,64,65],"6.4":[52,54,66,67],"6.5":[64,66],
+  "7.1":[40,61,63],"7.2":[14,16,17,53],"7.3":[55,56,57,58],"7.4":[49]};
 CH.forEach(c => c.steps.forEach(s => s.pg = PG[s.id] || []));
 
 /* ---------- SİMÜLATÖR (V_m = 1, R = 1; açılar derece) ---------- */
 function simulate(cfg){
-  const hasL = /L/.test(cfg.load), hasE = /E/.test(cfg.load), fw = cfg.load === "RLD";
+  const hasL = /L/.test(cfg.load), hasE = /E/.test(cfg.load), fw = cfg.load === "RLD", br = !!cfg.br;
   const X = hasL ? Math.max(cfg.X, 0) : 0, e = hasE ? cfg.e : 0, al = (cfg.sw === "T" ? cfg.a : 0) * Math.PI / 180;
   const N = 720, d = 2*Math.PI/N, cyc = Math.min(40, 4 + Math.ceil(5*X/(2*Math.PI)));
-  let i = 0, m = 0; const out = {th:[], vs:[], vo:[], i:[], m:[]}; const start = (cyc - 2) * N;
+  const ga = Math.round(al/d) % N, gb = (ga + N/2) % N;
+  let i = 0, m = 0, p = 0; const out = {th:[], vs:[], vo:[], i:[], m:[]}; const start = (cyc - 2) * N;
   let beta = null, on = null;
   for (let k = 0; k <= cyc*N; k++){
-    const th = k*d, ph = th % (2*Math.PI), vs = Math.sin(th);
-    if (m !== 1){
-      const cond = vs > (m === 2 ? 0 : e) && vs > e - 1e-9;
-      const gate = cfg.sw === "D" ? true : (k % N) === Math.round(al/d) % N;
-      if (cond && gate){ m = 1; if (k >= start && on === null) on = (k-start)*d; }
+    const th = k*d, vs = Math.sin(th), vp = q => q ? -vs : vs;   // q = 0: 1. çift (T1/D1), q = 1: 2. çift
+    const thr = m === 2 ? Math.max(0, e) : e;
+    if (cfg.sw === "D"){
+      const q = br && vs < 0 ? 1 : 0;
+      if (m === 1) p = q;
+      else if (vp(q) > thr){ m = 1; p = q; if (k >= start && on === null) on = (k-start)*d; }
+    } else {
+      const kk = k % N, q = kk === ga ? 0 : (br && kk === gb) ? 1 : -1;
+      if (q >= 0){ const cur = m === 1 ? vp(p) : thr;
+        if (vp(q) > cur && vp(q) > e - 1e-9){ m = 1; p = q; if (k >= start && on === null) on = (k-start)*d; } }
     }
-    if (m === 1 && fw && vs < 0){ m = 2; }
-    const u = m === 1 ? vs - e : -e;
+    const v1 = vp(p);
+    if (m === 1 && fw && v1 < 0){ m = 2; }
+    const u = m === 1 ? v1 - e : -e;
     if (m !== 0){
       if (X < 1e-6){ i = Math.max(0, u); if (u <= 0){ i = 0; if (m && k >= start && beta === null && on !== null) beta = (k-start)*d; m = 0; } }
       else { i = u + (i - u)*Math.exp(-d/X); if (i <= 0){ i = 0; if (k >= start && beta === null && on !== null) beta = (k-start)*d; m = 0; } }
     }
-    if (k >= start){ out.th.push((k-start)*d); out.vs.push(vs); out.vo.push(m === 1 ? vs : m === 2 ? 0 : e); out.i.push(i); out.m.push(m); }
+    if (k >= start){ out.th.push((k-start)*d); out.vs.push(vs); out.vo.push(m === 1 ? v1 : m === 2 ? 0 : e); out.i.push(i); out.m.push(m); }
   }
+  if (on === null && out.m.some(x => x === 1)) on = 0;
   const n1 = N; let sv = 0, si = 0; for (let k = 0; k < n1; k++){ sv += out.vo[k]; si += out.i[k]; }
   out.Vo = sv/n1; out.Io = si/n1; out.beta = beta; out.on = on; out.e = e; out.hasE = hasE; out.cfg = cfg;
   return out;
@@ -561,7 +940,9 @@ function plot(cv, r, mini, show){
     if (isV){
       g.fillStyle = bad + "33"; g.beginPath(); let inn = false;
       r.th.forEach((t, k) => { const v = r.vo[k]; if (v < 0 && r.m[k] === 1){ if (!inn){ g.moveTo(x(t), y(0)); inn = true; } g.lineTo(x(t), y(v)); } else if (inn){ g.lineTo(x(t), y(0)); g.closePath(); g.fill(); g.beginPath(); inn = false; } }); if (inn){ g.lineTo(x(r.th[r.th.length-1]), y(0)); g.closePath(); g.fill(); }
-      g.strokeStyle = mut; g.setLineDash([4,3]); g.lineWidth = 1; g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(r.vs[k])) : g.moveTo(x(t), y(r.vs[k]))); g.stroke(); g.setLineDash([]);
+      g.strokeStyle = mut; g.setLineDash([4,3]); g.lineWidth = 1; g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(r.vs[k])) : g.moveTo(x(t), y(r.vs[k]))); g.stroke();
+      if (r.cfg.br){ g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(-r.vs[k])) : g.moveTo(x(t), y(-r.vs[k]))); g.stroke(); }
+      g.setLineDash([]);
       if (r.hasE){ g.strokeStyle = bad; g.setLineDash([6,4]); g.beginPath(); g.moveTo(L, y(r.e)); g.lineTo(W - Rr, y(r.e)); g.stroke(); g.setLineDash([]); if (!mini){ g.fillStyle = bad; g.font = "11px system-ui"; g.fillText("E", W - Rr - 10, y(r.e) - 3); } }
     }
     g.strokeStyle = isV ? acc : "#e07b24"; g.lineWidth = mini ? 1.6 : 2; g.beginPath();
@@ -583,6 +964,7 @@ function simHTML(id, d){
   const opt = (v, t) => `<option value="${v}" ${c.load === v ? "selected" : ""}>${t}</option>`;
   return `<div class="card sim">
     <div class="row" style="align-items:center">
+      <label>Devre <select onchange="SIM['${id}'].br=+this.value;simRun('${id}')"><option value="0">Yarım dalga</option><option value="1" ${c.br?"selected":""}>Tam dalga (köprü / orta uçlu)</option></select></label>
       <label>Anahtar <select onchange="SIM['${id}'].sw=this.value;simRun('${id}')"><option value="D" ${c.sw==="D"?"selected":""}>Diyot</option><option value="T" ${c.sw==="T"?"selected":""}>Tristör</option></select></label>
       <label>Yük <select onchange="SIM['${id}'].load=this.value;simRun('${id}')">${opt("R","R")}${opt("RL","R-L")}${opt("RE","R-E")}${opt("RLE","R-L-E")}${opt("RLD","R-L + serbest geçiş diyodu")}</select></label>
     </div>
@@ -603,7 +985,7 @@ function simRun(id){
   const deg = t => t == null ? "—" : Math.round(t*180/Math.PI) + "°";
   const cont = r.i.every(v => v > 1e-6);
   document.getElementById("rd-" + id).innerHTML = (r.on == null ? "Anahtar hiç iletime girmiyor (tetiklemede v<sub>s</sub> &lt; E)." :
-    `İletim ${deg(r.on)}'de başlıyor, ${cont ? "akım hiç sıfıra inmiyor (sürekli akım)" : `β = ${deg(r.beta)}'de bitiyor`}.`) +
+    `İletim ${deg(r.on)}'de başlıyor, ${r.beta != null ? `β = ${deg(r.beta)}'de bitiyor` : cont ? "akım hiç sıfıra inmiyor (sürekli akım)" : "akım yalnız v<sub>s</sub>'nin sıfır geçişlerinde sıfıra değiyor"}.`) +
     ` V<sub>o,ort</sub> = <b>${r.Vo.toFixed(3)} V<sub>m</sub></b>, I<sub>o,ort</sub> = <b>${r.Io.toFixed(3)} V<sub>m</sub>/R</b>.`;
 }
 function drawMinis(){
@@ -627,11 +1009,11 @@ const KEY = "ge_yol_v1";
 let LS = null; try { LS = window.localStorage; LS.getItem(KEY); } catch(e) { LS = null; }
 let S = (LS && JSON.parse(LS.getItem(KEY) || "null")) || {done:{}, days:[], exam:"", answers:{}, seenEnd:{}};
 const save = () => { if (LS) LS.setItem(KEY, JSON.stringify(S)); };
-const ALL = CH.flatMap((c, ci) => c.steps.map((s, si) => ({...s, ci, si})));
+const ALL = CH.flatMap((c, ci) => c.steps.map((s, si) => ({...s, ci, si, vd: !!c.vd})));
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-const nextStep = () => ALL.find(s => !S.done[s.id]);
-const doneCount = () => ALL.filter(s => S.done[s.id]).length;
-const totalEst = () => ALL.length + FUTURE.reduce((a, f) => a + f.est, 0);
+const nextStep = () => ALL.find(s => !s.vd && !S.done[s.id]);
+const doneCount = () => ALL.filter(s => !s.vd && S.done[s.id]).length;
+const totalEst = () => ALL.filter(s => !s.vd).length + FUTURE.reduce((a, f) => a + f.est, 0);
 function streak(){
   const set = new Set(S.days); let n = 0; const d = new Date();
   if (!set.has(today())) d.setDate(d.getDate() - 1);
@@ -658,7 +1040,7 @@ function header(){
     } else plan = `Vize tarihi geçmiş görünüyor. <button class="link" onclick="go({name:'settings'})">değiştir</button>`;
   }
   return `<div class="top"><h1>Güç Elektroniği Yolu</h1><span class="mut">Seri: <b>${st}</b> gün</span></div>
-  <div class="mut">${dc} / ${tot} adım (tahmini toplam)</div><div class="bar"><i style="width:${100*dc/tot}%"></i></div>
+  <div class="mut">${dc} / ${tot} adım${FUTURE.length ? " (tahmini toplam)" : " (vize kapsamı)"}</div><div class="bar"><i style="width:${100*dc/tot}%"></i></div>
   <div class="mut" style="margin-top:6px">${plan}</div>
   ${LS ? "" : `<div class="mist" style="font-size:14px">Bu görüntüleyici ilerlemeyi kaydedemiyor. Dosyayı Chrome ya da Safari'de aç.</div>`}`;
 }
@@ -683,7 +1065,7 @@ function home(){
     </div>`;
   } else {
     card = `<div class="card now"><div class="lbl">ŞİMDİLİK BU KADAR</div><h2>Hazır bölümlerin hepsi bitti 🎉</h2>
-      <p>Defterin 3–7. bölümleri (yarım dalga, tam dalga, köprü) henüz hazırlanmadı. Claude'a “kalan bölümleri de yap” demen yeterli.</p></div>`;
+      <p>${FUTURE.length ? "Kalan bölümler henüz hazırlanmadı. Claude'a “kalan bölümleri de yap” demen yeterli." : "Vize kapsamındaki bütün adımları bitirdin. Haritadan istediğin adımı “Tekrar” ile açıp soruları yeniden çözebilirsin. DA-DA ve eviriciler vize dışı; merak edersen haritadan açabilirsin."}</p></div>`;
   }
   return header() + card + `<div class="row"><button onclick="go({name:'map'})">Tüm yolu göster</button></div>`;
 }
@@ -727,7 +1109,7 @@ function stepView(id){
      </div><div>${pgHTML(s)}</div></div>
      ${open ? "" : `<button class="big" id="izl" onclick="watched('${id}')">İzledim → sorulara geç</button>`}
    </div>` : "";
-  const draw = s.draw ? `<h3>${++n}. Grafiği sen çiz</h3><div class="card"><b>Çizim kuralı</b><ol class="sum">${RULE.map(x => `<li>${x}</li>`).join("")}</ol></div>${simHTML(id, s.draw)}` : "";
+  const draw = s.draw ? `<h3>${++n}. Grafiği sen çiz</h3><div class="card"><b>Çizim kuralı</b><ol class="sum">${RULE.concat(s.draw.br ? [BRULE] : []).map(x => `<li>${x}</li>`).join("")}</ol></div>${simHTML(id, s.draw)}` : "";
   const quiz = `<h3>${++n}. Çöz</h3>${open ? "" : `<div class="card mut" id="czl">🔒 ${s.quiz.length} soru, videoyu izleyip “İzledim”e basınca açılır.</div>`}<div id="cz" class="${open ? "" : "hide"}"><div class="card">${s.quiz.map((q, qi) => `<div class="q" id="q${qi}">${qHTML(id, qi)}</div>`).join("")}</div></div>`;
   const note = `<h3>${++n}. Notta</h3><div class="card">${s.note}${s.video ? "" : pgHTML(s)}</div>`;
   const exam = s.exam ? `<h3>Sınav tipi: kendin çöz</h3><div class="card"><div>${s.exam.t}</div>
@@ -769,23 +1151,23 @@ function finish(id){
 }
 
 function chapterEnd(ci){
-  const c = CH[ci], nxt = CH[ci+1] || null;
+  const c = CH[ci], nxi = CH.findIndex((x, i) => i > ci && !x.vd), nxt = nxi >= 0 ? CH[nxi] : null;
   return header() + `<div class="card now"><div class="lbl">BÖLÜM ${chNo(ci)} BİTTİ</div><h2>${c.title}</h2>
     <b>Aklında kalması gereken üç şey</b><ul class="sum">${c.summary.map(x => `<li>${x}</li>`).join("")}</ul>
     <div class="mist"><b>En sık yapılan hata:</b> ${c.mistake}</div>
-    <p class="mut">${nxt ? `Sırada: Bölüm ${chNo(ci+1)}, ${nxt.title}.` : "Sıradaki bölümler hazırlanınca burada açılacak."}</p>
+    <p class="mut">${nxt ? `Sırada: Bölüm ${chNo(nxi)}, ${nxt.title}.` : c.vd ? "Bu bölüm vize dışı." : "Vize kapsamındaki bölümler bitti. Haritadan istediğin adımı tekrar edebilirsin."}</p>
     <button class="big" onclick="S.seenEnd['${c.id}']=1;save();go({name:'home'})">Devam</button></div>`;
 }
 
 function mapView(){
   const ns = nextStep();
-  const chH = (c, ci) => `<div class="ch"><b>Bölüm ${chNo(ci)}. ${c.title}</b> <span class="mut">${c.pages}</span>` +
+  const chH = (c, ci) => `<div class="ch${c.vd ? " lock" : ""}"><b>Bölüm ${chNo(ci)}. ${c.title}</b> <span class="mut">${c.pages}</span>${c.vd ? ` <span class="pill">vize dışı</span>` : ""}` +
     c.steps.map(s => { const d = S.done[s.id], cur = ns && ns.id === s.id;
       return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${chNo(ci)}.${c.steps.indexOf(s)+1} ${s.title} <span class="mut">· ${s.min} dk</span></span>${d || cur || c.hoca ? `<button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button>` : ""}</div>`; }).join("") +
     `</div>`;
   let h = CH.map((c, ci) => c.hoca ? "" : chH(c, ci)).join("");
   h += FUTURE.map((f, i) => `<div class="ch lock"><b>Bölüm ${i+3}. ${f.title}</b> <span class="mut">${f.pages} · ~${f.est} adım · hazırlanıyor</span></div>`).join("");
-  h += `<div class="ch"><b>Hocanın notları (2025)</b> <span class="mut">Defterinin bittiği yerden sonrası. Bu bölümleri sırası gelmeden de açabilirsin.</span></div>`;
+  h += `<div class="ch"><b>Hocanın notları (2025)</b> <span class="mut">Defterinin bittiği yerden sonrası. Bu bölümleri sırası gelmeden de açabilirsin. DA-DA ve eviriciler (Bölüm 10–11) vize dışı.</span></div>`;
   h += CH.map((c, ci) => c.hoca ? chH(c, ci) : "").join("");
   return `<button class="link" onclick="go({name:'home'})">← Geri</button><h2>Tüm yol</h2>
     <p class="mut">Sıra, notların sırasını ve vize kapsamını izliyor. Videolar tam dakikasından açılıyor. Not sayfaları: s. = defterin v1.5 PDF'i, H = hocanın notlarının temiz PDF'i.</p>
@@ -803,7 +1185,7 @@ function settings(){
 function render(){
   app.innerHTML = view.name === "step" ? stepView(view.id) : view.name === "map" ? mapView() : view.name === "settings" ? settings() : home();
   if (view.name === "step") drawMinis();
-  if (WEB) app.querySelectorAll('a[href^="ELK331"],a[href^="Ornek_"],a[href^="Hoca_"]').forEach(x => { x.removeAttribute("href"); x.removeAttribute("target"); x.title = "PDF bilgisayarındaki Guc_Elektronigi klasöründe"; x.style.textDecoration = "none"; x.style.fontWeight = "600"; });
+  if (WEB) app.querySelectorAll('a[href^="ELK331"],a[href^="Ornek_"],a[href^="Hoca_"],a[href^="GE_Cozum"]').forEach(x => { x.removeAttribute("href"); x.removeAttribute("target"); x.title = "PDF bilgisayarındaki Guc_Elektronigi klasöründe"; x.style.textDecoration = "none"; x.style.fontWeight = "600"; });
 }
 render();
 </script>

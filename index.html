@@ -291,7 +291,11 @@ const NEWCH = [
      {q:"Diyodun gördüğü en büyük ters gerilim (PIV)?", o:["V<sub>m</sub>","2V<sub>m</sub>","V<sub>m</sub>/2"], a:0,
       w:["Doğru: 270°'de v<sub>D</sub> = v<sub>s</sub> = −V<sub>m</sub>.","2V<sub>m</sub> orta uçlu tam dalgada çıkar (Bölüm 5).","Kesimde kaynağın tamamı diyodun üzerindedir, yarısı değil."]},
      {q:"Doğru mu, yanlış mı? “Yüke paralel kondansatör eklenirse v<sub>o</sub> iki tepe arasında sıfıra inmez, R üzerinden yavaşça boşalır.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru (s.20): diyot tepeden sonra kesime gider, C yükü besler.","Aslında doğru: s.20'deki şekil bunu gösteriyor."]}
+      w:["Doğru (s.20): diyot tepeden sonra kesime gider, C yükü besler.","Aslında doğru: s.20'deki şekil bunu gösteriyor."]},
+     {q:"Diyot, R yük. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"D",load:"RL",X:1},{sw:"D",load:"RLD",X:1}], show:"i", o:["A","B","C"], a:0,
+      w:["Doğru: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor.","Bu yarım dalga diyotlu R-L (ωL/R = 1): iletim 0°'de başlıyor, akım 226°'de sıfır oluyor.","Bu yarım dalga diyotlu R-L + D<sub>m</sub> (ωL/R = 1): iletim 0°'de başlıyor, π'den sonra akımı D<sub>m</sub> taşıyor, akım üstel sönüyor."]},
+     {q:"Diyot, R yük, yarım dalga. v<sub>o</sub> hangisi?", img:[{sw:"D",load:"R",br:1},{sw:"T",load:"R",a:60},{sw:"D",load:"R"}], show:"vo", o:["A","B","C"], a:2,
+      w:["Bu tam dalga diyotlu R: v<sub>o</sub> = |v<sub>s</sub>|, akım da aynı şekilde; 0 ve π'de sadece bir an sıfıra değiyor, her yarım periyotta tekrarlıyor.","Bu yarım dalga tristörlü (α = 60°) R: iletim 60°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0.","Doğru: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0."]}
     ],
     exam:{t:`Kendin çöz: 220 V, 50 Hz, diyot ve R = 10 Ω. V<sub>o,ort</sub>, I<sub>o,ort</sub>, I<sub>o,etk</sub> ve R'de harcanan güç?`,
       s:`V<sub>m</sub> = 311.1 V. V<sub>o,ort</sub> = V<sub>m</sub>/π = <b>99.0 V</b>, I<sub>o,ort</sub> = <b>9.9 A</b>. I<sub>etk</sub> = V<sub>m</sub>/(2R) = <b>15.56 A</b>. P = I<sub>etk</sub>²R = <b>2420 W</b>. Dikkat: P, V<sub>o,ort</sub>·I<sub>o,ort</sub> (= 980 W) değildir. Güç etkin değerle hesaplanır.`}},
@@ -307,7 +311,11 @@ const NEWCH = [
      {q:"V<sub>o,ort</sub> hangisi?", o:["V<sub>m</sub>/π","V<sub>m</sub>(1 − cosβ)/(2π)","V<sub>m</sub>(1 + cosβ)/(2π)"], a:1,
       w:["Bu R yükün sonucu. RL'de π–β arası negatif alan da var.","Doğru (s.21): (1/2π)∫₀<sup>β</sup>V<sub>m</sub>sinθ dθ.","İşaret yanlış: ∫sinθ dθ = −cosθ."]},
      {q:"L büyüdükçe β nasıl değişir?", o:["Büyür","Küçülür","Değişmez"], a:0,
-      w:["Doğru: ωτ büyür, akım daha geç söner, ortalama gerilim düşer.","Ters: bobin büyüdükçe akımı daha uzun sürdürür.","β doğrudan ωL/R'ye bağlı."]}
+      w:["Doğru: ωτ büyür, akım daha geç söner, ortalama gerilim düşer.","Ters: bobin büyüdükçe akımı daha uzun sürdürür.","β doğrudan ωL/R'ye bağlı."]},
+     {q:"Diyot, R-L (ωL/R = 1). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"T",load:"RL",a:60,X:1},{sw:"D",load:"RL",X:1}], show:"vo", o:["A","B","C"], a:2,
+      w:["Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0.","Bu yarım dalga tristörlü (α = 60°) R-L (ωL/R = 1): iletim 60°'de başlıyor, akım 224°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Doğru: iletim 0°'de başlıyor, akım 226°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0."]},
+     {q:"Diyot, R-L, ama ωL/R = 3. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RL",X:1},{sw:"D",load:"RL",X:3},{sw:"D",load:"R"}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga diyotlu R-L (ωL/R = 1): iletim 0°'de başlıyor, akım 226°'de sıfır oluyor.","Doğru: iletim 0°'de başlıyor, akım 264°'de sıfır oluyor.","Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor."]}
     ],
     exam:{t:`Kendin çöz: V<sub>m</sub> = 325 V, R = 10 Ω, ωL = 10 Ω, diyot (Bölüm 1'deki devre). A, β ve V<sub>o,ort</sub>?`,
       s:`Z = 14.14 Ω, φ = 45°, ωτ = 1 rad. A = 23·sin45° = <b>16.25 A</b>, i(θ) = 23 sin(θ − 45°) + 16.25 e<sup>−θ</sup>. i(β) = 0'ı dene: 220°'de i ≈ +2.4 A, 230°'de i ≈ −1.7 A ⇒ β ≈ <b>226°</b>. V<sub>o,ort</sub> = 325(1 − cos226°)/(2π) ≈ <b>87.8 V</b>. R yükte 103.5 V olurdu; farkı π–β arasındaki negatif alan yiyor.`}},
@@ -323,7 +331,11 @@ const NEWCH = [
      {q:"D<sub>m</sub> iletirken kaynak akımı i<sub>s</sub>?", o:["0","Yük akımına eşit","−i<sub>o</sub>"], a:0,
       w:["Doğru (s.28): akım R-L ile D<sub>m</sub> arasında döner, kaynaktan çekilmez.","Yük akımı D<sub>m</sub>'den geçiyor, kaynaktan değil.","Tristör kesimde; kaynaktan akım yok."]},
      {q:"Doğru mu, yanlış mı? “D<sub>m</sub>, bobinin enerjisini kaynağa geri göndermeden R'de harcatır.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru (s.22).","Aslında doğru: akım R üzerinden üstel olarak söner."]}
+      w:["Doğru (s.22).","Aslında doğru: akım R üzerinden üstel olarak söner."]},
+     {q:"Diyot, R-L + D<sub>m</sub> (ωL/R = 1). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RLD",X:1},{sw:"D",load:"RL",X:1},{sw:"T",load:"RLD",a:60,X:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: iletim 0°'de başlıyor, π'den sonra akımı D<sub>m</sub> taşıyor, v<sub>o</sub> = 0 (negatif kısım yok).","Bu yarım dalga diyotlu R-L (ωL/R = 1): iletim 0°'de başlıyor, akım 226°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Bu yarım dalga tristörlü (α = 60°) R-L + D<sub>m</sub> (ωL/R = 1): iletim 60°'de başlıyor, π'den sonra akımı D<sub>m</sub> taşıyor, v<sub>o</sub> = 0 (negatif kısım yok)."]},
+     {q:"Diyot, R-L + D<sub>m</sub> (ωL/R = 1). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RL",X:1},{sw:"D",load:"R"},{sw:"D",load:"RLD",X:1}], show:"i", o:["A","B","C"], a:2,
+      w:["Bu yarım dalga diyotlu R-L (ωL/R = 1): iletim 0°'de başlıyor, akım 226°'de sıfır oluyor.","Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor.","Doğru: iletim 0°'de başlıyor, π'den sonra akımı D<sub>m</sub> taşıyor, akım üstel sönüyor."]}
     ],
     exam:{t:`Kendin çöz: V<sub>m</sub> = 325 V, R = 10 Ω, ωL = 30 Ω, diyot + serbest geçiş diyodu, sürekli rejim. i(π), i(0) (= i(2π)), V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
       s:`Z = 31.62 Ω, φ = 71.57°, ωτ = 3 rad, V<sub>m</sub>/Z = 10.28 A. 0–π: i = 10.28 sin(θ − φ) + [i(0) + 10.28 sinφ]e<sup>−θ/3</sup>. π–2π: i = i(π)e<sup>−(θ−π)/3</sup>. Sürekli rejim şartı i(2π) = i(0) ⇒ i(0) ≈ <b>5.27 A</b>, i(π) ≈ <b>15.0 A</b> (akım sıfıra inmiyor: sürekli). V<sub>o,ort</sub> = V<sub>m</sub>/π = <b>103.5 V</b>, I<sub>o,ort</sub> = V<sub>o</sub>/R = <b>10.35 A</b>.`}},
@@ -337,7 +349,11 @@ const NEWCH = [
      {q:"Diyot kesimdeyken yük gerilimi v<sub>o</sub>?", o:["E","0","v<sub>s</sub>"], a:0,
       w:["Doğru: akım yok, R'de düşüm yok, yükün uçlarında E görünür.","0 saf R yükte olur. Burada yükün içinde E var.","v<sub>s</sub> iletimdeyken görülür."]},
      {q:"R-E yükte V<sub>o,ort</sub> ile I<sub>o,ort</sub> arasındaki bağ?", o:["V<sub>o</sub> = E + R·I<sub>o</sub>","V<sub>o</sub> = R·I<sub>o</sub>","V<sub>o</sub> = E"], a:0,
-      w:["Doğru: her an v<sub>o</sub> = E + R·i; ortalaması alınır. Hesabı kontrol etmenin en kısa yolu.","E'yi unutma.","E yalnız akımın sıfır olduğu aralıktaki değer."]}
+      w:["Doğru: her an v<sub>o</sub> = E + R·i; ortalaması alınır. Hesabı kontrol etmenin en kısa yolu.","E'yi unutma.","E yalnız akımın sıfır olduğu aralıktaki değer."]},
+     {q:"Diyot, R-E (E = 0.4V<sub>m</sub>). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RLE",X:1,e:0.4}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor.","Doğru: iletim 24°'de başlıyor, akım 157°'de sıfır oluyor.","Bu yarım dalga diyotlu R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 194°'de sıfır oluyor."]},
+     {q:"Diyot, R-E, ama E = 0.7V<sub>m</sub>. v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RE",e:0.7},{sw:"T",load:"RE",a:60,e:0.4}], show:"vo", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga diyotlu R-E (E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 157°'de sıfır oluyor, kesimde v<sub>o</sub> = E.","Doğru: iletim 45°'de başlıyor, akım 136°'de sıfır oluyor, kesimde v<sub>o</sub> = E.","Bu yarım dalga tristörlü (α = 60°) R-E (E = 0.4V<sub>m</sub>): iletim 60°'de başlıyor, akım 157°'de sıfır oluyor, kesimde v<sub>o</sub> = E."]}
     ],
     exam:{t:`Kendin çöz: 220 V, 50 Hz, diyot, R = 10 Ω, E = 100 V (akü şarjı). θ<sub>1</sub>, θ<sub>2</sub>, V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
       s:`V<sub>m</sub> = 311.1 V. θ<sub>1</sub> = asin(100/311.1) = <b>18.75°</b>, θ<sub>2</sub> = 180° − 18.75° = <b>161.25°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cosθ<sub>1</sub> − cosθ<sub>2</sub>) + E(2π − (θ<sub>2</sub> − θ<sub>1</sub>))] = <b>154.2 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R = <b>5.42 A</b>. Kontrol: kesim aralığında v<sub>o</sub> = E, bu parça integrale girmezse sonuç yanlış çıkar.`}},
@@ -352,7 +368,11 @@ const NEWCH = [
      {q:"s.60'taki A alanı (v<sub>s</sub> &gt; E aralığı) neyle ilgilidir?", o:["L'de depolanan enerjiyle; β bu alana, R'ye ve L'ye bağlı","Tetikleme açısıyla","Kaynağın frekansıyla"], a:0,
       w:["Doğru: v<sub>s</sub> &gt; E iken L dolar, θ<sub>2</sub>'den sonra bu enerjiyi geri vererek akımı β'ya taşır.","α iletimin başlangıcıdır, A alanını değil.","Frekans ωL'yi etkiler ama alanın anlamı bu değil."]},
      {q:"Doğru mu, yanlış mı? “R-L-E yükte akım kesintiliyse, akım sıfırken v<sub>o</sub> = E'dir.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru: anahtar kesimde, yük uçlarında yalnız E kalır.","Aslında doğru: i = 0 iken R ve L'de gerilim yok, geriye E kalır."]}
+      w:["Doğru: anahtar kesimde, yük uçlarında yalnız E kalır.","Aslında doğru: i = 0 iken R ve L'de gerilim yok, geriye E kalır."]},
+     {q:"Diyot, R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RL",X:1},{sw:"D",load:"RLE",X:1,e:0.4}], show:"vo", o:["A","B","C"], a:2,
+      w:["Bu yarım dalga diyotlu R-E (E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 157°'de sıfır oluyor, kesimde v<sub>o</sub> = E.","Bu yarım dalga diyotlu R-L (ωL/R = 1): iletim 0°'de başlıyor, akım 226°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Doğru: iletim 24°'de başlıyor, akım 194°'de sıfır oluyor, v<sub>o</sub> E'nin altına iniyor, kesimde v<sub>o</sub> = E."]},
+     {q:"Diyot, R-L-E, E = 0.4V<sub>m</sub>, ama ωL/R = 3. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RLE",X:1,e:0.4},{sw:"D",load:"RLE",X:3,e:0.4},{sw:"D",load:"RL",X:3}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga diyotlu R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 194°'de sıfır oluyor.","Doğru: iletim 24°'de başlıyor, akım 215°'de sıfır oluyor.","Bu yarım dalga diyotlu R-L (ωL/R = 3): iletim 0°'de başlıyor, akım 264°'de sıfır oluyor."]}
     ],
     exam:{t:`Kendin çöz: 220 V, 50 Hz, diyot, R = 2 Ω, L = 20 mH, E = 100 V. α<sub>1</sub> (= θ<sub>1</sub>), Z, φ, A, β, V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
       s:`α<sub>1</sub> = asin(100/311.1) = <b>18.75°</b>. ωL = 6.28 Ω, Z = <b>6.59 Ω</b>, φ = <b>72.3°</b>, ωτ = π rad, V<sub>m</sub>/Z = 47.2 A. i(θ) = 47.2 sin(θ − 72.3°) − 50 + A·e<sup>−(θ−α<sub>1</sub>)/π</sup>; i(α<sub>1</sub>) = 0 ⇒ A = 50 − 47.2·sin(18.75° − 72.3°) ≈ <b>88.0 A</b>. i(β) = 0 (dene) ⇒ β ≈ <b>224.6°</b>. V<sub>o,ort</sub> = (1/2π)[V<sub>m</sub>(cosα<sub>1</sub> − cosβ) + E(2π − β + α<sub>1</sub>)] ≈ <b>125.0 V</b>. I<sub>o,ort</sub> = (V<sub>o</sub> − E)/R ≈ <b>12.5 A</b>.`}},
@@ -386,7 +406,11 @@ const NEWCH = [
      {q:"α = 90°'de ortalama, α = 0'daki değerin kaçta kaçıdır?", o:["Yarısı","Sıfır","Dörtte biri"], a:0,
       w:["Doğru: (1 + cos90°)/(1 + cos0°) = 1/2.","Sıfır α = 180°'de olur.","(1 + 0)/2 = 1/2, dörtte bir değil."]},
      {q:"α = 60°, ωt = 45°'de tristörün uçlarındaki gerilim v<sub>T</sub>?", o:["0","v<sub>s</sub> (ileri yönde tutuyor)","−v<sub>s</sub>"], a:1,
-      w:["0 iletimdeyken olur. Tristör henüz tetiklenmedi.","Doğru: akım yok, R'de düşüm yok. Kaynağın tamamı tristörün üzerinde.","İşaret ters: v<sub>s</sub> pozitifken tristör ileri yönde gerilim taşır."]}
+      w:["0 iletimdeyken olur. Tristör henüz tetiklenmedi.","Doğru: akım yok, R'de düşüm yok. Kaynağın tamamı tristörün üzerinde.","İşaret ters: v<sub>s</sub> pozitifken tristör ileri yönde gerilim taşır."]},
+     {q:"Tristör, R yük, α = 90°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"R",a:60},{sw:"T",load:"R",a:90},{sw:"T",load:"R",a:120}], show:"vo", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga tristörlü (α = 60°) R: iletim 60°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0.","Doğru: iletim 90°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0.","Bu yarım dalga tristörlü (α = 120°) R: iletim 120°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0."]},
+     {q:"Tristör, R yük, α = 120°. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"T",load:"RL",a:120,X:1},{sw:"T",load:"R",a:120}], show:"i", o:["A","B","C"], a:2,
+      w:["Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor.","Bu yarım dalga tristörlü (α = 120°) R-L (ωL/R = 1): iletim 120°'de başlıyor, akım 215°'de sıfır oluyor.","Doğru: iletim 120°'de başlıyor, akım 180°'de sıfır oluyor."]}
     ],
     exam:{t:`Notun örneği (s.50): 220 V, 50 Hz, R = 15 Ω, α = 30°. V<sub>o,ort</sub>, I<sub>o,ort</sub> ve V<sub>o,etk</sub>?`,
       s:`V<sub>m</sub> = 311.1 V. V<sub>o,ort</sub> = 311.1(1 + cos30°)/(2π) = <b>92.4 V</b>, I<sub>o,ort</sub> = <b>6.16 A</b>. V<sub>o,etk</sub> = V<sub>m</sub>√[(π − α)/(4π) + sin2α/(8π)] ≈ <b>153.3 V</b>. Notta 153.58 yazıyor, doğrudan integral 153.3 veriyor.`}},
@@ -419,7 +443,11 @@ const NEWCH = [
      {q:"s.51 örneğinde φ = 11.8°, α = 30°. A'nın işareti?", o:["Negatif","Pozitif","Sıfır"], a:0,
       w:["Doğru: α &gt; φ ⇒ sin(α − φ) &gt; 0 ⇒ A &lt; 0. Notta ≈ −6.3 A.","Pozitif olması için α &lt; φ gerekirdi.","Sıfır ancak α = φ'de olur."]},
      {q:"Doğru mu, yanlış mı? “α = φ seçilirse üstel terim hiç oluşmaz.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru: A = 0, akım hemen kararlı hâlde başlar ve β = π + φ olur.","Aslında doğru: A = −(V<sub>m</sub>/Z)sin(α − φ) = 0."]}
+      w:["Doğru: A = 0, akım hemen kararlı hâlde başlar ve β = π + φ olur.","Aslında doğru: A = −(V<sub>m</sub>/Z)sin(α − φ) = 0."]},
+     {q:"Tristör, R-L (ωL/R = 1), α = 60°. i<sub>o</sub> hangisi?", img:[{sw:"T",load:"R",a:60},{sw:"T",load:"RL",a:60,X:1},{sw:"T",load:"RLD",a:60,X:1}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga tristörlü (α = 60°) R: iletim 60°'de başlıyor, akım 180°'de sıfır oluyor.","Doğru: iletim 60°'de başlıyor, akım 224°'de sıfır oluyor.","Bu yarım dalga tristörlü (α = 60°) R-L + D<sub>m</sub> (ωL/R = 1): iletim 60°'de başlıyor, π'den sonra akımı D<sub>m</sub> taşıyor, akım üstel sönüyor."]},
+     {q:"Tristör, R-L, α = 30°, ama ωL/R = 3. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",a:30,X:3},{sw:"T",load:"RL",a:30,X:1},{sw:"T",load:"RLD",a:30,X:3}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: iletim 30°'de başlıyor, akım 262°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Bu yarım dalga tristörlü (α = 30°) R-L (ωL/R = 1): iletim 30°'de başlıyor, akım 225°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Bu yarım dalga tristörlü (α = 30°) R-L + D<sub>m</sub> (ωL/R = 3): iletim 30°'de başlıyor, π'den sonra akımı D<sub>m</sub> taşıyor, v<sub>o</sub> = 0 (negatif kısım yok)."]}
     ],
     exam:{t:`Notun örneği (s.51): 220 V, 50 Hz, R = 15 Ω, L = 10 mH, α = 30°. Z, φ, A, β ve V<sub>o,ort</sub>?`,
       s:`ωL = 3.14 Ω, Z = <b>15.33 Ω</b>, φ = <b>11.8°</b>, ωτ = 0.209 rad, V<sub>m</sub>/Z = 20.3 A. A = −20.3·sin(30° − 11.8°) ≈ <b>−6.33 A</b>. i(θ) = 20.3 sin(θ − 11.8°) − 6.33 e<sup>−(θ−30°)/0.209</sup>. i(β) = 0 ⇒ β ≈ <b>191.8°</b> (üstel terim çabuk söndüğü için β ≈ π + φ). V<sub>o,ort</sub> = (311.1/2π)(cos30° − cos191.8°) ≈ <b>91.3 V</b>.`}},
@@ -492,7 +520,11 @@ const NEWCH = [
      {q:"50 Hz'de çıkış dalgalanmasının frekansı?", o:["100 Hz","50 Hz","150 Hz"], a:0,
       w:["Doğru: periyotta iki tümsek, 2f.","50 Hz yarım dalgada.","150 Hz üç fazlı yarım dalgada."]},
      {q:"Her diyodun ortalama akımı?", o:["I<sub>o,ort</sub>/2","I<sub>o,ort</sub>","2I<sub>o,ort</sub>"], a:0,
-      w:["Doğru: her diyot yarım periyot taşır.","Yük akımının tamamını iki diyot paylaşıyor.","Diyot yükten fazlasını taşıyamaz."]}
+      w:["Doğru: her diyot yarım periyot taşır.","Yük akımının tamamını iki diyot paylaşıyor.","Diyot yükten fazlasını taşıyamaz."]},
+     {q:"Orta uçlu (tam dalga) diyot, R yük. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R"},{sw:"D",load:"R",br:1},{sw:"D",load:"RL",X:1,br:1}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor.","Doğru: v<sub>o</sub> = |v<sub>s</sub>|, akım da aynı şekilde; 0 ve π'de sadece bir an sıfıra değiyor, her yarım periyotta tekrarlıyor.","Bu tam dalga diyotlu R-L (ωL/R = 1): akım hiç sıfıra inmiyor (sürekli), dalgalı, her yarım periyotta tekrarlıyor."]},
+     {q:"Orta uçlu diyot, R-L (ωL/R = 5). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R",br:1},{sw:"D",load:"RL",X:5,br:1},{sw:"D",load:"RL",X:5}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu tam dalga diyotlu R: v<sub>o</sub> = |v<sub>s</sub>|, akım da aynı şekilde; 0 ve π'de sadece bir an sıfıra değiyor, her yarım periyotta tekrarlıyor.","Doğru: akım hiç sıfıra inmiyor (sürekli), neredeyse düz, her yarım periyotta tekrarlıyor.","Bu yarım dalga diyotlu R-L (ωL/R = 5): iletim 0°'de başlıyor, akım 281°'de sıfır oluyor."]}
     ],
     exam:{t:`Kendin çöz: her yarım sargı 230 V (etkin), R = 10 Ω (notun s.56'daki kabulü). V<sub>o,ort</sub>, I<sub>o,ort</sub>, diyot ortalama akımı ve PIV?`,
       s:`V<sub>2m</sub> = 325.3 V. V<sub>o,ort</sub> = 2·325.3/π = <b>207.1 V</b>, I<sub>o,ort</sub> = <b>20.7 A</b>, I<sub>D,ort</sub> = <b>10.35 A</b>. PIV = 2V<sub>2m</sub> = <b>650.5 V</b>. Köprüde aynı çıkış için diyot yalnız V<sub>m</sub> görür.`}},
@@ -507,7 +539,11 @@ const NEWCH = [
      {q:"Diyotlu R-L-E'de akım hiç sıfıra inmiyorsa V<sub>o,ort</sub>?", o:["2V<sub>m</sub>/π (E'den bağımsız)","E","2V<sub>m</sub>/π − E"], a:0,
       w:["Doğru (s.43): v<sub>o</sub> her an |v<sub>s</sub>|. E yalnız akımı belirler: I<sub>o</sub> = (V<sub>o</sub> − E)/R.","E sadece kesimde görünür; sürekli akımda kesim yok.","Bu R'nin ortalama gerilimi: R·I<sub>o</sub>."]},
      {q:"Doğru mu, yanlış mı? “Akım süreksizse diyotların ikisi de kesimdeyken v<sub>o</sub> = E'dir.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru (s.43).","Aslında doğru: i = 0 iken yükte yalnız E kalır."]}
+      w:["Doğru (s.43).","Aslında doğru: i = 0 iken yükte yalnız E kalır."]},
+     {q:"Orta uçlu diyot, R-E (E = 0.4V<sub>m</sub>). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RE",e:0.4,br:1},{sw:"D",load:"RE",e:0.4},{sw:"D",load:"R",br:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: iletim 24°'de başlıyor, akım 157°'de sıfır oluyor, kesimde v<sub>o</sub> = E, her yarım periyotta tekrarlıyor.","Bu yarım dalga diyotlu R-E (E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 157°'de sıfır oluyor, kesimde v<sub>o</sub> = E.","Bu tam dalga diyotlu R: v<sub>o</sub> = |v<sub>s</sub>|, akım da aynı şekilde; 0 ve π'de sadece bir an sıfıra değiyor, her yarım periyotta tekrarlıyor."]},
+     {q:"Orta uçlu diyot, R-L-E (E = 0.4V<sub>m</sub>), ωL/R = 5. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RLE",X:1,e:0.4,br:1},{sw:"D",load:"RLE",X:5,e:0.4,br:1},{sw:"D",load:"RLE",X:1,e:0.4}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu tam dalga diyotlu R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>): akım hiç sıfıra inmiyor (sürekli), çok dalgalı, her yarım periyotta tekrarlıyor.","Doğru: akım hiç sıfıra inmiyor (sürekli), neredeyse düz, her yarım periyotta tekrarlıyor.","Bu yarım dalga diyotlu R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 194°'de sıfır oluyor."]}
     ],
     exam:{t:`Kendin çöz: orta uçlu diyotlu, V<sub>m</sub> = 311 V (yarım sargı), R = 2 Ω, E = 150 V, L çok büyük (akım sürekli ve düz). V<sub>o,ort</sub>, I<sub>o</sub> ve E'ye giden güç?`,
       s:`Akım sürekli ⇒ V<sub>o,ort</sub> = 2·311/π = <b>198.0 V</b>. I<sub>o</sub> = (198.0 − 150)/2 = <b>24.0 A</b>. P<sub>E</sub> = 150·24 = <b>3600 W</b>, R'de kayıp 24²·2 = 1152 W.`}},
@@ -523,7 +559,11 @@ const NEWCH = [
      {q:"Akımın sürekli olma koşulu?", o:["β ≥ π + α","β ≤ π","α ≥ φ"], a:0,
       w:["Doğru: akım sönmeden diğer tristör tetiklenir.","Bu akımın π'den önce söndüğü durum.","α ve φ ilişkisi A'nın işaretini belirler, sürekliliği değil."]},
      {q:"s.41'de ortalama integrali neden π'ye bölünüyor?", o:["Çıkış her yarım periyotta tekrar ediyor (periyot π)","Trafo oranı 2 olduğu için","Yükte E olduğu için"], a:0,
-      w:["Doğru: tam dalgada çıkışın periyodu π.","Trafo oranı gerilimi ölçekler, periyodu değiştirmez.","E'nin periyotla ilgisi yok."]}
+      w:["Doğru: tam dalgada çıkışın periyodu π.","Trafo oranı gerilimi ölçekler, periyodu değiştirmez.","E'nin periyotla ilgisi yok."]},
+     {q:"Kontrollü orta uçlu (T<sub>1</sub>, T<sub>2</sub>), R yük, α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"R",a:60},{sw:"T",load:"R",a:60,br:1},{sw:"D",load:"R",br:1}], show:"vo", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga tristörlü (α = 60°) R: iletim 60°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0.","Doğru: iletim 60°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0, her yarım periyotta tekrarlıyor.","Bu tam dalga diyotlu R: v<sub>o</sub> = |v<sub>s</sub>|, akım da aynı şekilde; 0 ve π'de sadece bir an sıfıra değiyor, her yarım periyotta tekrarlıyor."]},
+     {q:"Kontrollü orta uçlu, R-L (ωL/R = 5), α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",a:60,X:5,br:1},{sw:"T",load:"RL",a:60,X:5},{sw:"T",load:"R",a:60,br:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: akım hiç kesilmiyor, v<sub>o</sub> her an v<sub>s</sub>'yi izliyor, her yarım periyotta tekrarlıyor.","Bu yarım dalga tristörlü (α = 60°) R-L (ωL/R = 5): iletim 60°'de başlıyor, akım 268°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Bu tam dalga tristörlü (α = 60°) R: iletim 60°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0, her yarım periyotta tekrarlıyor."]}
     ],
     exam:{t:`Notun örneği (s.41): V<sub>m</sub>/Z = 23 A, R = 10 Ω, ωL = 10 Ω, E = 100 V, α = 90°, orta uçlu T<sub>1</sub>–T<sub>2</sub>. A, β, akım sürekli mi, V<sub>o,ort</sub>?`,
       s:`Z = 14.14 Ω, φ = 45°, ωτ = 1 rad, E/R = 10 A. i(θ) = 23 sin(θ − 45°) − 10 + A·e<sup>−(θ−90°)</sup>. i(90°) = 0 ⇒ 16.26 − 10 + A = 0 ⇒ A = <b>−6.26 A</b>. i(180°) &gt; 0, i(200°) &lt; 0 ⇒ β ≈ <b>196.5°</b> &lt; π + α = 270° ⇒ <b>süreksiz</b>. V<sub>m</sub> = 325.3 V ile V<sub>o,ort</sub> = (1/π)[V<sub>m</sub>(cos90° − cosβ) + E(270° − β)] ≈ <b>140 V</b>. Kontrol: I<sub>o,ort</sub> ≈ 4.0 A, E + R·I<sub>o</sub> = 140 V ✓.`}},
@@ -559,7 +599,11 @@ const NEWCH = [
      {q:"Köprüde bir diyodun PIV'i?", o:["V<sub>m</sub>","2V<sub>m</sub>","V<sub>m</sub>/2"], a:0,
       w:["Doğru: kesimdeki çift, kaynağın tepe gerilimini paylaşmadan tek tek görür.","2V<sub>m</sub> orta uçluda.","Her diyot kaynağın tamamına dayanır."]},
      {q:"Büyük L'li diyot köprüde kaynak akımı nasıl görünür?", o:["±I<sub>d</sub> kare dalga","Sinüs","Sabit I<sub>d</sub>"], a:0,
-      w:["Doğru (s.45): yük akımı düz, köprü onun işaretini her yarım periyotta çeviriyor.","Sinüs R yükte olur.","Kaynak AC, akımı da yön değiştirir."]}
+      w:["Doğru (s.45): yük akımı düz, köprü onun işaretini her yarım periyotta çeviriyor.","Sinüs R yükte olur.","Kaynak AC, akımı da yön değiştirir."]},
+     {q:"Diyot köprü, R-L (ωL/R = 1). v<sub>o</sub> hangisi?", img:[{sw:"D",load:"RL",X:1},{sw:"D",load:"RL",X:1,br:1},{sw:"T",load:"RL",a:60,X:1,br:1}], show:"vo", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga diyotlu R-L (ωL/R = 1): iletim 0°'de başlıyor, akım 226°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0.","Doğru: akım hiç kesilmiyor, v<sub>o</sub> her an v<sub>s</sub>'yi izliyor, her yarım periyotta tekrarlıyor.","Bu tam dalga tristörlü (α = 60°) R-L (ωL/R = 1): iletim 60°'de başlıyor, akım 224°'de sıfır oluyor, π'den sonra v<sub>o</sub> negatif, kesimde v<sub>o</sub> = 0, her yarım periyotta tekrarlıyor."]},
+     {q:"Diyot köprü, R-L, ωL/R = 5. i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RL",X:0.2,br:1},{sw:"D",load:"RL",X:5,br:1},{sw:"D",load:"R"}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu tam dalga diyotlu R-L (ωL/R = 0.2): akım hiç sıfıra inmiyor (sürekli), çok dalgalı, her yarım periyotta tekrarlıyor.","Doğru: akım hiç sıfıra inmiyor (sürekli), neredeyse düz, her yarım periyotta tekrarlıyor.","Bu yarım dalga diyotlu R: iletim 0°'de başlıyor, akım 180°'de sıfır oluyor."]}
     ],
     exam:{t:`Kendin çöz: 220 V, 50 Hz diyot köprü, R = 10 Ω. V<sub>o,ort</sub>, V<sub>o,etk</sub>, I<sub>o,ort</sub> ve diyot ortalama akımı?`,
       s:`V<sub>o,ort</sub> = 2·311.1/π = <b>198.1 V</b>, V<sub>o,etk</sub> = <b>220 V</b>, I<sub>o,ort</sub> = <b>19.8 A</b>, I<sub>D,ort</sub> = <b>9.9 A</b> (her çift yarım periyot iletir).`}},
@@ -574,7 +618,11 @@ const NEWCH = [
      {q:"E ≥ V<sub>m</sub> ise ne olur?", o:["Diyotlar hiç iletmez","Akım sürekli olur","v<sub>o</sub> = 0"], a:0,
       w:["Doğru (s.46): kaynak tepe değeri bile eşiği aşamıyor.","Akım hiç başlamaz.","Yükte E görünür, 0 değil."]},
      {q:"Doğru mu, yanlış mı? “Seri L harmonik akımlarını zorlaştırır, paralel C harmonikleri kendi üzerinden döndürür.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru (s.48): nωL büyür, 1/(nωC) küçülür.","Aslında doğru: s.48'deki LC filtrenin mantığı bu."]}
+      w:["Doğru (s.48): nωL büyür, 1/(nωC) küçülür.","Aslında doğru: s.48'deki LC filtrenin mantığı bu."]},
+     {q:"Diyot köprü, R-E (E = 0.4V<sub>m</sub>). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"R",br:1},{sw:"D",load:"RE",e:0.4},{sw:"D",load:"RE",e:0.4,br:1}], show:"i", o:["A","B","C"], a:2,
+      w:["Bu tam dalga diyotlu R: v<sub>o</sub> = |v<sub>s</sub>|, akım da aynı şekilde; 0 ve π'de sadece bir an sıfıra değiyor, her yarım periyotta tekrarlıyor.","Bu yarım dalga diyotlu R-E (E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 157°'de sıfır oluyor.","Doğru: iletim 24°'de başlıyor, akım 157°'de sıfır oluyor, her yarım periyotta tekrarlıyor."]},
+     {q:"Diyot köprü, R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>). i<sub>o</sub> hangisi?", img:[{sw:"D",load:"RLE",X:1,e:0.4,br:1},{sw:"D",load:"RE",e:0.4,br:1},{sw:"D",load:"RL",X:1,br:1}], show:"i", o:["A","B","C"], a:0,
+      w:["Doğru: akım hiç sıfıra inmiyor (sürekli), çok dalgalı, her yarım periyotta tekrarlıyor.","Bu tam dalga diyotlu R-E (E = 0.4V<sub>m</sub>): iletim 24°'de başlıyor, akım 157°'de sıfır oluyor, her yarım periyotta tekrarlıyor.","Bu tam dalga diyotlu R-L (ωL/R = 1): akım hiç sıfıra inmiyor (sürekli), dalgalı, her yarım periyotta tekrarlıyor."]}
     ],
     exam:{t:`Kendin çöz: 220 V diyot köprü, R = 10 Ω, E = 100 V (L yok). θ<sub>1</sub>, θ<sub>2</sub>, I<sub>o,ort</sub> ve V<sub>o,ort</sub>?`,
       s:`θ<sub>1</sub> = asin(100/311.1) = <b>18.7°</b>, θ<sub>2</sub> = <b>161.3°</b>. I<sub>o,ort</sub> = (1/πR)[V<sub>m</sub>(cosθ<sub>1</sub> − cosθ<sub>2</sub>) − E(θ<sub>2</sub> − θ<sub>1</sub>)] ≈ <b>10.84 A</b>. V<sub>o,ort</sub> = E + R·I<sub>o</sub> ≈ <b>208.4 V</b>.`}},
@@ -590,7 +638,11 @@ const NEWCH = [
      {q:"Sürekli akımda α = 120° ise V<sub>o,ort</sub>?", o:["Negatif","0","Pozitif"], a:0,
       w:["Doğru: cos120° = −0.5. Evirici çalışma; sürmesi için DC tarafta kaynak (E) gerekir.","0 α = 90°'de.","cosα &lt; 0."]},
      {q:"Süreksiz akımda V<sub>o,ort</sub>?", o:["(V<sub>m</sub>/π)(cosα − cosβ)","(2V<sub>m</sub>/π)cosα","V<sub>m</sub>(1 + cosα)/π"], a:0,
-      w:["Doğru (s.64): iletim α'dan β'ya, periyot π.","Bu sürekli akım.","Bu R yük."]}
+      w:["Doğru (s.64): iletim α'dan β'ya, periyot π.","Bu sürekli akım.","Bu R yük."]},
+     {q:"Tam kontrollü köprü, R yük, α = 90°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"R",a:90},{sw:"T",load:"R",a:90,br:1},{sw:"T",load:"R",a:45,br:1}], show:"vo", o:["A","B","C"], a:1,
+      w:["Bu yarım dalga tristörlü (α = 90°) R: iletim 90°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0.","Doğru: iletim 90°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0, her yarım periyotta tekrarlıyor.","Bu tam dalga tristörlü (α = 45°) R: iletim 45°'de başlıyor, akım 180°'de sıfır oluyor, kesimde v<sub>o</sub> = 0, her yarım periyotta tekrarlıyor."]},
+     {q:"Tam kontrollü köprü, R-L, α = 45°, ωL/R = 5. i<sub>o</sub> hangisi?", img:[{sw:"T",load:"RL",a:45,X:0.5,br:1},{sw:"T",load:"RL",a:45,X:5,br:1},{sw:"T",load:"RL",a:45,X:5}], show:"i", o:["A","B","C"], a:1,
+      w:["Bu tam dalga tristörlü (α = 45°) R-L (ωL/R = 0.5): iletim 45°'de başlıyor, akım 207°'de sıfır oluyor, her yarım periyotta tekrarlıyor.","Doğru: akım hiç sıfıra inmiyor (sürekli), neredeyse düz, her yarım periyotta tekrarlıyor.","Bu yarım dalga tristörlü (α = 45°) R-L (ωL/R = 5): iletim 45°'de başlıyor, akım 274°'de sıfır oluyor."]}
     ],
     exam:{t:`Özgür Üstün 2020 Vize-1 S2: 220 V, 50 Hz, tam kontrollü köprü, R = 10 Ω. Ortalama çıkış, mümkün en büyük ortalamanın %50'si olacak. α, RF, I<sub>o,ort</sub>, I<sub>o,etk</sub> ve CF?`,
       s:`En büyük ortalama α = 0'da: 2V<sub>m</sub>/π = 198.1 V. (1 + cosα)/2 = 0.5 ⇒ α = <b>90°</b>. V<sub>o,ort</sub> = <b>99.0 V</b>. V<sub>o,etk</sub> = V<sub>m</sub>√[(π − α)/(2π) + sin2α/(4π)] = V<sub>m</sub>/2 = <b>155.6 V</b>. FF = 1.571, RF = √(FF² − 1) = <b>1.21</b>. I<sub>o,ort</sub> = <b>9.9 A</b>, I<sub>o,etk</sub> = <b>15.6 A</b>. CF = tepe/etkin = 31.1/15.6 = <b>2.0</b>.`}},
@@ -605,7 +657,11 @@ const NEWCH = [
      {q:"Kontrollü köprü, R-L-E, süreksiz akım. β ile π + α arasında v<sub>o</sub>?", o:["E","0","−v<sub>s</sub>"], a:0,
       w:["Doğru (s.67).","Serbest geçiş diyodu yok.","Tristörler kesimde, kaynak bağlı değil."]},
      {q:"Doğru mu, yanlış mı? “Sürekli akımda V<sub>o,ort</sub> = (2V<sub>m</sub>/π)cosα ve I<sub>o</sub> = (V<sub>o</sub> − E)/R.”", o:["Doğru","Yanlış"], a:0,
-      w:["Doğru: L'nin ortalama gerilimi sıfır.","Aslında doğru: ortalamada L düşer, kalan R·I<sub>o</sub> + E."]}
+      w:["Doğru: L'nin ortalama gerilimi sıfır.","Aslında doğru: ortalamada L düşer, kalan R·I<sub>o</sub> + E."]},
+     {q:"Kontrollü köprü, R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>), α = 60°. v<sub>o</sub> hangisi?", img:[{sw:"T",load:"RLE",a:60,X:1,e:0.4,br:1},{sw:"T",load:"RE",a:60,e:0.4,br:1},{sw:"D",load:"RLE",X:1,e:0.4,br:1}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: iletim 60°'de başlıyor, akım 193°'de sıfır oluyor, v<sub>o</sub> E'nin altına iniyor, kesimde v<sub>o</sub> = E, her yarım periyotta tekrarlıyor.","Bu tam dalga tristörlü (α = 60°) R-E (E = 0.4V<sub>m</sub>): iletim 60°'de başlıyor, akım 157°'de sıfır oluyor, kesimde v<sub>o</sub> = E, her yarım periyotta tekrarlıyor.","Bu tam dalga diyotlu R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>): akım hiç kesilmiyor, v<sub>o</sub> her an v<sub>s</sub>'yi izliyor, her yarım periyotta tekrarlıyor."]},
+     {q:"Aynı devre (kontrollü köprü, R-L-E, α = 60°). i<sub>o</sub> hangisi?", img:[{sw:"T",load:"RE",a:60,e:0.4,br:1},{sw:"D",load:"RLE",X:1,e:0.4,br:1},{sw:"T",load:"RLE",a:60,X:1,e:0.4,br:1}], show:"i", o:["A","B","C"], a:2,
+      w:["Bu tam dalga tristörlü (α = 60°) R-E (E = 0.4V<sub>m</sub>): iletim 60°'de başlıyor, akım 157°'de sıfır oluyor, her yarım periyotta tekrarlıyor.","Bu tam dalga diyotlu R-L-E (ωL/R = 1, E = 0.4V<sub>m</sub>): akım hiç sıfıra inmiyor (sürekli), çok dalgalı, her yarım periyotta tekrarlıyor.","Doğru: iletim 60°'de başlıyor, akım 193°'de sıfır oluyor, her yarım periyotta tekrarlıyor."]}
     ],
     exam:{t:`Notun örneği (s.52, s.54): 150 V, 50 Hz, tam kontrollü köprü, R = 30 Ω, E = 75 V, α = 45°. θ<sub>1</sub>, iletim aralığı, I<sub>o,ort</sub> ve V<sub>o,ort</sub>?`,
       s:`V<sub>m</sub> = 212.1 V. θ<sub>1</sub> = asin(75/212.1) = <b>20.7°</b> &lt; α ⇒ iletim 45°'de başlar, θ<sub>2</sub> = <b>159.3°</b>'de biter. i(45°) = (150 − 75)/30 = 2.5 A. I<sub>o,ort</sub> = (1/π)∫<sub>45°</sub><sup>159.3°</sup>(V<sub>m</sub>sinθ − 75)/30 dθ ≈ <b>2.11 A</b>. V<sub>o,ort</sub> = E + R·I<sub>o</sub> ≈ <b>138.3 V</b>.`}},

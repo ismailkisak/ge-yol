@@ -1502,9 +1502,9 @@ function settings(){
 const TKT = [ /* konu: [kod, ad, deste] ; deste: now = şu ana kadar, ileri = henüz çalışılmadı */
   ["rms","RMS ve tepe","now"], ["int","İntegral hileleri","now"], ["dr","Diyot + R","now"], ["drl","Diyot + RL","now"],
   ["dm","Serbest geçiş diyodu","now"], ["re","R-E yük","now"], ["rle","R-L-E yük","now"], ["scr","Tristör ve anahtarlar","now"],
-  ["ou","Orta uçlu","ileri"], ["kp","Köprü","ileri"], ["pf","FF, RF, THD","ileri"], ["3f","Üç faz","ileri"], ["aa","AA kıyıcı","ileri"]
+  ["ou","Orta uçlu / tam dalga","now"], ["kp","Köprü","now"], ["pf","FF, RF, THD, PF","now"], ["3f","Üç faz","now"], ["aa","AA kıyıcı","now"]
 ];
-const TKD = {now:"Şu ana kadar (Bölüm 1–4)", ileri:"İleri konular (henüz çalışılmadı)"};
+const TKD = {now:"Tüm konular (Bölüm 1–9)"};
 
 /* küçük dalga şekli: f(θ) [Vm = 1], 0..2π; kesikli gri v_s, kalın v_o */
 const TW = (f, E) => {
@@ -1839,12 +1839,84 @@ Q("aa", "AA kıyıcı, R-L yükte α &lt; φ olursa?", [
 K("aa", "AA kıyıcı R yükte güç faktörü?",
   "<b>PF = V<sub>o,etk</sub>/V<sub>s</sub></b>. Tristör etkin akımı I/√2.<br><b>Neden:</b> P = V<sub>o,etk</sub>²/R, S = V<sub>s</sub>·V<sub>o,etk</sub>/R; oranı V<sub>o,etk</sub>/V<sub>s</sub>.");
 
+/* ===== 12.12 ek kartlar: Bölüm 5–9 (konular bitti) ===== */
+K("ou", "Orta uçlu trafo: V<sub>2m</sub> nedir, PIV kaç?",
+  "V<sub>2m</sub> = V<sub>1m</sub>·N<sub>2</sub>/(2N<sub>1</sub>) (sekonderin yarısının tepesi). <b>PIV = 2V<sub>2m</sub></b>.<br><b>Neden:</b> Kesimdeki diyot, bir uçtan iletimdeki yarı sargının +V<sub>2m</sub>'sini, diğer uçtan kendi yarısının −V<sub>2m</sub>'sini görür.");
+Q("ou", "Orta uçlu tam dalga, L çok büyük, I<sub>o</sub> = 24 A düz. Bir diyotun ortalama akımı?", [
+  ["12 A", "Doğru: her diyot periyodun yarısında 24 A taşır ⇒ I<sub>o</sub>/2."],
+  ["24 A", "Bu diyotun iletimdeyken taşıdığı akım; ortalama değil. Öbür yarıda akım diğer diyotta."],
+  ["17 A", "Bu diyotun etkin akımı: I<sub>o</sub>/√2."],
+  ["8 A", "I<sub>o</sub>/3 üç fazlı yarım dalgada."]], 1);
+K("ou", "Kontrollü tam dalga, büyük L: D<sub>m</sub> varken ve yokken V<sub>o</sub>?",
+  "D<sub>m</sub> yok: <b>V<sub>o</sub> = 2V<sub>m</sub>cosα/π</b> (π'den sonra v<sub>o</sub> negatife iner).<br>D<sub>m</sub> var: <b>V<sub>o</sub> = V<sub>m</sub>(1 + cosα)/π</b> (π'den α'ya v<sub>o</sub> = 0).<br><b>Neden:</b> D<sub>m</sub> negatif parçayı keser; integral α'dan π'ye.");
+Q("kp", "220 V tam kontrollü köprü, büyük L, α = 90°, D<sub>m</sub> YOK. V<sub>o</sub>?", [
+  ["0", "Doğru: 2V<sub>m</sub>cos90°/π = 0; pozitif ve negatif alanlar eşit."],
+  ["99 V", "Bu D<sub>m</sub>'li durum: V<sub>m</sub>(1 + cosα)/π."],
+  ["198 V", "Bu α = 0, diyot köprü."],
+  ["−99 V", "Negatif ortalama α &gt; 90°'de olur; 90°'de tam sıfır."]]);
+K("kp", "Kontrollü köprü, büyük L: kaynak akımı, I<sub>s1</sub>, PF?",
+  "Kaynak akımı <b>±I<sub>d</sub> kare dalga</b>, α kadar kaymış. I<sub>s,etk</sub> = I<sub>d</sub>, <b>I<sub>s1</sub> = 0.9I<sub>d</sub></b>, THD = %48.3, <b>PF = 0.9cosα</b>.<br><b>Neden:</b> Köprü düz akımı her yarım periyotta yön değiştirerek şebekeden çeker.");
+K("kp", "Köprü mü orta uçlu mu: PIV ve iletimdeki diyot sayısı?",
+  "Köprü: <b>PIV = V<sub>m</sub></b>, her an <b>2 diyot</b> seri (2 gerilim düşümü), trafo gerekmez.<br>Orta uçlu: <b>PIV = 2V<sub>m</sub></b>, her an 1 diyot, orta uçlu trafo şart.<br><b>Neden:</b> Köprüde kesimdeki diyot yalnız kaynağı görür; orta uçluda iki yarı sargıyı.");
+Q("kp", "220 V köprü + D<sub>m</sub>, R = 10 Ω, büyük L, α = 90°. V<sub>o</sub>?", [
+  ["99 V", "Doğru: 311·(1 + 0)/π = 99.0 V."],
+  ["0", "Bu D<sub>m</sub>'siz durum."],
+  ["148.6 V", "Bu α = 60°'de D<sub>m</sub>'li değer."],
+  ["49.5 V", "Yarım dalga formülünü (π yerine 2π) kullandın."]]);
+Q("pf", "Tam kontrollü köprü, büyük L, α = 60°. Giriş PF?", [
+  ["0.45", "Doğru: 0.9·cos60°."],
+  ["0.5", "Bu yalnız cosα; bozulma faktörü 0.9'u unuttun."],
+  ["0.9", "Bu α = 0 (diyot köprü)."],
+  ["0.78", "0.9·cos30°; α'yı yanlış aldın."]], 1);
+K("pf", "THD nasıl tanımlanır?",
+  "<b>THD = √(I<sub>etk</sub>² − I<sub>1</sub>²) / I<sub>1</sub></b>: harmoniklerin etkin değeri ÷ temelin etkin değeri.<br><b>Neden:</b> Harmonikler güç taşımaz, sadece kabloyu ısıtır; THD bu “boşa dolaşan” kısmın temele oranı.");
+K("pf", "Gerilim saf sinüs, akım harmonikli: aktif gücü kim taşır?",
+  "<b>Yalnız temel bileşen: P = V<sub>1</sub>I<sub>1</sub>cosφ<sub>1</sub></b>. DC ve harmonikler sadece I<sub>etk</sub>'yi, yani S'yi büyütür.<br><b>Neden:</b> Farklı frekanslı v ve i çarpımının ortalaması sıfır. (s.49: P = 650 W, S = 991 VA, PF = 0.66.)");
+Q("pf", "Tam dalga doğrultulmuş sinüste hangi bileşenler var?", [
+  ["DC + çift harmonikler (2, 4, 6…)", "Doğru: periyot π, frekanslar 2f'nin katları."],
+  ["Yalnız tek harmonikler", "Bu kare dalga / kaynak akımı."],
+  ["DC + bütün harmonikler", "Simetri tekleri sıfırlar."],
+  ["Yalnız temel", "Doğrultulmuş dalgada 50 Hz yok."]]);
+K("3f", "Üç fazlı kontrollü yarım dalga: V<sub>o</sub>?",
+  "Büyük L (sürekli): <b>V<sub>o</sub> = 0.827V<sub>m</sub>cosα</b>.<br>R yük, α ≤ 30°: aynı formül. R yük, α &gt; 30°: akım kesilir, <b>V<sub>o</sub> = (3V<sub>m</sub>/2π)[1 + cos(α + 30°)]</b>, α = 150°'de 0.<br><b>Neden:</b> α &gt; 30°'de faz gerilimi bir sonraki tetikten önce sıfıra iner.");
+Q("3f", "Üç fazlı yarım dalga, büyük L, I<sub>o</sub> düz. Bir diyotun ortalama akımı?", [
+  ["I<sub>o</sub>/3", "Doğru: her diyot 120° iletir."],
+  ["I<sub>o</sub>/2", "Bu tek fazlı tam dalga."],
+  ["I<sub>o</sub>/√3", "Bu diyotun (ve faz akımının) etkin değeri."],
+  ["I<sub>o</sub>", "Bu iletimdeyken taşıdığı akım."]]);
+K("3f", "Üç fazlı yarım dalga, büyük L: faz (kaynak) akımı?",
+  "120° boyunca I<sub>o</sub>, 240° sıfır. <b>I<sub>s,etk</sub> = I<sub>o</sub>/√3</b>, ortalaması I<sub>o</sub>/3 (DC bileşen var, trafoyu doyurur).<br><b>Neden:</b> Her faz yalnız kendi diyodu iletirken akım verir.");
+Q("3f", "Üç fazlı köprüde bir diyot kaç derece iletir, her an kaç diyot iletimde?", [
+  ["120°, 2 diyot", "Doğru: biri üst gruptan (en yüksek faz), biri alttan (en düşük faz)."],
+  ["60°, 1 diyot", "60° her darbenin süresi; diyot iki darbe boyunca iletir."],
+  ["180°, 3 diyot", "Bu tek fazlı köprü fikri."],
+  ["120°, 3 diyot", "Üst ve alt gruptan birer tane."]]);
+K("3f", "Kontrollü köprüde α &gt; 90°: evirici çalışma?",
+  "V<sub>o</sub> = 1.35V<sub>H</sub>cosα &lt; 0, akım yönü aynı ⇒ <b>güç DC taraftan AC şebekeye</b> akar (Hart 4.45: süperiletken L'den 1.5 MW geri besleme).<br><b>Neden:</b> Tristör akımı ters çeviremez; gerilimin işareti dönünce güç yön değiştirir. DC tarafta enerji kaynağı (L ya da E) gerekir.");
+Q("aa", "AA kıyıcı, saf L yük, α = 100°. Akım ne zaman söner?", [
+  ["2π − α = 260°", "Doğru: saf L'de akım α'ya göre simetrik; π'nin öbür yanında aynı uzaklıkta söner."],
+  ["π = 180°", "Bu R yük."],
+  ["π + α = 280°", "β &lt; π + α olmalı; burada 260°."],
+  ["α + 90° = 190°", "Böyle bir kural yok."]]);
+K("aa", "AA kıyıcı R-L: akım ifadesi ve I<sub>0</sub>?",
+  "α &lt; ωt &lt; β: <b>i = (V<sub>m</sub>/Z)sin(ωt − φ) + I<sub>0</sub>e<sup>−t/τ</sup></b>, I<sub>0</sub> = <b>−</b>(V<sub>m</sub>/Z)sin(α − φ)/e<sup>−α/ωτ</sup>. β iterasyonla, kontrol için β &lt; π + α.<br><b>Neden:</b> i(α) = 0 şartı. Akım gerilimden geri kalır: sin(ωt <b>−</b> φ), artı değil.", 1);
+Q("aa", "AA kıyıcı, R yük. Yük gücünü yarıya düşürmek için α?", [
+  ["90°", "Doğru: 1 − α/π + sin2α/(2π) = 1/2 ⇒ α = 90°."],
+  ["60°", "60°'de güç oranı ≈ %80."],
+  ["45°", "45°'de güç oranı ≈ %91."],
+  ["120°", "120°'de güç oranı ≈ %20."]]);
+K("aa", "AA kıyıcı R yük: yük akımının harmonikleri?",
+  "Yarım dalga simetrisi ⇒ <b>yalnız tek harmonikler</b>. En büyüğü <b>3.</b> harmonik: α = 90°'de I<sub>3</sub>/I<sub>m</sub> = 1/π ≈ 0.32. Temel 0°'de 1'den 180°'de 0'a iner (90°'de ≈ 0.6). Hepsi 0° ve 180°'de sıfır.");
+K("aa", "Üç fazlı AA kıyıcı (nötrsüz yıldız R): çalışma aralıkları?",
+  "0–60°: 3 ve 2 faz sırayla; 60–90°: hep 2 faz; 90–150°: 2 faz ve 0 faz; <b>150°'de çıkış sıfır</b>.<br>3 faz iletimde v<sub>AN</sub> = v<sub>A</sub>; 2 faz (A–B) iletimde <b>v<sub>AN</sub> = v<sub>AB</sub>/2</b>.");
+
 /* kimlik: konu + sıra (konu içinde) */
 { const n = {}; TKC.forEach(c => { n[c.k] = (n[c.k] || 0) + 1; c.id = c.k + n[c.k]; c.d = TKT.find(t => t[0] === c.k)[2]; }); }
 
 /* ---- durum ---- */
 const TKKEY = "ge_yol_tekrar_v1", TKMAX = 5, TKGOAL = 40;
 let T = (LS && JSON.parse(LS.getItem(TKKEY) || "null")) || {box:{}, miss:{}, day:{}, deck:"now", topic:"", hard:0};
+if (!TKD[T.deck]) { T.deck = "now"; T.topic = ""; }
 const tkSave = () => { if (LS) LS.setItem(TKKEY, JSON.stringify(T)); };
 const tkTopic = k => TKT.find(t => t[0] === k);
 const tkHard = c => (T.miss[c.id] || 0) > 0 && (T.box[c.id] || 0) < 3;
@@ -1868,7 +1940,7 @@ function tkHome(){
      <div class="bar"><i style="width:${Math.min(100, 100*td.n/TKGOAL)}%"></i></div>
      <div class="mut" style="font-size:14px;margin-top:6px">Kutular: yeni ${boxes[0]} · 1: ${boxes[1]} · 2: ${boxes[2]} · 3: ${boxes[3]} · 4: ${boxes[4]} · ustalaştın: ${boxes[5]}. “Bildim” kartı bir kutu ileri, “Bilemedim” 1. kutuya geri atar; bilemediklerin aynı turda tekrar gelir.</div>
    </div>
-   <div class="row tkdeck">${Object.keys(TKD).map(d => chip(T.deck === d, TKD[d], `T.deck='${d}';T.topic='';T.hard=0;tkSave();render()`)).join("")}</div>
+   <div class="row tkdeck"${Object.keys(TKD).length < 2 ? ' style="display:none"' : ""}>${Object.keys(TKD).map(d => chip(T.deck === d, TKD[d], `T.deck='${d}';T.topic='';T.hard=0;tkSave();render()`)).join("")}</div>
    ${T.deck === "ileri" ? `<div class="mist" style="font-size:14px">Bu destedeki konuları (orta uçlu, köprü, üç faz, AA kıyıcı) henüz birlikte çalışmadık. Önce yoldaki adımlarını bitir, sonra buraya dön.</div>` : ""}
    <h3>Konu</h3>
    <div class="row">${chip(!T.topic, `Hepsi <span class="mut">${cnt(deck)}</span>`, `T.topic='';tkSave();render()`)}${topics}

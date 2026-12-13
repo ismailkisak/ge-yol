@@ -250,6 +250,11 @@ const RULE = ["<b>Kaynağı çiz:</b> v<sub>s</sub> = V<sub>m</sub>sin ωt, ince
   "<b>İletimde:</b> v<sub>o</sub> = v<sub>s</sub>. Akım yükün denkleminden çıkar.",
   "<b>Kesime giriş:</b> akım sıfıra inince. R yükte π'de, RL yükte β'da. Serbest geçiş diyodu varsa v<sub>s</sub> &lt; 0 olunca akımı D<sub>m</sub> devralır ve v<sub>o</sub> = 0 olur.",
   "<b>Kesimde:</b> akım yok, v<sub>o</sub> = E (E yoksa 0)."];
+const P3RULE = ["<b>Kaynakları çiz:</b> yarım dalgada üç faz gerilimi (120° arayla), köprüde altı hat geriliminin pozitif tümsekleri (60° arayla), ince kesik çizgi.",
+  "<b>Doğal iletim anlarını işaretle:</b> iki eğrinin kesiştiği yerler. Yarım dalgada fazın sıfırından 30° sonra; diyotlu devre tam burada iletir. α buradan ölçülür.",
+  "<b>Tetik anı:</b> her kesişimden α sonra. Önceki kaynak hâlâ iletiyorsa v<sub>o</sub> onu izlemeye devam eder; tetikle yeni kaynağa atlar.",
+  "<b>R yük:</b> v<sub>o</sub> sıfıra inerse akım da biter, sonraki tetikte yeniden başlar. Kesiklilik sınırı: yarım dalgada α = 30°, köprüde α = 60°.",
+  "<b>Büyük L:</b> akım düz, v<sub>o</sub> sıfırın altına da iner (kırmızı alan). V<sub>o</sub> = V<sub>o0</sub>·cos α; α = 90°'de 0."];
 const BRULE = "<b>Tam dalga (köprü / orta uçlu):</b> ikinci çift (T<sub>3</sub>-T<sub>4</sub> ya da T<sub>2</sub>) π + α'da tetiklenir. Akım hâlâ sürüyorsa (sürekli akım) yükü o devralır ve v<sub>o</sub> = |v<sub>s</sub>| tümseğine atlar. Ortalamada periyot π.";
 const DRAW1 = { id:"1.6", title:"Grafiği sen çiz: yarım dalga R ve RL", min:15, draw:{sw:"D", load:"R", a:0, X:1, e:0.3},
   why:"Bölüm 3'ten itibaren her soru “v<sub>o</sub> ve i<sub>o</sub>'yu çiz” diye başlıyor. Burada sürgüyle oynayıp çizim kuralını ezberden değil, görerek öğreniyorsun.",
@@ -845,6 +850,26 @@ const HCH = [
     ],
     exam:{t:`Hocanın örneği (H22): 480 V (hat, etkin), 60 Hz, R = 10 Ω, L = 50 mH. Ortalama yük akımı 50 A olması için α kaç?`,
       s:`V<sub>o</sub> = 50·10 = 500 V. V<sub>Hm</sub> = 480√2 = 678.8 V. cos α = 500/(3·678.8/π) = 0.771 ⇒ α ≈ <b>39.5°</b>.`}}
+,
+  { id:"9.4", title:"Grafiği sen çiz: üç fazlı doğrultucular", min:15, draw:{p3:"hw", sw:"T", load:"R", a:60, X:5, e:0},
+    why:"Üç fazlı sorularda puanın yarısı “dalga şeklini çiz” şıkkında. Önce kaynakları, sonra kesişimleri, sonra α'yı koyunca çizim kendiliğinden çıkıyor.",
+    note:`Sürgüyle dene: yarım dalgada R yükte α'yı 30°'nin üstüne çıkar, v<sub>o</sub> sıfıra değmeye başlar. Sonra yükü R-L yapıp ωL/R'yi büyüt: v<sub>o</sub> negatife iner, akım düzleşir. Aynısını köprüde yap: R yükte sınır 60°.`,
+    quiz:[
+     {q:"Üç fazlı yarım dalga, diyot, R yük. v<sub>o</sub> hangisi?", img:[{p3:"hw",sw:"D",load:"R"},{p3:"br",sw:"D",load:"R"},{p3:"hw",sw:"T",load:"R",a:60}], show:"vo", o:["A","B","C"], a:0,
+      w:["Doğru: üç faz geriliminin tepe zarfı, periyotta 3 tümsek, hiç sıfıra inmiyor (en düşük 0.5V<sub>m</sub>).","Bu köprü: hat gerilimlerinin zarfı, 6 tümsek.","Bu tristörlü, α = 60°: tümsekler kesişimden 60° sonra başlıyor ve sıfıra iniyor."]},
+     {q:"Üç fazlı yarım dalga, tristör, R yük, α = 60°. v<sub>o</sub> hangisi?", img:[{p3:"hw",sw:"T",load:"RL",a:60,X:10},{p3:"hw",sw:"T",load:"R",a:60},{p3:"hw",sw:"T",load:"R",a:15}], show:"vo", o:["A","B","C"], a:1,
+      w:["Bu büyük L: v<sub>o</sub> sıfırın altına iniyor (kırmızı alan).","Doğru: α &gt; 30° olduğu için faz sıfıra inince akım bitiyor; bir sonraki tetiğe kadar v<sub>o</sub> = 0.","Bu α = 15°: akım sürekli, v<sub>o</sub> hiç sıfıra değmiyor."]},
+     {q:"Üç fazlı yarım dalga, tristör, çok büyük L, α = 60°. v<sub>o</sub> hangisi?", img:[{p3:"hw",sw:"T",load:"R",a:60},{p3:"hw",sw:"T",load:"RL",a:90,X:10},{p3:"hw",sw:"T",load:"RL",a:60,X:10}], show:"vo", o:["A","B","C"], a:2,
+      w:["Bu R yük: negatife inmiyor, sıfırda bekliyor.","Bu α = 90°: pozitif ve negatif alan eşit, V<sub>o</sub> = 0.","Doğru: her faz 120° boyunca izleniyor, sonunda sıfırın altına iniyor; V<sub>o</sub> = 0.827V<sub>m</sub>cos60°."]},
+     {q:"Üç fazlı köprü, diyot, R yük. v<sub>o</sub> hangisi?", img:[{p3:"hw",sw:"D",load:"R"},{p3:"br",sw:"T",load:"R",a:30},{p3:"br",sw:"D",load:"R"}], show:"vo", o:["A","B","C"], a:2,
+      w:["Bu yarım dalga: 3 tümsek, dalgalanma büyük.","Bu tristörlü, α = 30°: tümsekler kesişimden 30° sonra başlıyor, atlamalı.","Doğru: hat gerilimlerinin zarfı, 6 tümsek, en düşük 0.866V<sub>Hm</sub>."]},
+     {q:"Üç fazlı köprü, tristör, R yük, α = 90°. i<sub>o</sub> hangisi?", img:[{p3:"br",sw:"T",load:"R",a:90},{p3:"br",sw:"T",load:"RL",a:90,X:10},{p3:"br",sw:"T",load:"R",a:30}], show:"i", o:["A","B","C"], a:0,
+      w:["Doğru: α &gt; 60° olduğu için her tümsekten sonra akım sıfıra iniyor (kesikli).","Bu büyük L: akım düz, ama α = 90°'de V<sub>o</sub> = 0 olduğundan sönmeye gider; R yükte böyle değil.","Bu α = 30°: akım sürekli, hiç sıfıra inmiyor."]},
+     {q:"Üç fazlı yarım dalgada R yükte akımın kesikli olmaya başladığı α?", o:["30°","60°","90°"], a:0,
+      w:["Doğru: tetik doğal iletimden 30° sonra olursa, faz gerilimi bir sonraki tetikten hemen önce sıfıra değer.","60° köprüdeki sınır.","90° büyük L'de V<sub>o</sub> = 0 noktası."]}
+    ],
+    exam:{t:`Kendin çöz: 400 V (hat, etkin), 50 Hz, tam kontrollü üç fazlı köprü, R = 10 Ω, α = 30°. v<sub>o</sub>'yu çiz; V<sub>o,ort</sub> ve I<sub>o,ort</sub>?`,
+      s:`α = 30° &lt; 60° olduğu için R yükte bile akım sürekli: v<sub>o</sub> her hat tümseğinin kesişimden 30° sonraki parçası, 6 parça, sıfıra inmiyor. V<sub>o</sub> = 1.35·400·cos30° ≈ <b>468 V</b>, I<sub>o</sub> = 468/10 ≈ <b>46.8 A</b>.`}}
   ],
   summary:["Üç fazlı yarım dalga: her diyot 120°, V<sub>o</sub> = 0.827V<sub>m</sub>, 3 darbe. Köprü: her an 2 diyot, V<sub>o</sub> = 1.35V<sub>H,etk</sub>, 6 darbe.",
            "Kontrollüde α, doğal iletim anından (30°) ölçülür. Sürekli akımda V<sub>o</sub> = V<sub>o0</sub>·cos α.",
@@ -1046,7 +1071,30 @@ const PG = {"1.1":[1],"1.2":[1],"1.3":[2,3],"1.4":[4,5],"1.5":[6],"1.6":[6],"2.1
 CH.forEach(c => c.steps.forEach(s => s.pg = PG[s.id] || []));
 
 /* ---------- SİMÜLATÖR (V_m = 1, R = 1; açılar derece) ---------- */
+function sim3(cfg){
+  /* p3: "hw" = 3 faz yarım dalga (kaynak = faz gerilimleri, genlik 1 = V_m faz), "br" = 3 faz köprü (kaynak = hat gerilimleri, genlik 1 = V_Hm) */
+  const n = cfg.p3 === "br" ? 6 : 3, D = Math.PI/180, step = 2*Math.PI/n;
+  const X = /L/.test(cfg.load) ? Math.max(cfg.X, 0) : 0, al = (cfg.sw === "T" ? cfg.a : 0) * D;
+  const src = (k, th) => Math.sin(th - (30*D + k*step + Math.PI/n) + Math.PI/2);   /* k. kaynak, doğal iletim 30° + k·360°/n */
+  const N = 720, d = 2*Math.PI/N, cyc = Math.min(40, 4 + Math.ceil(5*X/(2*Math.PI))), start = (cyc - 2)*N;
+  const fire = []; for (let k = 0; k < n; k++) fire.push(Math.round(((30*D + k*step + al) % (2*Math.PI)) / d) % N);
+  let p = -1, i = 0, beta = null, on = null; const out = {th:[], vs:[], vo:[], i:[], m:[], src:[]};
+  for (let k = 0; k <= cyc*N; k++){
+    const th = k*d, kk = k % N, v = q => src(q, th);
+    if (cfg.sw === "D"){ let b = 0; for (let q = 1; q < n; q++) if (v(q) > v(b)) b = q; if (v(b) > 0 && (p < 0 || v(b) > v(p))) { if (p < 0 && k >= start && on === null) on = (k - start)*d; p = b; } }
+    else { for (let q = 0; q < n; q++) if (kk === fire[q]){ const cur = p >= 0 ? v(p) : 0; if (v(q) > cur && v(q) > 0){ if (p < 0 && k >= start && on === null) on = (k - start)*d; p = q; } } }
+    if (p >= 0){ const u = v(p);
+      if (X < 1e-6){ i = Math.max(0, u); if (u <= 0){ i = 0; p = -1; if (k >= start && beta === null) beta = (k - start)*d; } }
+      else { i = u + (i - u)*Math.exp(-d/X); if (i <= 0){ i = 0; p = -1; if (k >= start && beta === null) beta = (k - start)*d; } } }
+    if (k >= start){ out.th.push((k - start)*d); out.vs.push(0); out.vo.push(p >= 0 ? v(p) : 0); out.i.push(i); out.m.push(p >= 0 ? 1 : 0);
+      const row = []; for (let q = 0; q < n; q++) row.push(v(q)); out.src.push(row); }
+  }
+  let sv = 0, si = 0; for (let k = 0; k < N; k++){ sv += out.vo[k]; si += out.i[k]; }
+  out.Vo = sv/N; out.Io = si/N; out.beta = beta; out.on = on; out.e = 0; out.hasE = false; out.cfg = cfg; out.n = n;
+  return out;
+}
 function simulate(cfg){
+  if (cfg.p3) return sim3(cfg);
   const hasL = /L/.test(cfg.load), hasE = /E/.test(cfg.load), fw = cfg.load === "RLD", br = !!cfg.br;
   const X = hasL ? Math.max(cfg.X, 0) : 0, e = hasE ? cfg.e : 0, al = (cfg.sw === "T" ? cfg.a : 0) * Math.PI / 180;
   const N = 720, d = 2*Math.PI/N, cyc = Math.min(40, 4 + Math.ceil(5*X/(2*Math.PI)));
@@ -1096,7 +1144,9 @@ function plot(cv, r, mini, show){
     if (isV){
       g.fillStyle = bad + "33"; g.beginPath(); let inn = false;
       r.th.forEach((t, k) => { const v = r.vo[k]; if (v < 0 && r.m[k] === 1){ if (!inn){ g.moveTo(x(t), y(0)); inn = true; } g.lineTo(x(t), y(v)); } else if (inn){ g.lineTo(x(t), y(0)); g.closePath(); g.fill(); g.beginPath(); inn = false; } }); if (inn){ g.lineTo(x(r.th[r.th.length-1]), y(0)); g.closePath(); g.fill(); }
-      g.strokeStyle = mut; g.setLineDash([4,3]); g.lineWidth = 1; g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(r.vs[k])) : g.moveTo(x(t), y(r.vs[k]))); g.stroke();
+      g.strokeStyle = mut; g.setLineDash([4,3]); g.lineWidth = 1;
+      if (r.src){ for (let q = 0; q < r.n; q++){ g.beginPath(); let pen = false; r.th.forEach((t, k) => { const v = r.src[k][q]; if (r.n === 6 && v < 0){ pen = false; return; } pen ? g.lineTo(x(t), y(v)) : g.moveTo(x(t), y(v)); pen = true; }); g.stroke(); } }
+      else { g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(r.vs[k])) : g.moveTo(x(t), y(r.vs[k]))); g.stroke(); }
       if (r.cfg.br){ g.beginPath(); r.th.forEach((t, k) => k ? g.lineTo(x(t), y(-r.vs[k])) : g.moveTo(x(t), y(-r.vs[k]))); g.stroke(); }
       g.setLineDash([]);
       if (r.hasE){ g.strokeStyle = bad; g.setLineDash([6,4]); g.beginPath(); g.moveTo(L, y(r.e)); g.lineTo(W - Rr, y(r.e)); g.stroke(); g.setLineDash([]); if (!mini){ g.fillStyle = bad; g.font = "11px system-ui"; g.fillText("E", W - Rr - 10, y(r.e) - 3); } }
@@ -1108,7 +1158,8 @@ function plot(cv, r, mini, show){
     g.fillStyle = mut; g.font = "11px system-ui"; const yb = H - 6;
     ["π","2π","3π","4π"].forEach((s, k) => g.fillText(s, x((k+1)*Math.PI) - 6, yb));
     const mark = (t, s, col) => { if (t == null) return; g.strokeStyle = col; g.setLineDash([3,3]); g.beginPath(); g.moveTo(x(t), T); g.lineTo(x(t), H - 18); g.stroke(); g.setLineDash([]); g.fillStyle = col; g.font = "bold 12px system-ui"; g.fillText(s, x(t) + 3, T + 12); };
-    if (r.cfg.sw === "T") mark(r.on, "α", acc);
+    if (r.cfg.p3) {}
+    else if (r.cfg.sw === "T") mark(r.on, "α", acc);
     else if (r.on > 0.01) mark(r.on, "θ₁", acc);
     mark(r.beta, "β", "#e07b24");
   }
@@ -1118,6 +1169,18 @@ function simHTML(id, d){
   SIM[id] = SIM[id] || {...d};
   const c = SIM[id];
   const opt = (v, t) => `<option value="${v}" ${c.load === v ? "selected" : ""}>${t}</option>`;
+  if (c.p3) return `<div class="card sim">
+    <div class="row" style="align-items:center">
+      <label>Devre <select onchange="SIM['${id}'].p3=this.value;simRun('${id}')"><option value="hw">Üç fazlı yarım dalga (3 darbe)</option><option value="br" ${c.p3==="br"?"selected":""}>Üç fazlı köprü (6 darbe)</option></select></label>
+      <label>Anahtar <select onchange="SIM['${id}'].sw=this.value;simRun('${id}')"><option value="D" ${c.sw==="D"?"selected":""}>Diyot</option><option value="T" ${c.sw==="T"?"selected":""}>Tristör</option></select></label>
+      <label>Yük <select onchange="SIM['${id}'].load=this.value;simRun('${id}')">${opt("R","R")}${opt("RL","R-L")}</select></label>
+    </div>
+    <label class="sl">α = <b id="va-${id}">${c.a}°</b><input type="range" min="0" max="150" step="5" value="${c.a}" oninput="SIM['${id}'].a=+this.value;simRun('${id}')"></label>
+    <label class="sl">ωL/R = <b id="vx-${id}">${c.X}</b><input type="range" min="0" max="10" step="0.5" value="${c.X}" oninput="SIM['${id}'].X=+this.value;simRun('${id}')"></label>
+    <canvas id="cv-${id}" class="simcv"></canvas>
+    <div class="mut" style="font-size:13px"><span style="color:var(--acc)">━ v<sub>o</sub></span> · <span>┅ faz (yarım dalga) ya da hat (köprü) gerilimleri</span> · <span style="color:#e07b24">━ i<sub>o</sub></span> · kırmızı taralı: v<sub>o</sub> &lt; 0</div>
+    <div id="rd-${id}" class="why" style="margin-bottom:0"></div>
+  </div>`;
   return `<div class="card sim">
     <div class="row" style="align-items:center">
       <label>Devre <select onchange="SIM['${id}'].br=+this.value;simRun('${id}')"><option value="0">Yarım dalga</option><option value="1" ${c.br?"selected":""}>Tam dalga (köprü / orta uçlu)</option></select></label>
@@ -1134,6 +1197,15 @@ function simHTML(id, d){
 }
 function simRun(id){
   const c = SIM[id], r = simulate(c), cv = document.getElementById("cv-" + id); if (!cv) return;
+  if (c.p3){
+    document.getElementById("va-" + id).textContent = c.a + "°" + (c.sw === "T" ? " (doğal iletim anından, yani faz sıfırından 30° sonra)" : " (diyotta etkisiz)");
+    document.getElementById("vx-" + id).textContent = c.X + (/L/.test(c.load) ? "" : " (yükte L yok)");
+    plot(cv, r, false);
+    const cont = r.i.every(v => v > 1e-6), u = c.p3 === "br" ? "V<sub>Hm</sub>" : "V<sub>m</sub>";
+    document.getElementById("rd-" + id).innerHTML = (cont ? "Akım hiç sıfıra inmiyor (sürekli)." : "Akım her darbede sıfıra iniyor (kesikli).") +
+      ` V<sub>o,ort</sub> = <b>${r.Vo.toFixed(3)} ${u}</b>` + (c.p3 === "br" ? " (V<sub>Hm</sub>: hat geriliminin tepesi; diyotta 3/π = 0.955)" : " (V<sub>m</sub>: faz tepesi; diyotta 0.827)") + ".";
+    return;
+  }
   document.getElementById("va-" + id).textContent = c.a + "°" + (c.sw === "T" ? "" : " (diyotta etkisiz)");
   document.getElementById("vx-" + id).textContent = c.X + (/L/.test(c.load) ? "" : " (yükte L yok)");
   document.getElementById("ve-" + id).textContent = c.e + (/E/.test(c.load) ? "" : " (yükte E yok)");
@@ -1421,7 +1493,7 @@ function stepView(id){
      </div><div>${pgHTML(s)}</div></div>
      ${open ? "" : `<button class="big" id="izl" onclick="watched('${id}')">İzledim → sorulara geç</button>`}
    </div>` : "";
-  const draw = s.draw ? `<h3>${++n}. Grafiği sen çiz</h3><div class="card"><b>Çizim kuralı</b><ol class="sum">${RULE.concat(s.draw.br ? [BRULE] : []).map(x => `<li>${x}</li>`).join("")}</ol></div>${simHTML(id, s.draw)}` : "";
+  const draw = s.draw ? `<h3>${++n}. Grafiği sen çiz</h3><div class="card"><b>Çizim kuralı</b><ol class="sum">${(s.draw.p3 ? P3RULE : RULE.concat(s.draw.br ? [BRULE] : [])).map(x => `<li>${x}</li>`).join("")}</ol></div>${simHTML(id, s.draw)}` : "";
   const quiz = `<h3>${++n}. Çöz</h3>${open ? "" : `<div class="card mut" id="czl">🔒 ${s.quiz.length} soru, videoyu izleyip “İzledim”e basınca açılır.</div>`}<div id="cz" class="${open ? "" : "hide"}"><div class="card">${s.quiz.map((q, qi) => `<div class="q" id="q${qi}">${qHTML(id, qi)}</div>`).join("")}</div></div>`;
   const note = `<h3>${++n}. Notta</h3><div class="card">${s.note}${s.video ? "" : pgHTML(s)}</div>`;
   const exam = s.exam ? `<h3>Sınav tipi: kendin çöz</h3><div class="card"><div>${s.exam.t}</div>

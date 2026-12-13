@@ -1161,7 +1161,7 @@ function plot(cv, r, mini, show){
     if (r.cfg.p3) {}
     else if (r.cfg.sw === "T") mark(r.on, "α", acc);
     else if (r.on > 0.01) mark(r.on, "θ₁", acc);
-    mark(r.beta, "β", "#e07b24");
+    if (!r.cfg.p3) mark(r.beta, "β", "#e07b24");
   }
 }
 const SIM = {};

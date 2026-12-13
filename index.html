@@ -1478,7 +1478,7 @@ function mapView(){
   const ns = nextStep();
   const chH = (c, ci) => `<div class="ch${c.vd ? " lock" : ""}"><b>Bölüm ${chNo(ci)}. ${c.title}</b> <span class="mut">${c.pages}</span>${c.vd ? ` <span class="pill">vize dışı</span>` : ""}` +
     c.steps.map(s => { const d = S.done[s.id], cur = ns && ns.id === s.id;
-      return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${chNo(ci)}.${c.steps.indexOf(s)+1} ${s.title} <span class="mut">· ${s.min} dk</span></span>${d || cur || c.hoca ? `<button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button>` : ""}</div>`; }).join("") +
+      return `<div class="st"><span class="dot ${d ? "d" : cur ? "c" : ""}"></span><span style="flex:1">${chNo(ci)}.${c.steps.indexOf(s)+1} ${s.title} <span class="mut">· ${s.min} dk</span></span><button onclick="go({name:'step',id:'${s.id}'})">${d ? "Tekrar" : "Aç"}</button></div>`; }).join("") +
     `</div>`;
   let h = CH.map((c, ci) => c.hoca ? "" : chH(c, ci)).join("");
   h += FUTURE.map((f, i) => `<div class="ch lock"><b>Bölüm ${i+3}. ${f.title}</b> <span class="mut">${f.pages} · ~${f.est} adım · hazırlanıyor</span></div>`).join("");
